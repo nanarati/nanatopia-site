@@ -118,6 +118,10 @@ footer{position:relative;z-index:12;padding:24px max(6vw,20px) 40px;color:var(--
 </style>
 </head>
 <body>
+<script>(function(){if(!/[?&]bg(=|&|$)/.test(location.search))return;var d=document.documentElement;d.classList.add('bgmode');
+var st=document.createElement('style');st.textContent='html.bgmode,html.bgmode body{overflow:hidden!important;height:100%}html.bgmode body>*:not(#tw-root){display:none!important}html.bgmode #tw-ui,html.bgmode #tw-loading{display:none!important}';document.head.appendChild(st);
+var n=0,iv=setInterval(function(){n++;var ng=document.getElementById('tw-nogl');if(ng&&!ng.hidden){parent.postMessage('seaNoGL','*');clearInterval(iv);return;}
+if(window.TW&&TW.stats&&TW.stats.frames>8){parent.postMessage('seaReady','*');clearInterval(iv);}if(n>200){parent.postMessage('seaNoGL','*');clearInterval(iv);}},100);})();</script>
 <div id="tw-root">
   <canvas id="tw-canvas" aria-hidden="true"></canvas>
   <div id="tw-ui"></div>
