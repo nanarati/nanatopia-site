@@ -218,6 +218,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .reply img{width:52px;height:52px;border-radius:50%;border:2px solid var(--cy);object-fit:cover}
 .reply span{font-size:14px;color:#c8d6e6}
 @media(max-width:900px){.me{grid-template-columns:1fr;gap:28px}.me-media{aspect-ratio:4/5}}
+
+.me-media{transform-style:preserve-3d;will-change:transform}
+.me-media .ly{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 30%}
+.me-media .bg{filter:blur(1.5px) brightness(.85)}
+.me-media .glow{mix-blend-mode:screen;animation:flick 3.2s infinite}
+@keyframes flick{0%,100%{opacity:.55}45%{opacity:.9}50%{opacity:.4}55%{opacity:.85}}
+.me-media .sweep{position:absolute;top:-40%;left:0;width:35%;height:180%;background:linear-gradient(90deg,transparent,rgba(63,224,255,.22),rgba(190,250,255,.35),rgba(63,224,255,.22),transparent);mix-blend-mode:screen;transform:translateX(-160%) rotate(16deg);animation:swp 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes swp{0%{transform:translateX(-160%) rotate(16deg)}55%,100%{transform:translateX(380%) rotate(16deg)}}
+.me-media:after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(63,224,255,.25),inset 0 -80px 120px rgba(4,10,22,.55);pointer-events:none}
+
+.me-stage{position:relative}
+.me-media canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.unit3d{position:absolute;right:-13%;top:18%;width:60%;aspect-ratio:1;z-index:3;cursor:grab}
+.unit3d:before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(63,224,255,.22),transparent);filter:blur(10px);pointer-events:none}
+.unit3d canvas{width:100%;height:100%;display:block;touch-action:none}
+.unit3d:active{cursor:grabbing}
+.u-cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:10px;color:var(--cy);background:rgba(6,14,30,.75);border:1px solid rgba(63,224,255,.35);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.u-qa{position:absolute;left:50%;top:4%;transform:translateX(-50%);font-size:11px;color:#7dffb0;background:rgba(6,14,30,.8);border:1px solid rgba(125,255,176,.4);padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.u-qa.on{opacity:1}
+@media(max-width:900px){.unit3d{right:-6%;top:6%;width:66%}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
@@ -291,7 +311,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="me">
  <div class="wrap me">
-  <div class="me-media rv"><canvas id="mecv"></canvas><video id="mev" src="me/me.mp4" poster="me/poster.webp" muted loop playsinline preload="metadata"></video><div class="lb mono">ENGINEER · NANACAD</div></div>
+  <div class="me-stage rv">
+   <div class="me-media" id="meCard"><canvas id="photo3d"></canvas><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
+   <div class="unit3d" id="unit3d"><canvas id="u3c"></canvas>
+    <div class="u-qa mono" id="uqa">19 PARTS · 0 CLASH ✓</div>
+    <div class="u-cap mono" id="ucap">DRAG · TAP TO EXPLODE</div></div>
+  </div>
   <div class="me-txt rv">
    <div class="eyebrow mono">ENGINEER</div>
    <h2>도면은<br>제가 직접 봅니다.</h2>
@@ -410,7 +435,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="eyebrow mono">08 — CONTACT</div>
    <h2>도면 보내고<br>무료 견적 받기</h2>
    <p class="sub">아래 내용을 남겨 주시면 24시간 안에 금액과 일정을 회신드립니다.</p>
-   <div class="reply"><img src="me/avatar.webp" alt="김현우"><span>견적은 설계 엔지니어 <b>김현우</b>가 직접 답장드립니다.</span></div>
    <div class="cinfo" style="margin-top:30px">
     <div><small>이메일</small><b id="mailTxt">—</b></div>
     <div id="kk"><small>카카오톡</small><a id="kkBtn" class="btn kakao sm" style="margin-top:8px" target="_blank" rel="noopener">카카오톡으로 도면 사진 보내기</a></div>
@@ -521,28 +545,30 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  }
 })();
 
-// ===== engineer portrait scan =====
+// ===== engineer 3D photo (depth parallax) =====
 (function(){
- const cv=document.getElementById('mecv'),cx=cv.getContext('2d'),v=document.getElementById('mev'),wi=new Image(),po=new Image();
- wi.src='me/wire.webp';po.src='me/poster.webp';let vis=false,W=0,H=0,dpr=1,t0=0;
- function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
- new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();v.play().catch(()=>{})}else v.pause()},{rootMargin:'100px'}).observe(cv);
- addEventListener('resize',()=>vis&&size());
- function cover(img,iw,ih){const s=Math.max(W/iw,H/ih);cx.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s)}
- function tick(t){requestAnimationFrame(tick);if(!vis||!W)return;
-  cx.setTransform(dpr,0,0,dpr,0,0);
-  const src=(v.readyState>=2)?v:(po.complete?po:null);if(!src)return;
-  const iw=src.videoWidth||src.naturalWidth,ih=src.videoHeight||src.naturalHeight;cover(src,iw,ih);
-  if(!wi.complete||!wi.naturalWidth)return;
-  const ph=((t/1000)%9)/9, e=ph<.5?ph*2:2-ph*2, k=e*e*(3-2*e); // ping-pong
-  const sl=.35, xm=-.25*W+k*1.5*W, xt=xm+sl*H/2, xb=xm-sl*H/2;
-  cx.save();cx.beginPath();cx.moveTo(-10,H);cx.lineTo(xb,H);cx.lineTo(xt,0);cx.lineTo(-10,0);cx.closePath();cx.clip();cover(wi,wi.naturalWidth,wi.naturalHeight);cx.restore();
-  const L=Math.hypot(1,sl),nx=1/L,ny=sl/L,cy=H/2,bw=70;
-  const g=cx.createLinearGradient(xm-nx*bw,cy-ny*bw,xm+nx*bw,cy+ny*bw);
-  g.addColorStop(0,'rgba(63,224,255,0)');g.addColorStop(.5,'rgba(63,224,255,.28)');g.addColorStop(1,'rgba(63,224,255,0)');
-  cx.globalCompositeOperation='lighter';cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';
- }
- requestAnimationFrame(tick);
+ const cv=document.getElementById('photo3d'),gl=cv.getContext('webgl',{premultipliedAlpha:false});if(!gl)return;
+ const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+ const fs='precision mediump float;varying vec2 v;uniform sampler2D I,D;uniform vec2 M,S;uniform float T;void main(){vec2 uv=(v-.5)*S+.5;float d=texture2D(D,uv).r;vec2 o=M*(d-.45)*.045;vec2 u=uv-o;for(int i=0;i<3;i++){d=texture2D(D,u).r;u=uv-M*(d-.45)*.045;}gl_FragColor=vec4(texture2D(I,u).rgb,1);}';
+ function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n);
+ function tex(u,unit){return new Promise(r=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);r(im)};im.src=u})}
+ let iw=880,ih=1176,vis=false,tx=0,ty=0,x=0,y=0,last=0;
+ const host=document.getElementById('meCard');
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;last=performance.now()});
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ Promise.all([tex('me/photo.webp',0),tex('me/depth.jpg',1)]).then(([im])=>{iw=im.naturalWidth;ih=im.naturalHeight;gl.uniform1i(U('I'),0);gl.uniform1i(U('D'),1);requestAnimationFrame(tick)});
+ function tick(t){requestAnimationFrame(tick);if(!vis)return;
+  const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)}
+  if(t-last>1500){tx=Math.sin(t/2100)*.8;ty=Math.sin(t/2900)*.35}
+  x+=(tx-x)*.08;y+=(ty-y)*.08;
+  const ca=W/H,ia=iw/ih;gl.uniform2f(U('S'),ca>ia?1:ca/ia,ca>ia?ia/ca:1);
+  gl.uniform2f(U('M'),x,y);gl.uniform1f(U('T'),t/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
 })();
 // ===== scrolly CAD hero =====
 (function(){
@@ -605,6 +631,45 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
   let i=1;const step=(navigator.connection&&navigator.connection.saveData)?4:1;const next=()=>{if(i>=N)return;const k=i;i+=step;load(k).then(next)};
   const lo=new IntersectionObserver(es=>{if(es[0].isIntersecting){lo.disconnect();for(let c=0;c<4;c++)next()}},{rootMargin:'150% 0px'});lo.observe(sec)});
 })();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+const host=document.getElementById('unit3d'),cv=document.getElementById('u3c');
+let started=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;init()}},{rootMargin:'200px'}).observe(host);
+function init(){
+ const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+ const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.01,10);cam.position.set(.36,.14,.46);
+ const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(1,2,1.5);sc.add(k);const rim=new THREE.DirectionalLight(0x3fe0ff,2.2);rim.position.set(-1.5,.5,-1);sc.add(rim);
+ const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
+ const M=(c,m,ro,ex={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:ro},ex));
+ const MAT={alu:M(0xc9ced6,1,.3),alu_bead:M(0xb9bfc8,1,.45),black:M(0x111316,.6,.35),steel:M(0x9da2a8,1,.18),chrome:M(0xeef1f5,1,.05),blue:M(0x0a3fd1,0,.25),blue_rubber:M(0x0c36a8,0,.55),brass:M(0xd9a54e,1,.25),blue_tube:M(0x1060f0,0,.2)};
+ const parts=[],edgeMat=new THREE.LineBasicMaterial({color:0x3fe0ff,transparent:true,opacity:0});
+ new GLTFLoader().load('me/unit.glb',g=>{
+  const root=g.scene;const box=new THREE.Box3().setFromObject(root),c=box.getCenter(new THREE.Vector3());
+  root.traverse(o=>{if(!o.isMesh)return;const key=(o.name.split('__')[1]||o.parent.name.split('__')[1]||'alu');
+   o.geometry=toCreasedNormals(o.geometry,Math.PI/6);o.material=MAT[key]||MAT.alu;
+   const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,35),edgeMat);o.add(e);
+   const bc=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).sub(c);
+   const dir=new THREE.Vector3(bc.x*.5,bc.y*1.1,bc.z*.8);parts.push({o,base:o.position.clone(),dir});});
+  root.position.sub(c);sc.add(root);
+ });
+ let ex=0,exT=0,vis=true;const qa=document.getElementById('uqa'),cap=document.getElementById('ucap');
+ let down=null;cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){exT=exT?0:1;qa.classList.toggle('on',!!exT);cap.textContent=exT?'TAP TO ASSEMBLE':'DRAG · TAP TO EXPLODE'}down=null});
+ function size(){const w=host.clientWidth;r.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+ (function loop(){requestAnimationFrame(loop);const bb=host.getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;ex+=(exT-ex)*.08;
+  for(const p of parts){p.o.position.copy(p.base).addScaledVector(p.dir,ex)}edgeMat.opacity=ex*.55;
+  const L=cam.position.length(),want=.6*(1+.75*ex);cam.position.multiplyScalar(1+(want-L)/L*.1);ctl.update();r.render(sc,cam)})();
+}
 </script>
 </body>
 </html>
