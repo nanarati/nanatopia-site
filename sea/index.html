@@ -16,7 +16,7 @@ button,input,textarea{font:inherit;color:inherit}
 #tw-root{position:fixed;inset:0}
 #tw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tw-ui,#tw-loading{display:none!important}
-#tw-nogl{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;background:#0b0c22 url(isles/i9.webp) center/contain no-repeat;z-index:5}
+#tw-nogl{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;background:#0b0c22;z-index:5}
 #tw-nogl[hidden]{display:none}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px 'Noto Sans KR',sans-serif;border-radius:999px;padding:0 18px;min-height:44px;border:1px solid rgba(255,255,255,.4);background:rgba(8,10,28,.42);color:#fff;transition:background .2s,transform .2s}
 .btn:hover{background:rgba(255,255,255,.16)}.btn:focus-visible{outline:2px solid var(--c);outline-offset:3px}
@@ -2216,7 +2216,7 @@ void main(){
     { name: '할미 바위', x: 680, z: 640, ax: 40, az: 30, rot: 0.2, H: 6, pow: 1, plateau: 0.8, cliff: 7, ridge: 0.9, rf: 22, warp: 0.3, rough: 0.55, terr: 0, step: 5, seed: 27, skerry: true },
     { name: '부비새 바위', x: -40, z: 600, ax: 36, az: 30, rot: 0.9, H: 13, pow: 0.9, plateau: 0.7, cliff: 13, ridge: 0.8, rf: 24, warp: 0.25, rough: 0.45, terr: 0.2, step: 6, seed: 29, skerry: true },
   ];
-  ISLES.forEach((I) => { I.sea = true; });   // NANATOPIA v2: open sea, islands are drawn as image sculptures by isles.js
+  ISLES.forEach((I) => { I.sea = true; I.z = 1350; I.x = I.x * 0.5; });   // NANATOPIA: open sea; the old isles are moved far off the route (their glows/props must not show)
   // hand-placed hazards: [x, z, r, h, lean]
   const ROCKS_HAND = [];
   const ARCH = { ax: 280, az: -1000, bx: 310, bz: -1020, h: 19, r: 6.5 };   // "the Needle's Eye", off Mourn Holm
@@ -4759,6 +4759,167 @@ void main(){ gl_Position = uViewProj*(uModel*vec4(aPos, 1.0)); }`;
     out[oo + 2] = m[o + 2] * x + m[o + 6] * y + m[o + 10] * z + m[o + 14];
   }
 
+  // ---------------------------------------------------------------- NANATOPIA: folded-paper islands
+  // Built in the boat's own units with the boat's own paper material (15), so they share its fold shading and inner glow.
+  // Local: +Y up, the symbol faces +Z. Waterline y = 0. Tinted paper makes the inner glow take the service colour.
+  const ISLE_PAPER = [0.86, 0.82, 0.74];
+  let ISLE_DEF = null;
+  function pf(b, pts, ref, col) {
+    b.st.inside = 0; b.set(col || ISLE_DEF || ISLE_PAPER, 15, 0);
+    let nn = vnorm(vcross(vsub(pts[1], pts[0]), vsub(pts[2], pts[0])));
+    if (ref && vdot(nn, ref) < 0) { nn = vmul(nn, -1); pts = pts.slice().reverse(); }
+    const id = pts.map((p) => b.v(p, nn, p[0] * 0.3 + p[2] * 0.2, p[1] * 0.3));
+    if (id.length === 4) b.quad(id[0], id[1], id[2], id[3]);
+    else if (id.length === 3) b.tri(id[0], id[1], id[2]);
+    else for (let i = 1; i < id.length - 1; i++) b.tri(id[0], id[i], id[i + 1]);
+  }
+  // a folded paper peak: n-sided pyramid with a slightly offset apex, every face its own tone
+  function peak(b, c, r, h, n, rot, lean, col) {
+    const ring = []; for (let i = 0; i < n; i++) { const a = rot + i / n * Math.PI * 2, rr = r * (0.82 + 0.18 * Math.sin(i * 2.3 + rot * 5)); ring.push([c[0] + Math.cos(a) * rr, c[1], c[2] + Math.sin(a) * rr]); }
+    const ap = [c[0] + lean[0], c[1] + h, c[2] + lean[1]];
+    for (let i = 0; i < n; i++) { const a = ring[i], q = ring[(i + 1) % n]; const mid = [(a[0] + q[0]) / 2 - c[0], 0.25, (a[2] + q[2]) / 2 - c[2]]; pf(b, [a, q, ap], mid, col); }
+  }
+  // extrude a 2D outline (x,y) along local z, centred at o, flat faces
+  function prism(b, poly, depth, o, col, faceCol) {
+    const z0 = -depth / 2, z1 = depth / 2, n = poly.length;
+    const P = (p, z) => [o[0] + p[0], o[1] + p[1], o[2] + z];
+    const front = poly.map((p) => P(p, z1)), back = poly.map((p) => P(p, z0)).reverse();
+    // fan from the centroid so concave outlines still close cleanly
+    const cx = poly.reduce((s, p) => s + p[0], 0) / n, cy = poly.reduce((s, p) => s + p[1], 0) / n;
+    for (let i = 0; i < n; i++) { const a = poly[i], q = poly[(i + 1) % n]; pf(b, [P([cx, cy], z1), P(a, z1), P(q, z1)], [0, 0, 1], faceCol || col); pf(b, [P([cx, cy], z0), P(q, z0), P(a, z0)], [0, 0, -1], col); }
+    for (let i = 0; i < n; i++) { const a = poly[i], q = poly[(i + 1) % n]; const nx = q[1] - a[1], ny = -(q[0] - a[0]); pf(b, [P(a, z0), P(q, z0), P(q, z1), P(a, z1)], [nx, ny, 0], col); }
+    void front; void back;
+  }
+  const circ = (r, n, rot, sx, sy) => { const o = []; for (let i = 0; i < n; i++) { const a = (rot || 0) + i / n * Math.PI * 2; o.push([Math.cos(a) * r * (sx || 1), Math.sin(a) * r * (sy || 1)]); } return o; };
+  const rect = (w, h, cx, cy) => [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
+  function box(b, c, s, col, faceCol) { prism(b, rect(s[0], s[1], 0, 0), s[2], c, col, faceCol); }
+  function gearPoly(r, teeth, depth) { const o = []; for (let i = 0; i < teeth * 2; i++) { const a = i / (teeth * 2) * Math.PI * 2, rr = i % 2 ? r : r - depth; o.push([Math.cos(a - 0.08) * rr, Math.sin(a - 0.08) * rr], [Math.cos(a + 0.08) * rr, Math.sin(a + 0.08) * rr]); } return o; }
+  const tint = (c, k) => [ISLE_PAPER[0] * (1 - k) + c[0] * k, ISLE_PAPER[1] * (1 - k) + c[1] * k, ISLE_PAPER[2] * (1 - k) + c[2] * k];
+  function isleBase(b, seed, big) {
+    const s = big ? 1.3 : 1;
+    // a folded paper plateau: faceted walls, a flat crown the symbol stands on
+    const n = 9, R0 = 5.4 * s, R1 = 3.6 * s, y0 = -1.0, y1 = 1.2;
+    const bot = [], tp = [];
+    for (let i = 0; i < n; i++) {
+      const a = seed + i / n * Math.PI * 2, j = 0.85 + 0.15 * Math.sin(i * 2.7 + seed * 3);
+      bot.push([Math.cos(a) * R0 * j, y0, Math.sin(a) * R0 * j]);
+      const a2 = a + Math.PI / n;
+      tp.push([Math.cos(a2) * R1 * j, y1 + 0.18 * Math.sin(i * 1.9 + seed), Math.sin(a2) * R1 * j]);
+    }
+    for (let i = 0; i < n; i++) {
+      const A = bot[i], B = bot[(i + 1) % n], C = tp[i], D = tp[(i + n - 1) % n];
+      pf(b, [A, B, C], [Math.cos(seed + (i + 0.5) / n * 6.283), 0.3, Math.sin(seed + (i + 0.5) / n * 6.283)], null);
+      pf(b, [A, C, D], [Math.cos(seed + i / n * 6.283), 0.3, Math.sin(seed + i / n * 6.283)], null);
+    }
+    const cen = [0, y1 + 0.25, 0];
+    for (let i = 0; i < n; i++) pf(b, [tp[i], tp[(i + 1) % n], cen], [0, 1, 0], null);
+    // folded peaks rising behind the crown, low ones in front
+    peak(b, [-1.6 * s, 0.4, -2.6 * s], 2.4 * s, 4.6 * s, 5, seed + 0.7, [0.2, 0.4], null);
+    peak(b, [1.9 * s, 0.4, -2.2 * s], 2.0 * s, 3.4 * s, 5, seed + 1.9, [-0.3, 0.3], null);
+    peak(b, [-3.6 * s, -0.6, 0.8 * s], 1.6 * s, 1.9 * s, 5, seed + 2.6, [0.2, 0], null);
+    peak(b, [3.7 * s, -0.6, 1.4 * s], 1.4 * s, 1.5 * s, 5, seed + 3.3, [-0.2, 0], null);
+  }
+  function buildIsle(kind, col) {
+    const b = Builder(), T = tint(col, 0.55), T2 = tint(col, 0.85);
+    ISLE_DEF = null;
+    isleBase(b, kind.length * 0.37, kind === 'home');
+    ISLE_DEF = kind === 'home' ? null : tint(col, 0.3);
+    const top = 1.25;
+    if (kind === 'music') {
+      const R = 2.7, o = [0, top + R - 0.25, 0.6];
+      prism(b, circ(R, 20, 0.1), 0.34, o, null);
+      prism(b, circ(0.95, 12), 0.42, o, T2);
+      prism(b, circ(0.12, 8), 0.5, o, [0.25, 0.2, 0.3]);
+    } else if (kind === 'character') {
+      // an origami fox head: two folded halves, ears, a pointed chin
+      const c = [0, top + 2.0, 0.8];
+      for (const sx of [-1, 1]) {
+        pf(b, [[c[0], c[1] - 2.0, c[2] + 0.5], [c[0] + sx * 2.1, c[1] + 0.6, c[2] - 0.2], [c[0], c[1] + 0.9, c[2] + 0.2]], [sx * 0.3, 0.2, 1], null);
+        pf(b, [[c[0] + sx * 2.1, c[1] + 0.6, c[2] - 0.2], [c[0] + sx * 1.1, c[1] + 2.4, c[2] - 0.3], [c[0] + sx * 0.4, c[1] + 0.75, c[2] + 0.1]], [sx * 0.2, 0.3, 1], T);
+        pf(b, [[c[0] + sx * 2.1, c[1] + 0.6, c[2] - 0.2], [c[0] + sx * 1.1, c[1] + 2.4, c[2] - 0.3], [c[0] + sx * 0.4, c[1] + 0.75, c[2] + 0.1]], [0, 0, -1], null);
+        pf(b, [[c[0], c[1] - 2.0, c[2] + 0.5], [c[0] + sx * 2.1, c[1] + 0.6, c[2] - 0.2], [c[0], c[1] + 0.9, c[2] + 0.2]], [0, 0, -1], null);
+        box(b, [c[0] + sx * 0.7, c[1] + 0.15, c[2] + 0.55], [0.32, 0.32, 0.1], [0.18, 0.14, 0.16]);
+      }
+      box(b, [c[0], c[1] - 1.55, c[2] + 0.62], [0.36, 0.26, 0.1], T2);
+    } else if (kind === 'photo') {
+      const o = [0, top + 1.2, 0.4];
+      box(b, o, [4.0, 2.4, 1.6], null);
+      box(b, [o[0] - 1.0, o[1] + 1.45, o[2]], [1.2, 0.55, 1.2], null);
+      prism(b, circ(0.95, 10, 0.3), 1.1, [o[0] + 0.3, o[1] - 0.05, o[2] + 1.3], null, T);
+      prism(b, circ(0.55, 10, 0.3), 1.2, [o[0] + 0.3, o[1] - 0.05, o[2] + 1.35], T2);
+    } else if (kind === 'game') {
+      const pad = [[-2.4, -0.2], [-1.7, -1.4], [-0.9, -1.2], [-0.5, -0.6], [0.5, -0.6], [0.9, -1.2], [1.7, -1.4], [2.4, -0.2], [2.0, 0.9], [1.0, 1.1], [-1.0, 1.1], [-2.0, 0.9]];
+      const o = [0, top + 1.45, 0.6];
+      prism(b, pad, 0.9, o, null);
+      for (const p of [[1.2, 0.5], [1.65, 0.1], [0.75, 0.1], [1.2, -0.3]]) prism(b, circ(0.2, 8), 0.3, [o[0] + p[0], o[1] + p[1], o[2] + 0.5], T2);
+      box(b, [o[0] - 1.25, o[1] + 0.1, o[2] + 0.5], [0.95, 0.28, 0.25], T); box(b, [o[0] - 1.25, o[1] + 0.1, o[2] + 0.5], [0.28, 0.95, 0.25], T);
+    } else if (kind === 'web3d') {
+      const o = [0, top + 1.5, 0.6], W = 4.4, H = 3.0, t = 0.32;
+      box(b, [o[0], o[1] + H / 2 - t / 2, o[2]], [W, t * 1.6, 0.4], null);
+      box(b, [o[0], o[1] - H / 2 + t / 2, o[2]], [W, t, 0.4], null);
+      box(b, [o[0] - W / 2 + t / 2, o[1], o[2]], [t, H, 0.4], null);
+      box(b, [o[0] + W / 2 - t / 2, o[1], o[2]], [t, H, 0.4], null);
+      for (let k = 0; k < 3; k++) prism(b, circ(0.09, 8), 0.1, [o[0] - W / 2 + 0.4 + k * 0.28, o[1] + H / 2 - t * 0.8, o[2] + 0.26], T2);
+      // a paper cube floating in the window, turned on its corner
+      const cs = 0.75, cc = [o[0], o[1] - 0.15, o[2] + 0.2];
+      const rx = (p) => { const a = 0.62, bb = 0.78; let [x, y, z] = p; let y1 = y * Math.cos(a) - z * Math.sin(a), z1 = y * Math.sin(a) + z * Math.cos(a); let x2 = x * Math.cos(bb) + z1 * Math.sin(bb), z2 = -x * Math.sin(bb) + z1 * Math.cos(bb); return [cc[0] + x2, cc[1] + y1, cc[2] + z2]; };
+      const F = [[[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]], [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]]];
+      F.forEach((f, i) => { const pts = f.map((q) => rx([q[0] * cs, q[1] * cs, q[2] * cs])); const cen = rx([0, 0, 0]); const fc = pts.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]); pf(b, pts, vsub(fc, cen), i % 2 ? T : T2); });
+    } else if (kind === 'app') {
+      const o = [0, top + 1.95, 0.6];
+      box(b, o, [2.1, 3.9, 0.36], null, T);
+      box(b, [o[0], o[1] + 1.65, o[2] + 0.2], [0.5, 0.12, 0.06], [0.3, 0.28, 0.3]);
+      for (const p of [[-1.9, 1.0], [1.9, 0.4], [-1.7, -0.6], [1.6, 1.6]]) box(b, [o[0] + p[0], o[1] + p[1], o[2] + 0.3], [0.55, 0.55, 0.18], T2);
+    } else if (kind === 'cad') {
+      prism(b, gearPoly(1.75, 10, 0.4), 0.5, [-0.7, top + 1.65, 0.6], null, T);
+      prism(b, circ(0.45, 10), 0.6, [-0.7, top + 1.65, 0.6], T2);
+      prism(b, gearPoly(1.1, 7, 0.32), 0.5, [1.55, top + 0.95, 0.8], null, T);
+      prism(b, circ(0.28, 8), 0.6, [1.55, top + 0.95, 0.8], T2);
+    } else if (kind === 'quant') {
+      const hs = [0.9, 1.3, 1.1, 1.9, 2.4, 2.1, 3.1];
+      hs.forEach((h, i) => { const x = -2.4 + i * 0.8, y0 = top + i * 0.12; box(b, [x, y0 + h / 2, 0.5], [0.42, h, 0.42], i === hs.length - 1 ? T2 : T, null); box(b, [x, y0 + h / 2, 0.5], [0.07, h + 0.8, 0.07], null); });
+    } else if (kind === 'home') {
+      // lighthouse: tapered octagonal tower, lit lantern room, cap
+      const base = 1.4;
+      const tower = (y0, y1, r0, r1, col) => { const n = 8; for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2; const p = (a, y, r) => [Math.cos(a) * r, y, Math.sin(a) * r + 0.2]; pf(b, [p(a0, y0, r0), p(a1, y0, r1 === undefined ? r0 : r0), p(a1, y1, r1), p(a0, y1, r1)], [Math.cos((a0 + a1) / 2), 0, Math.sin((a0 + a1) / 2)], (i % 2 ? col : tint([1, 0.5, 0.4], 0.35))); } };
+      tower(base, base + 4.6, 0.95, 0.62, null);
+      b.st.inside = 0; b.set([1.0, 0.7, 0.35], 4, 2); sphere(b, [0, base + 5.15, 0.2], 0.5, 10);
+      tower(base + 5.7, base + 5.7, 0.8, 0.8, null);
+      peak(b, [0, base + 5.65, 0.2], 0.85, 0.9, 8, 0, [0, 0], null);
+    }
+    ISLE_DEF = null;
+    return b;
+  }
+  const isleMeshes = {};
+  function drawIsles() {
+    const L = TW.site && TW.site.paperIsles; if (!L || !prog.ok) return;
+    const S = TW.state, cp = S.cam.pos;
+    for (let i = 0; i < 5; i++) setPivot(i, 0, 1, 0, 0, 0, 0, 0);
+    prog.use();
+    gl.uniformMatrix4fv(prog.loc('uPart[0]'), false, parts);
+    prog.set4f('uHeartL', 0, 0, 0, 0);
+    for (const I of L) {
+      if (Math.hypot(I.x - cp[0], I.z - cp[2]) > 1600) continue;
+      let m = isleMeshes[I.kind];
+      if (!m) {
+        const bb = buildIsle(I.kind, I.col);
+        m = isleMeshes[I.kind] = TW.glx.mesh({
+          attribs: [
+            { loc: 0, size: 3, data: new Float32Array(bb.p) }, { loc: 1, size: 3, data: new Float32Array(bb.n) },
+            { loc: 2, size: 2, data: new Float32Array(bb.uv) }, { loc: 3, size: 4, data: new Float32Array(bb.c) },
+            { loc: 4, size: 4, data: new Float32Array(bb.pt) }, { loc: 5, size: 2, data: new Float32Array(bb.th) },
+          ],
+          indices: bb.p.length / 3 > 65535 ? new Uint32Array(bb.idx) : new Uint16Array(bb.idx),
+        });
+      }
+      const bob = Math.sin(S.time * 0.5 + I.x * 0.01) * 0.35;
+      prog.set4f('uLamp', I.lamp || 1.0, I.glow || 1.0, 1, 0);
+      M.fromTRS(mModel, I.x, bob, I.z, I.yaw, 0, 0, I.s, I.s, I.s);
+      prog.setMat4('uModel', mModel);
+      m.draw();
+    }
+  }
+
   function init() {
     gl = TW.gl;
     const built = buildBoat(), b = built.b;
@@ -4873,6 +5034,7 @@ void main(){ gl_Position = uViewProj*(uModel*vec4(aPos, 1.0)); }`;
     prog.set4f('uHeartL', hx, hy, hz, hw);
     prog.set4f('uLamp', lampI * flick, lampI, bt.hull === undefined ? 1 : bt.hull, 0);
     mesh.draw();
+    drawIsles();
 
     if (sailProg.ok && !TW.noSail) {
       gl.disable(gl.CULL_FACE);
@@ -6512,110 +6674,6 @@ void main(){
   const post = (TW.post = { init, resize, begin, end, scene: null, depthTex: null, params });
 })();
 
-// ===== 35-isles.js =====
-// NANATOPIA v2: the service islands are AI-painted water-glass sculptures (black background, drawn additively)
-// standing in the real-time sea. They rise out of the water as the boat approaches and mirror on the swell.
-(function () {
-  'use strict';
-  const TW = window.TW;
-  const VS = `#include <env>
-layout(location=0) in vec2 aA;
-uniform vec3 uO; uniform vec3 uR; uniform vec4 uK;   // uK: height, base(0..1 of image), sink(m), mode(0 body,1 mirror)
-out vec3 vP; out vec2 vUV; out float vH;
-void main(){
-  float h = (aA.y - uK.y)*uK.x - uK.z;                 // metres above the water line
-  float y = uK.w > 0.5 ? -h*0.62 : h;
-  vec3 P = uO + uR*(aA.x*2.0 - 1.0) + vec3(0.0, y, 0.0);
-  vP = P; vH = h; vUV = vec2(aA.x, 1.0 - aA.y);
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS = `#include <fog>
-uniform sampler2D uTex; uniform vec4 uC; uniform vec4 uT;  // uC: tint rgb, gain ; uT: time, mode, rise, night
-in vec3 vP; in vec2 vUV; in float vH;
-out vec4 frag;
-void main(){
-  vec2 uv = vUV;
-  float mirror = uT.y;
-  if (mirror > 0.5) {
-    if (vH < 0.0) discard;
-    uv.x += sin(vP.y*0.35 + uT.x*1.7)*0.006 + sin(vP.y*1.3 - uT.x*2.3)*0.003;
-  }
-  vec3 c = texture(uTex, uv).rgb;
-  c = max(c - 0.02, 0.0)*1.02;
-  float day = 1.0 - uT.w;
-  c = mix(c, pow(c, vec3(1.7))*1.5, day*0.85);
-  if (uC.w < 0.0) { frag = vec4(vec3(min(1.0, max(c.r, max(c.g, c.b))*1.4))*(-uC.w), 1.0); return; }
-  float fog = 1.0 - twFogAmount(vP)*0.85;
-  float a = uC.w*fog;
-  if (mirror > 0.5) {
-    float d = clamp(vH/(uK_dummy() + 1.0), 0.0, 1.0);
-    a *= 0.14*(1.0 - smoothstep(0.0, 1.0, -vP.y/38.0));
-  }
-  frag = vec4(c*uC.rgb*a, 1.0);
-}`.replace('float d = clamp(vH/(uK_dummy() + 1.0), 0.0, 1.0);\n', '');
-  const P = {}; let M = null, ready = false;
-  const tex = [];
-  function loadTex(i, url) {
-    const img = new Image(); img.decoding = 'async';
-    img.onload = () => {
-      const gl = TW.gl, t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      const ext = gl.getExtension('EXT_texture_filter_anisotropic');
-      if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-      tex[i] = { t, w: img.naturalWidth, h: img.naturalHeight };
-    };
-    img.src = url;
-  }
-  function init() {
-    const glx = TW.glx;
-    P.q = glx.program(VS, FS, 'isles');
-    M = glx.mesh({ attribs: [{ loc: 0, size: 2, data: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]) }], indices: new Uint16Array([0, 1, 2, 0, 2, 3]) });
-    const list = (TW.site && TW.site.isles) || [];
-    list.forEach((I, i) => loadTex(i, I.src));
-    ready = P.q.ok;
-  }
-  const sm = (a, b, x) => TW.smoothstep(a, b, x);
-  function draw() {
-    if (!ready || !TW.site || !TW.site.isles) return;
-    const gl = TW.gl, S = TW.state, p = P.q, cp = S.cam.pos;
-    const night = 1 - sm(0.2, 0.9, S.dawn);
-    // warm at sunset, cool and brighter at night, golden at dawn
-    const warm = sm(0.35, 0.65, S.dawn);
-    const tint = [1.0, 0.92 + 0.08 * night, 0.9 + 0.1 * night];
-    const gain = 1.05 + 0.55 * night - 0.15 * warm;
-    gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
-    p.use(); gl.activeTexture(gl.TEXTURE0); p.set1i('uTex', 0);
-    TW.site.isles.forEach((I, i) => {
-      const T = tex[i]; if (!T || I.rise < 0.002) return;
-      const dx = I.x - cp[0], dz = I.z - cp[2], d = Math.hypot(dx, dz);
-      if (d > 1400) return;
-      // cylindrical billboard: always faces the lens, never tilts
-      let rx = -dz / d, rz = dx / d;
-      const H = I.h, W = H * T.w / T.h;
-      const sink = (1 - I.rise) * H * 0.95 - Math.sin(S.time * 0.6 + i) * 0.35;
-      gl.bindTexture(gl.TEXTURE_2D, T.t);
-      p.set3f('uO', I.x, 0.0, I.z); p.set3f('uR', rx * W * 0.5, 0, rz * W * 0.5);
-      // mirror on the water first (no depth test so the swell cannot hide it), then the sculpture itself
-      gl.disable(gl.DEPTH_TEST);
-      p.set4f('uK', H, I.base, sink, 1); p.set4f('uT', S.time, 1, I.rise, night); p.set4f('uC', tint[0], tint[1], tint[2], gain * I.rise); M.draw();
-      gl.enable(gl.DEPTH_TEST);
-      p.set4f('uK', H, I.base, sink, 0); p.set4f('uT', S.time, 0, I.rise, night);
-      const dk = 0.72 * (1 - night);
-      if (dk > 0.02) { gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR); p.set4f('uC', 1, 1, 1, -dk); M.draw(); gl.blendFunc(gl.ONE, gl.ONE); }
-      p.set4f('uC', tint[0], tint[1], tint[2], gain); M.draw();
-    });
-    gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE);
-  }
-  TW.marks = { init, draw, update() {} };
-})();
-
 // ===== 60-audio.js =====
 // ============================================================================
 // TIDEWRIGHT — 60-audio.js
@@ -7823,77 +7881,60 @@ void main(){
 })();
 
 // ===== 80-site.js =====
-// NANATOPIA v2: a paper boat sails straight ahead across an open sea. One step of input = one island.
-// Stations: 0 hero, 1..8 service islands, 9 home island. The camera never rolls and never swings sideways.
+// NANATOPIA v3: the first site's feel (scroll drives the paper boat continuously, lingering at every island, chase
+// camera that turns its head toward each island) with folded-paper islands drawn in the boat's own material.
 (function () {
   'use strict';
   const TW = window.TW, S = TW.state;
   TW.noSail = true;
   const sm = TW.smoothstep, lerp = TW.lerp, clamp = TW.clamp;
-  const NST = 10, X0 = -1250, SP = 270, AHEAD = 175, SIDE = 34;
-  const META = { 1: [906, 0.084], 2: [836, 0.118], 3: [783, 0.107], 4: [652, 0.096], 5: [696, 0.082], 6: [801, 0.054], 7: [644, 0.069], 8: [746, 0.141], 9: [670, 0.087] };
-  const HGT = { 1: 92, 2: 80, 3: 76, 4: 62, 5: 66, 6: 78, 7: 66, 8: 70, 9: 120 };
-  const isles = [];
-  for (let i = 1; i < NST; i++) {
-    const home = i === NST - 1;
-    isles.push({ st: i, src: `isles/i${i}.webp`, x: X0 + i * SP + (home ? 200 : AHEAD), z: home ? 0 : SIDE, h: HGT[i], base: META[i][1], rise: 0 });
+  const NST = 10, X0 = -1300, SP = 260;
+  const U = []; for (let i = 0; i < NST; i++) U.push(i / (NST - 1));
+  const KINDS = ['character', 'music', 'photo', 'game', 'web3d', 'app', 'cad', 'quant', 'home'];
+  const COLS = [[1.0, 0.45, 0.6], [0.66, 0.42, 1.0], [0.45, 0.75, 1.0], [0.65, 1.0, 0.3], [0.3, 0.95, 1.0], [0.35, 0.55, 1.0], [0.3, 1.0, 0.65], [1.0, 0.78, 0.3], [1.0, 0.8, 0.55]];
+  const paperIsles = KINDS.map((k, j) => {
+    const i = j + 1, home = k === 'home', side = i % 2 ? 1 : -1;
+    const x = X0 + i * SP + (home ? 175 : 95), z = home ? 0 : side * 150;
+    const tx = X0 + i * SP - 40, tz = 0;   // face the boat as it arrives
+    return { st: i, kind: k, col: COLS[j], x, z, s: home ? 15 : 13, yaw: Math.atan2(tx - x, tz - z), lamp: 1, glow: 1 };
+  });
+  let uT = 0, uS = 0, bolted = false;
+  const cam = { p: null, t: null };
+  const mixv = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  // scroll u -> boat x, lingering at every station
+  function xOf(u) {
+    const f = clamp(u, 0, 1) * (NST - 1), k = Math.min(NST - 2, Math.floor(f)), t = f - k;
+    const e = t * t * t * (t * (t * 6 - 15) + 10);
+    return X0 + (k + lerp(t, e, 0.75)) * SP;
   }
-  // dawn per station: 0..3 sunset, 4..6 night, 7..9 dawn
   const DAWN = [[0, 0.62], [1, 0.57], [2, 0.5], [3, 0.4], [3.55, 0.12], [4, 0.03], [6, 0.0], [6.45, 0.1], [7, 0.28], [8, 0.58], [9, 0.9]];
   function dawnOf(p) {
     for (let i = 1; i < DAWN.length; i++) if (p <= DAWN[i][0]) { const a = DAWN[i - 1], b = DAWN[i], t = (p - a[0]) / (b[0] - a[0]); return lerp(a[1], b[1], t * t * (3 - 2 * t)); }
     return DAWN[DAWN.length - 1][1];
   }
-  let pos = 0, from = 0, to = 0, t0 = 0, dur = 0, moving = false, settled = 0, bolted = false;
-  const cam = { p: null, t: null };
-  const mixv = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const tmp = { x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0 };
-  const W = { flashT: -1, amp: 1, n: 3, f1: 0.07, f2: 0.17 };
-  function bolt(b) {
-    const lx = b.x + 520, lz = b.z + 160;
-    S.lightning.x = lx; S.lightning.y = 0; S.lightning.z = lz; S.lightning.seed = 1 + ((Math.random() * 9973) | 0);
-    W.flashT = 0; W.amp = 1.5; W.n = 3; W.f1 = 0.07; W.f2 = 0.18;
-    TW.emit('lightning', { x: lx, y: 0, z: lz, dist: 550 });
-    if (site.onBolt) site.onBolt();
-  }
+  const W = { flashT: -1, amp: 1.5, f1: 0.07, f2: 0.18 };
 
   const site = TW.site = TW.game = {
-    isles, stations: NST,
-    get u() { return pos / (NST - 1); },
-    get pos() { return pos; },
-    get moving() { return moving; },
-    get station() { return settled; },
-    set target(v) { site.go(Math.round(clamp(v, 0, 1) * (NST - 1))); },
-    // sail to station i; cut=true jumps there instantly (menu / deep link)
-    go(i, cut) {
-      i = clamp(Math.round(i), 0, NST - 1);
-      if (cut) { pos = from = to = i; moving = false; settled = i; cam.p = null; isles.forEach((I) => { I.rise = I.st <= i ? 1 : 0; I.riseV = I.rise; }); bolted = i >= 7; if (site.onArrive) site.onArrive(i); return; }
-      if (i === to && moving) return;
-      from = pos; to = i; t0 = S.time; moving = true;
-      const n = Math.abs(to - from);
-      dur = n <= 1.01 ? 1.15 : Math.min(2.4, 1.0 + n * 0.28);
-      if (site.onDepart) site.onDepart(to);
-    },
-    next() { site.go((moving ? to : settled) + 1); },
-    prev() { site.go((moving ? to : settled) - 1); },
+    paperIsles, stations: NST, U,
+    get u() { return uS; },
+    get uTarget() { return uT; },
+    set target(v) { if (!TW.q.has('u')) uT = clamp(v, 0, 1); },
+    jump(v) { uT = uS = clamp(v, 0, 1); cam.p = null; bolted = uS * (NST - 1) > 6.3; },
     init() {
       S.beacons = (TW.world.beacons || []).map(() => ({ lit: 0, kindled: false, progress: 0 }));
-      if (TW.audio) TW.audio.muted = true; S.phase = 'sailing'; S.storm = 0.1; S.rain = 0; S.wind.speed = 7;
-      const q = TW.q.has('st') ? TW.qf('st', 0) : (window.__navSt || 0);
-      pos = from = to = settled = q;
-      isles.forEach((I) => { I.rise = I.st <= q ? 1 : 0; I.riseV = I.rise; });
+      if (TW.audio) TW.audio.muted = true; S.phase = 'sailing'; S.storm = 0.12; S.rain = 0; S.wind.speed = 8;
+      uS = uT = TW.q.has('u') ? TW.qf('u', 0) : (TW.q.has('st') ? TW.qf('st', 0) / (NST - 1) : (window.__navU || 0));
+      bolted = uS * (NST - 1) > 6.3;
     },
     update(dt) {
-      if (moving) {
-        const k = clamp((S.time - t0) / dur, 0, 1);
-        pos = lerp(from, to, ease(k));
-        if (k >= 1) { moving = false; pos = to; settled = to; if (site.onArrive) site.onArrive(to); }
-      }
-      const b = S.boat, prevx = b.x;
-      b.x = X0 + pos * SP; b.z = 0;
-      b.heading = Math.PI / 2;            // facing +x
+      uS = TW.damp ? TW.damp(uS, uT, 3.2, dt) : uT;
+      if (Math.abs(uS - uT) < 1e-4) uS = uT;
+      const u = uS, p = u * (NST - 1), b = S.boat;
+      const prevx = b.x;
+      b.x = xOf(u); b.z = 0;
       const Fx = 1, Fz = 0;
+      b.heading = Math.atan2(Fx, Fz);
       b.y = TW.env.seaHeight(b.x, b.z, tmp);
       const hF = TW.env.seaHeight(b.x + 2.4, b.z), hB = TW.env.seaHeight(b.x - 2.4, b.z);
       const hL = TW.env.seaHeight(b.x, b.z + 1.0), hR = TW.env.seaHeight(b.x, b.z - 1.0);
@@ -7901,23 +7942,23 @@ void main(){
       b.roll = TW.damp(b.roll, Math.atan2(hL - hR, 2.0) * 0.6, 6, dt);
       b.y = (hF + hB) * 0.5 * 0.4 + b.y * 0.6;
       const v = Math.abs(b.x - prevx) / Math.max(dt, 1e-3);
-      b.speed = TW.damp(b.speed || 0, Math.min(v * 0.05, 5), 4, dt); b.vx = Fx * b.speed; b.vz = 0; b.sail = 0;
+      b.speed = TW.damp(b.speed || 0, Math.min(v, 5), 4, dt); b.vx = Fx * b.speed; b.vz = 0; b.sail = 0;
       S.lantern.intensity = 1.25; S.lantern.oil = 1; S.lantern.flicker = 0.92 + 0.08 * Math.sin(S.time * 7.3) * Math.sin(S.time * 3.1);
-      S.dawn = TW.q.has('dawn') ? TW.qf('dawn', 0.5) : dawnOf(pos);
+      S.dawn = TW.q.has('dawn') ? TW.qf('dawn', 0.5) : dawnOf(p);
       const nt = 1 - sm(0.1, 0.42, S.dawn);
-      S.storm = 0.1; S.rain = 0; S.vortexStrength = 0; S.wind.speed = lerp(6, 9, nt);
-      if (TW.post && TW.post.params) TW.post.params.exposure = lerp(1.6, 1.3, nt);
-      const portraitNow = TW.canvas && TW.canvas.height > TW.canvas.width;
-      isles.forEach((I) => { if (I.st < NST - 1) I.z = portraitNow ? 13 : SIDE; });
-      // islands rise from the sea as the boat draws near (time-based, so a jump still shows the rise)
-      isles.forEach((I) => {
-        const want = pos > I.st - 0.8 ? 1 : 0;
-        I.riseV = TW.damp(I.riseV || 0, want, want ? 1.6 : 3, dt);
-        I.rise = sm(0, 1, I.riseV);
-      });
+      if (TW.post && TW.post.params) TW.post.params.exposure = lerp(1.6, 1.25, nt);
+      S.storm = 0.12; S.rain = 0; S.vortexStrength = 0; S.wind.speed = lerp(7, 10, nt);
+      // islands glow more at night
+      paperIsles.forEach((I) => { I.glow = 0.7 + 1.1 * nt; I.lamp = 0.6 + 0.8 * nt; });
       // one lightning strike on the night -> dawn crossing
-      if (!bolted && pos > 6.25 && to >= 7) { bolted = true; bolt(b); }
-      if (pos < 5.5) bolted = false;
+      if (!bolted && p > 6.3 && uT > uS) {
+        bolted = true;
+        const lx = b.x + 520, lz = b.z + 160;
+        S.lightning.x = lx; S.lightning.y = 0; S.lightning.z = lz; S.lightning.seed = 1 + ((Math.random() * 9973) | 0);
+        W.flashT = 0; TW.emit('lightning', { x: lx, y: 0, z: lz, dist: 550 });
+        if (site.onBolt) site.onBolt();
+      }
+      if (p < 5.6) bolted = false;
       if (W.flashT >= 0) {
         W.flashT += dt; const ft = W.flashT;
         let f = Math.exp(-ft * 15);
@@ -7926,25 +7967,34 @@ void main(){
         S.flash = W.amp * f; if (ft > 0.7) { W.flashT = -1; S.flash = 0; }
       } else S.flash = 0;
       S.litCount = 0; S.heart.t = -1; S.heart.hush = 0; S.monster = null;
-      // ---- camera: fixed chase rig, no roll, no sideways swing
-      const portrait = TW.canvas && TW.canvas.height > TW.canvas.width;
-      const by = b.y;
-      const sp = moving ? Math.sin(clamp((S.time - t0) / dur, 0, 1) * Math.PI) : 0;
-      let cp = [b.x - 15, by + (portrait ? 6.0 : 5.0), b.z + (portrait ? 2 : 4)], ct = [b.x + 40, by + (portrait ? 1.0 : 3.4), b.z + (portrait ? 5 : 3)];
-      // hero: low beside the boat, the sun ahead
-      const w0 = 1 - sm(0.0, 0.45, pos);
-      cp = mixv(cp, [b.x - 17, by + 3.0, b.z + 1.5], w0);
-      ct = mixv(ct, [b.x + 40, by + (portrait ? 4.5 : 7.0), b.z - 5], w0);
-      // home: rise to frame the island
-      const wf = sm(8.2, 9.0, pos);
-      cp = mixv(cp, [b.x - 22, by + 9, b.z + (portrait ? 0 : 3)], wf);
-      ct = mixv(ct, [b.x + 160, by + 34, b.z - (portrait ? 0 : 52)], wf);
+      // ---- camera (the first site's rig)
+      const Rx = Fz, Rz = -Fx, by = b.y;
+      let cp = [b.x - Fx * 13 + Rx * 2.2, by + 4.2, b.z - Fz * 13 + Rz * 2.2], ct = [b.x + Fx * 26 - Rx * 0.8, by + 2.2, b.z + Fz * 26 - Rz * 0.8];
+      // hero: low, just behind the boat, the sunset ahead
+      const w0 = 1 - sm(0.0, 0.07, u);
+      cp = mixv(cp, [b.x - Fx * 3.5 + Rx * 11, by + 1.9, b.z - Fz * 3.5 + Rz * 11], w0);
+      ct = mixv(ct, [b.x + Fx * 6 - Rx * 40, by + 6.5, b.z + Fz * 6 - Rz * 40], w0);
+      // island stations: boat in the foreground, the island beyond; the camera only turns its head part-way
+      for (let i = 1; i < NST - 1; i++) {
+        const w = Math.exp(-Math.pow((u - U[i]) / 0.05, 2));
+        if (w < 0.002) continue;
+        const I = paperIsles[i - 1];
+        let dx = I.x - b.x, dz = I.z - b.z; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+        let vx = Fx * 0.55 + dx * 0.45, vz = Fz * 0.55 + dz * 0.45; const vl = Math.hypot(vx, vz) || 1; vx /= vl; vz /= vl;
+        const pc = [b.x - vx * 17, by + 6.0, b.z - vz * 17];
+        const tc = [I.x, I.s * 0.9, I.z];
+        cp = mixv(cp, pc, w); ct = mixv(ct, tc, w);
+      }
+      // home: rise up to show the island and its light
+      const wf = sm(0.9, 1.0, u), H = paperIsles[NST - 2];
+      cp = mixv(cp, [b.x - Fx * 70 + Rx * 25, by + 30, b.z - Fz * 70 + Rz * 25], wf);
+      ct = mixv(ct, [H.x * 0.7 + b.x * 0.3, H.s * 3.2, H.z * 0.7 + b.z * 0.3], wf);
       if (!cam.p) { cam.p = cp.slice(); cam.t = ct.slice(); }
-      const k = Math.min(1, dt * 6);
+      const k = Math.min(1, dt * 4.5);
       cam.p = mixv(cam.p, cp, k); cam.t = mixv(cam.t, ct, k);
       const hs = TW.env.seaHeight(cam.p[0], cam.p[2]);
       if (cam.p[1] < hs + 0.9) cam.p[1] = hs + 0.9;
-      if (!TW.q.has('cam')) { S.cam.pos = cam.p.slice(); S.cam.target = cam.t.slice(); S.cam.fov = (portrait ? 64 : 50) + 6 * sp; }
+      if (!TW.q.has('cam')) { S.cam.pos = cam.p.slice(); S.cam.target = cam.t.slice(); S.cam.fov = TW.canvas && TW.canvas.height > TW.canvas.width ? 62 : 50; }
     },
     stir() {}, pause() {}, start() {},
   };
@@ -7978,7 +8028,7 @@ void main(){
 
   const RENDER = ['sky', 'world', 'boat', 'ocean', 'marks', 'fx'];
   const UPDATE = ['site', 'world', 'ocean', 'sky', 'boat', 'fx', 'audio'];
-  const INIT = ['post', 'sky', 'world', 'ocean', 'boat', 'fx', 'marks', 'audio', 'site'];
+  const INIT = ['post', 'sky', 'world', 'ocean', 'boat', 'fx', 'marks', 'glass', 'audio', 'site'];
 
   function boot() {
     const root = document.getElementById('tw-root');
@@ -8088,6 +8138,7 @@ void main(){
         if (TW.post.scene) TW.post.scene.bind();
       }
       safe('post.end', TW.post.end.bind(TW.post));
+      if (TW.glass) safe('glass.draw', TW.glass.draw.bind(TW.glass));
       if (warm) {
         S.flash = warm.flash; S.dawn = warm.dawn; S.rain = warm.rain; S.vortexStrength = warm.vortex;
         S.beacons.forEach((b, i) => { b.lit = warm.lit[i]; b.progress = warm.prog[i]; });
@@ -8177,7 +8228,7 @@ $('#fwhen').innerHTML=['급해요 (2주 안)','한두 달 안','여유 있어요
 function renderCard(i){const s=SV[i-1];card.style.setProperty('--c',s.c);
  card.innerHTML=`<p class="k">${String(i).padStart(2,'0')} / 08 · ${ZONES[s.z][0]}</p><h2>${s.n}</h2><p class="one">${s.one}</p><p class="d">${s.d}</p><h3>이렇게 받아 보실 수 있어요</h3><ul class="tags">${s.out.map(t=>`<li>${t}</li>`).join('')}</ul>${s.note?`<p class="note">${s.note}</p>`:''}<div class="acts"><button class="btn solid" data-ask="${s.id}">이 서비스로 의뢰</button>${i<8?`<button class="btn" data-go="${i+1}">다음 섬 →</button>`:`<button class="btn" data-go="9">본섬으로 →</button>`}</div>`;}
 let site=null,started=false,cur=0;
-function ui(i,arrived){const moving=site&&site.moving;cur=i;
+function ui(i,arrived){const moving=false;cur=i;
  hero.classList.toggle('off',!(i===0&&!moving));cue.classList.toggle('off',!(i===0&&!moving));
  if(i>0&&i<N&&!moving){renderCard(i);card.classList.add('on');}else card.classList.remove('on');
  about.classList.toggle('on',i===N&&!moving);
@@ -8186,8 +8237,8 @@ function ui(i,arrived){const moving=site&&site.moving;cur=i;
  ticks.forEach((t,k)=>t.classList.toggle('lit',k<=i));
  document.documentElement.style.setProperty('--c',i===0?'#ffc58a':i===N?HOMEC:SV[i-1].c);
  if(arrived){const h=i===0?'':i===N?'#home':'#'+SV[i-1].id;if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);}}
-function go(i,cut){if(!site)return;closeAll();if(cut||Math.abs(i-(site.moving?cur:site.station))>3&&!matchMedia('(prefers-reduced-motion:reduce)').matches){warp(i);return;}site.go(i);}
-function warp(i){const fl=$('#flash');fl.style.transition='opacity .25s';fl.style.background='#05060f';fl.style.mixBlendMode='normal';fl.style.opacity=1;setTimeout(()=>{site.go(i,true);setTimeout(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0;setTimeout(()=>{fl.style.background='';fl.style.mixBlendMode='';},700);},120);},260);}
+function go(i,cut){if(!site)return;closeAll();const far=Math.abs(i-site.u*N)>3;if(cut||far&&!matchMedia('(prefers-reduced-motion:reduce)').matches){warp(i);return;}site.target=i/N;}
+function warp(i){const fl=$('#flash');fl.style.transition='opacity .25s';fl.style.background='#05060f';fl.style.mixBlendMode='normal';fl.style.opacity=1;setTimeout(()=>{site.jump(i/N);setTimeout(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0;setTimeout(()=>{fl.style.background='';fl.style.mixBlendMode='';},700);},120);},260);}
 // sheets
 let lastFocus=null;
 function openSheet(el){lastFocus=document.activeElement;closeAll();el.classList.add('open');document.body.classList.add('sheeton');setTimeout(()=>{const f=el.querySelector('input,button.jump,button');f&&f.focus({preventScroll:true});},60);}
@@ -8217,13 +8268,16 @@ function foldAndSail(){return new Promise(res=>{const bx=$('#form .bx').getBound
  s.innerHTML='<g id="pb"><path d="M-30 0 L30 0 L18 12 L-18 12 Z" fill="#fff8ec"/><path d="M-4 0 L6 -26 L14 0 Z" fill="#fff"/><path d="M6 -26 L14 0 L22 0 Z" fill="#e9dcc8"/></g>';document.body.appendChild(s);
  const pb=s.querySelector('#pb'),x0=bx.left+bx.width/2,y0=bx.top+bx.height/2,x1=innerWidth*0.62,y1=innerHeight*0.42,t0=performance.now();sfx('paper');
  (function f(n){const k=Math.min(1,(n-t0)/1900),e=k*k*(3-2*k),sc=(2.2-2.0*e),x=x0+(x1-x0)*e,y=y0+(y1-y0)*e+Math.sin(k*Math.PI*3)*4*(1-k);pb.setAttribute('transform',`translate(${x},${y}) scale(${sc}) rotate(${Math.sin(k*9)*4})`);pb.style.opacity=k>0.85?(1-k)/0.15:1;if(k<1)requestAnimationFrame(f);else{s.remove();res();}})(t0);});}
-// input
-let lock=0,acc=0,accT=0;
+// input: scroll drives the boat continuously (like the first site); it settles on the nearest island when you stop
 const canNav=()=>started&&site&&!anyOpen();
-addEventListener('wheel',e=>{if(!canNav())return;if(e.target.closest('.card,.about')&&e.target.closest('.card,.about').scrollHeight>e.target.closest('.card,.about').clientHeight+4)return;const now=performance.now();if(now<lock)return;if(now-accT>350)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)<80)return;const d=acc;acc=0;lock=now+650;d>0?site.next():site.prev();},{passive:true});
-let ty=null,tx=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
-addEventListener('touchend',e=>{if(ty===null||!canNav())return;const dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;ty=null;if(Math.abs(dy)<60||Math.abs(dy)<Math.abs(dx))return;const sc=e.target.closest('.card,.about');if(sc&&sc.scrollHeight>sc.clientHeight+4)return;dy>0?site.next():site.prev();},{passive:true});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();return;}if(!canNav()||e.target.closest('input,textarea'))return;if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();site.next();}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();site.prev();}});
+let snapT=0;const snap=()=>{clearTimeout(snapT);snapT=setTimeout(()=>{if(!site)return;site.target=Math.round(site.uTarget*N)/N;},380);};
+const nudge=d=>{site.target=Math.min(1,Math.max(0,site.uTarget+d));snap();};
+const scrollable=t=>{const c=t.closest&&t.closest('.card,.about');return c&&c.scrollHeight>c.clientHeight+4;};
+addEventListener('wheel',e=>{if(!canNav()||scrollable(e.target))return;const d=e.deltaMode===1?e.deltaY*30:e.deltaY;nudge(d/(N*700));},{passive:true});
+let ty=null,tx=null,lastY=0;addEventListener('touchstart',e=>{ty=lastY=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchmove',e=>{if(ty===null||!canNav()||scrollable(e.target))return;const y=e.touches[0].clientY;nudge((lastY-y)/(N*innerHeight*0.55));lastY=y;},{passive:true});
+addEventListener('touchend',()=>{ty=null;},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();return;}if(!canNav()||e.target.closest('input,textarea'))return;const cur=Math.round(site.uTarget*N);if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();site.target=Math.min(N,cur+1)/N;}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();site.target=Math.max(0,cur-1)/N;}});
 // ---- sound: AI lofi track + thunder + paper
 let A=null,soundOn=false;
 function audio(){if(A)return A;const ac=new (window.AudioContext||window.webkitAudioContext)();const out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;out.connect(comp).connect(ac.destination);
@@ -8241,17 +8295,20 @@ function enter(withSound){if(started)return;started=true;if(withSound)setSound(t
 $('#goSnd').onclick=()=>enter(true);$('#goMute').onclick=()=>enter(false);
 // ---- hook into the sea
 const HASH={home:9};SV.forEach((s,i)=>HASH[s.id]=i+1);
-window.__navSt=HASH[location.hash.slice(1)]||0;
+window.__navU=(HASH[location.hash.slice(1)]||0)/N;
+let moving=false,shown=-1;
+function tick(){if(!site)return;const p=site.u*N,i=Math.round(p),still=Math.abs(p-i)<0.035&&Math.abs(site.uTarget-site.u)<0.004;
+ if(still&&shown!==i){shown=i;moving=false;ui(i,true);}
+ else if(!still&&!moving){moving=true;shown=-1;sfx('whoosh');hero.classList.add('off');cue.classList.add('off');card.classList.remove('on');about.classList.remove('on');document.body.classList.remove('cardon');}
+ if(!still){clab.textContent=i===0?'출항':i===N?'나나토피아 본섬':`${i} / 8 · ${SV[i-1].n}`;ticks.forEach((t,k)=>t.classList.toggle('lit',k<=i));}}
 (function wait(){const T=window.TW;
  const nogl=document.getElementById('tw-nogl');if(nogl&&!nogl.hidden){gate.classList.add('ready');$('#gbar').style.transform='scaleX(1)';return;}
  if(!T||!T.site||!T.stats){setTimeout(wait,100);return;}
  site=T.site;const fr=T.stats.frames||0;$('#gbar').style.transform=`scaleX(${Math.min(1,0.2+fr/12)})`;
  if(fr<10){setTimeout(wait,100);return;}
  gate.classList.add('ready');
- site.onArrive=i=>{ui(i,true);};site.onDepart=i=>{ui(cur);sfx('whoosh');};
  site.onBolt=()=>{const fl=$('#flash');fl.animate([{opacity:0},{opacity:.85,offset:.08},{opacity:.1,offset:.22},{opacity:.7,offset:.32},{opacity:0}],{duration:900});sfx('thunder');};
- ui(site.station,false);})();
-setInterval(()=>{if(site&&site.moving){const p=site.pos;const i=Math.round(p);if(clab)clab.textContent=i===0?'출항':i===N?'나나토피아 본섬':`${i} / 8 · ${SV[i-1].n}`;}},200);
+ setInterval(tick,120);tick();})();
 })();
 </script>
 </body>
