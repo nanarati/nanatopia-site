@@ -214,7 +214,7 @@ parts=parts.filter(p=>(p.l-=0.013)>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;
 // ---------------------------------------------------------------- lo-fi sound (off by default)
 let A=null;function audio(){if(A)return A;const ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
  const out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;out.connect(comp).connect(ac.destination);
- const el=new Audio('bgm.m4a');el.loop=true;el.preload='auto';el.crossOrigin='anonymous';const src=ac.createMediaElementSource(el);src.connect(out);
+ const el=new Audio('bgm.mp4');el.loop=true;el.preload='auto';el.crossOrigin='anonymous';const src=ac.createMediaElementSource(el);src.connect(out);
  const nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),nd=nb.getChannelData(0);let bb=0;for(let i=0;i<nd.length;i++){bb=(bb+0.02*(Math.random()*2-1))/1.02;nd[i]=bb*3.2;}
  A={ac,out,el,whoosh(){const t=ac.currentTime;const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(1800,t+1.1);const gg=ac.createGain();gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(0.22,t+0.6);gg.gain.exponentialRampToValueAtTime(0.001,t+2.4);s.connect(f).connect(gg).connect(out);s.start(t,Math.random());s.stop(t+2.5);}};return A;}
 const snd=document.getElementById('snd');let soundOn=false;
