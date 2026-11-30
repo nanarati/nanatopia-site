@@ -206,7 +206,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const c=S[s
 let sailing=0,streaks=[];
 function f2s(fx,fy){const v=[...L,...T].find(x=>x&&x.classList.contains('on'));if(!v)return null;const r=v.getBoundingClientRect();const sc=Math.max(r.width/1600,r.height/900),dw=1600*sc,dh=900*sc;const op=getComputedStyle(v).objectPosition.split(' ').map(x=>parseFloat(x)/100);return{x:(r.left+(r.width-dw)*op[0]+fx*dw)*devicePixelRatio,y:(r.top+(r.height-dh)*op[1]+fy*dh)*devicePixelRatio,s:dw/1600};}
 function sailFx(){if(!sailing)return;const k=Math.min(1,(performance.now()-sailing)/3100),pw=Math.sin(k*Math.PI);const b=f2s(.15,.765);if(!b)return;const dp=devicePixelRatio;
- for(let n=0;n<Math.round(5*pw+1);n++)parts.push({x:b.x+(Math.random()*30-10)*b.s*dp,y:b.y+(Math.random()*8-4)*b.s*dp,vx:-(2+Math.random()*4.5)*dp*(0.6+pw),vy:-(Math.random()*1.6)*dp,l:.9,s:(Math.random()*1.6+.6)*dp,c:Math.random()<.6?'#ffffff':'#ffd9a0',gr:.05*dp});
+
  if(Math.random()<.5*pw+.1){const w=f2s(Math.random(),.62+Math.random()*.33);if(w)streaks.push({x:w.x,y:w.y,len:(40+Math.random()*140)*dp,v:(10+Math.random()*16)*dp*(0.5+pw),l:1});}}
 (function loop(){g.clearRect(0,0,W,H);sailFx();
  streaks=streaks.filter(q=>(q.l-=0.03)>0&&q.x>-q.len);g.lineCap='round';for(const q of streaks){q.x-=q.v;const gr=g.createLinearGradient(q.x,0,q.x+q.len,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,`rgba(255,255,255,${.35*q.l})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=gr;g.lineWidth=1.4*devicePixelRatio;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x+q.len,q.y);g.stroke();}
