@@ -149,9 +149,10 @@ const N=S.length-1;
 // ---------------------------------------------------------------- videos (lazy)
 const stage=document.getElementById('stage'),fxc=document.getElementById('fx');
 const mk=(src,loop)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload='none';v.dataset.src=src;stage.insertBefore(v,fxc);return v;};
-const L=S.map((s,i)=>mk(`v/l${i}.mp4`,true)), T=S.map((s,i)=>i?mk(`v/t${i}.mp4`,false):null);
+const VD=(Math.min(screen.width,screen.height)<900||matchMedia('(max-aspect-ratio:1/1)').matches||(navigator.connection&&navigator.connection.saveData))?'v/m/':'v/';
+const L=S.map((s,i)=>mk(`${VD}l${i}.mp4`,true)), T=S.map((s,i)=>i?mk(`${VD}t${i}.mp4`,false):null);
 const want=v=>{if(v&&!v.src){v.src=v.dataset.src;v.preload='auto';v.load();}};
-function prefetch(i){want(L[i]);want(T[i+1]);want(L[i+1]);want(T[i]);if(i>0)want(L[i-1]);}
+function prefetch(i){want(L[i]);want(T[i+1]);want(L[i+1]);want(T[i+2]);want(L[i+2]);want(T[i]);if(i>0)want(L[i-1]);}
 const show=v=>[...L,...T].forEach(x=>x&&x.classList.toggle('on',x===v));
 // ---------------------------------------------------------------- state
 let stop=0,busy=false,queue=0;
@@ -165,12 +166,12 @@ function ui(){const at=!busy;hero.classList.toggle('off',!(stop===0&&at));cue.st
  ticks.forEach((t,i)=>t.classList.toggle('lit',i<=stop));document.documentElement.style.setProperty('--c',S[stop].c);}
 // forward: play transition stop+1 by itself, then settle on its loop
 function forward(){if(stop>=N)return;if(busy){queue=Math.min(queue+1,2);return;}busy=true;ui();const i=stop+1,t=T[i];want(t);want(L[i]);
- const go=()=>{t.currentTime=0;t.playbackRate=1.9;show(t);t.play().catch(()=>{});L[stop].pause();};
+ const go=()=>{t.currentTime=0;t.playbackRate=2.6;show(t);t.play().catch(()=>{});L[stop].pause();};
  t.readyState>=2?go():t.addEventListener('canplay',go,{once:true});
  t.onended=()=>{stop=i;L[i].currentTime=0;L[i].play().catch(()=>{});show(L[i]);busy=false;prefetch(i);ui();sfx();if(queue>0){queue--;setTimeout(forward,250);}};}
 function backward(){if(stop<=0)return;if(busy)return;busy=true;ui();const t=T[stop],j=stop-1;want(L[j]);t.pause();
  const run=()=>{t.currentTime=Math.max(0,t.duration-0.05);show(t);L[stop].pause();let last=performance.now();
-  (function step(now){const dt=(now-last)/1000;last=now;const nt=t.currentTime-dt*3.2;
+  (function step(now){const dt=(now-last)/1000;last=now;const nt=t.currentTime-dt*4.5;
    if(nt<=0.03){stop=j;L[j].currentTime=0;L[j].play().catch(()=>{});show(L[j]);busy=false;prefetch(j);ui();return;}
    if(!t.seeking)t.currentTime=nt;requestAnimationFrame(step);})(last);};
  t.readyState>=1?run():t.addEventListener('loadedmetadata',run,{once:true});}
@@ -178,7 +179,7 @@ function goTo(i){if(busy||i===stop)return;queue=0;want(L[i]);busy=true;ui();cons
  const fin=()=>{L[stop].pause();stop=i;v.currentTime=0;v.play().catch(()=>{});show(v);busy=false;prefetch(i);ui();};
  v.readyState>=2?fin():v.addEventListener('canplay',fin,{once:true});}
 // input
-let lock=0,acc=0,accT=0;addEventListener('wheel',e=>{if(document.getElementById('lb').classList.contains('open'))return;if(e.target.closest('.form'))return;const now=performance.now();if(now<lock)return;if(now-accT>350)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)<90)return;const d=acc;acc=0;lock=now+900;d>0?forward():backward();},{passive:true});
+let lock=0,acc=0,accT=0;addEventListener('wheel',e=>{if(document.getElementById('lb').classList.contains('open'))return;if(e.target.closest('.form'))return;const now=performance.now();if(now<lock)return;if(now-accT>350)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)<90)return;const d=acc;acc=0;lock=now+600;d>0?forward():backward();},{passive:true});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>70&&!e.target.closest('.form'))d>0?forward():backward();ty=null;},{passive:true});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();forward();}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();backward();}if(e.key==='Escape')closeLb();});
