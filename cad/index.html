@@ -317,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="me" class="me-scroll"><div class="me-sticky">
  <div class="wrap me">
   <div class="me-stage">
-   <div class="me-media" id="meCard"><video id="mev" src="me/me.mp4" poster="me/poster.webp" muted playsinline preload="auto"></video><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
+   <div class="me-media" id="meCard"><canvas id="photo3d"></canvas><video id="mev" src="me/me.mp4" muted playsinline loop preload="auto" style="display:none"></video><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
   </div>
   <div class="me-txt rv">
    <div class="eyebrow mono">ENGINEER</div>
@@ -547,13 +547,34 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  }
 })();
 
-// ===== engineer scroll video =====
+// ===== engineer: depth-3D photo + live monitor video, driven by scroll =====
 (function(){
- const sec=document.getElementById('me'),v=document.getElementById('mev');if(!v)return;let cur=0,dur=0;
- v.addEventListener('loadedmetadata',()=>{dur=v.duration});v.load();
- function tick(){requestAnimationFrame(tick);if(!dur)return;const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));cur+=(p-cur)*.12;
-  const t=cur*(dur-.05);if(Math.abs(v.currentTime-t)>.02)v.currentTime=t;}
+ const sec=document.getElementById('me'),cv=document.getElementById('photo3d'),v=document.getElementById('mev');
+ const gl=cv&&cv.getContext('webgl');if(!gl)return;
+ const vs='attribute vec2 p;varying vec2 q;void main(){q=p*.5+.5;q.y=1.-q.y;gl_Position=vec4(p,0,1);}';
+ const fs='precision mediump float;varying vec2 q;uniform sampler2D I,D;uniform vec2 M,S;uniform float Z;void main(){vec2 uv=((q-.5)*S)/Z+.5;float d=texture2D(D,uv).r;vec2 u=uv;for(int i=0;i<4;i++){d=texture2D(D,u).r;u=uv-M*(d-.45)*.05;}gl_FragColor=vec4(texture2D(I,clamp(u,.001,.999)).rgb,1);}';
+ const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n);
+ const mk=unit=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t};
+ const tI=mk(0),tD=mk(1);let iw=3,ih=4,ready=0,haveVid=false;
+ const po=new Image();po.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,po);iw=po.naturalWidth;ih=po.naturalHeight;ready|=1};po.src='me/poster.webp';
+ const di=new Image();di.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tD);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,di);ready|=2};di.src='me/depth.jpg';
+ gl.uniform1i(U('I'),0);gl.uniform1i(U('D'),1);
+ v.addEventListener('playing',()=>haveVid=true);
+ let vis=false,x=0,y=0,tx=0,ty=0,last=0;
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)v.play().catch(()=>{});else v.pause()},{rootMargin:'100px'}).observe(cv);
+ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;last=performance.now()});
+ function tick(t){requestAnimationFrame(tick);if(!vis||ready!==3)return;
+  const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)}
+  const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
+  if(t-last>1200){tx=(p*2-1)*.9+Math.sin(t/2400)*.15;ty=Math.sin(t/3100)*.25-(p-.5)*.3}
+  x+=(tx-x)*.08;y+=(ty-y)*.08;
+  if(haveVid&&v.readyState>=2){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);}
+  const ca=W/H,ia=iw/ih;gl.uniform2f(U('S'),ca>ia?1:ca/ia,ca>ia?ia/ca:1);gl.uniform2f(U('M'),x,y);gl.uniform1f(U('Z'),1.04+p*.06);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
  requestAnimationFrame(tick);
 })();
 // ===== scrolly CAD hero =====
