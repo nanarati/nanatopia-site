@@ -190,6 +190,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .lab u{width:26px}.lab div{left:30px;top:-13px}.lab.l u{left:-26px}.lab.l div{right:30px}
  .cue{display:none}
 }
+
+.xhero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#040a16}
+#xr{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.xhero .hero-txt{pointer-events:none}
+.phase1{position:absolute;inset:0;display:flex;align-items:center;padding-top:64px;pointer-events:none}
+.phase1 .wrap{width:100%}.phase1 h2{font-size:clamp(30px,3.6vw,52px)}.phase1 .sub{max-width:470px}
+@media(max-width:900px){.phase1{align-items:flex-end;padding:0 0 48px}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
@@ -223,9 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <a href="#contact" class="btn sm">무료 견적</a>
 </div></nav>
 
-<section id="top" class="scrolly">
- <div class="stage">
-  <canvas id="cv"></canvas>
+<header class="xhero" id="top">
+  <canvas id="xr"></canvas>
   <div class="shade"></div>
   <div class="hero-txt" id="htxt"><div class="wrap">
    <div class="tag mono">CAD MODELING OUTSOURCING</div>
@@ -234,6 +240,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="cta"><a href="#contact" class="btn">도면 보내고 견적 받기 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
    <div class="chips"><span>24시간 안에 견적</span><span>간섭 자동 검사</span><span>STEP 납품</span><span>도면 비밀 유지</span></div>
   </div></div>
+  <div class="cue mono" id="cue"><span></span>SCROLL</div>
+</header>
+<section id="real" class="scrolly">
+ <div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="shade"></div>
+  <div class="phase1" id="ph1"><div class="wrap">
+   <div class="eyebrow mono">REAL CAD · SCROLL</div>
+   <h2>스크롤하면,<br>진짜 설계가 열립니다.</h2>
+   <p class="sub">AI 그림이 아닙니다. 실제로 모델링한 장비를 부품 단위로 분해해 보여드립니다.</p>
+  </div></div>
   <div class="phase2" id="ph2"><div class="wrap">
    <div class="eyebrow mono">REAL CAD · NOT AI IMAGE</div>
    <h2>부품 66개,<br>하나도 겹치지 않게.</h2>
@@ -241,7 +258,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="qa mono"><b>INTERFERENCE CHECK</b><span>66 PARTS · 0 CLASH ✓</span></div>
   </div></div>
   <div id="labels"></div>
-  <div class="cue mono" id="cue"><span></span>SCROLL</div>
  </div>
 </section>
 
@@ -423,11 +439,47 @@ document.querySelectorAll('.wk').forEach(c=>c.querySelectorAll('.tabs button').f
  c.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
  c.querySelectorAll('.pane [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===b.dataset.v));}));
 document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
+
+// ===== X-ray hero =====
+(function(){
+ const cv=document.getElementById('xr'),cx=cv.getContext('2d'),mob=matchMedia('(max-width:900px)').matches,sfx=mob?'_m':'';
+ const A=new Image(),B=new Image();let ok=0,W,H,dpr,scan=1.1,mx=-1,mAt=0,start=0,vis=true;
+ A.src='hero/metal'+sfx+'.webp';B.src='hero/wire'+sfx+'.webp';
+ const done=()=>{if(++ok==2){size();start=performance.now();requestAnimationFrame(tick)}};A.onload=done;B.onload=done;
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+ addEventListener('resize',size);
+ cv.parentElement.addEventListener('pointermove',e=>{mx=e.clientX/W;mAt=performance.now()},{passive:true});
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ function geo(){const iw=A.naturalWidth,ih=A.naturalHeight;let s,ox,oy;
+  if(mob){s=Math.max(W/iw*1.55,(H*.6)/ih);ox=W/2-.64*iw*s;oy=Math.max(40,H*.05)}
+  else{s=Math.max(W/iw,H/ih)*1.12;ox=W-iw*s*.95;oy=(H-ih*s)/2+H*.02}
+  return{s,ox,oy,w:iw*s,h:ih*s}}
+ function tick(t){requestAnimationFrame(tick);if(!vis)return;
+  const g=geo(),k=Math.min(1,(t-start)/1600);
+  const idle=(mob?.55:.6)+(mob?.25:.2)*Math.sin((t-start)/1000*.75);
+  let want=(t-mAt<2200&&mx>=0)?mx:(k<1?1.1-(1.1-idle)*(1-Math.pow(1-k,3)):idle);
+  scan+=(want-scan)*(t-mAt<2200?.16:.06);
+  const x=scan*W;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#040a16';cx.fillRect(0,0,W,H);
+  cx.drawImage(B,g.ox,g.oy,g.w,g.h);
+  cx.save();cx.beginPath();cx.rect(x,0,W-x,H);cx.clip();cx.drawImage(A,g.ox,g.oy,g.w,g.h);cx.restore();
+  let gr=cx.createLinearGradient(x-110,0,x+110,0);
+  gr.addColorStop(0,'rgba(63,224,255,0)');gr.addColorStop(.40,'rgba(63,224,255,.10)');gr.addColorStop(.5,'rgba(63,224,255,.30)');gr.addColorStop(.6,'rgba(63,224,255,.08)');gr.addColorStop(1,'rgba(63,224,255,0)');
+  cx.globalCompositeOperation='lighter';cx.fillStyle=gr;cx.fillRect(x-110,0,220,H);
+  cx.fillStyle='rgba(120,240,255,.9)';cx.fillRect(x-1,0,2,H);
+  cx.fillStyle='rgba(63,224,255,.18)';for(let y=(t/30)%5;y<H;y+=5)cx.fillRect(x-30,y,60,1);
+  cx.globalCompositeOperation='source-over';
+  // edge fades
+  const C='4,10,22';const y2=g.oy+g.h;
+  gr=cx.createLinearGradient(0,y2-160,0,y2);gr.addColorStop(0,`rgba(${C},0)`);gr.addColorStop(1,`rgba(${C},1)`);cx.fillStyle=gr;cx.fillRect(0,y2-160,W,161);cx.fillStyle=`rgb(${C})`;cx.fillRect(0,y2,W,H);
+  if(g.oy>0){gr=cx.createLinearGradient(0,g.oy,0,g.oy+80);gr.addColorStop(0,`rgba(${C},1)`);gr.addColorStop(1,`rgba(${C},0)`);cx.fillStyle=gr;cx.fillRect(0,g.oy-1,W,81);cx.fillStyle=`rgb(${C})`;cx.fillRect(0,0,W,g.oy)}
+ }
+})();
 // ===== scrolly CAD hero =====
 (function(){
  const N=100, mob=matchMedia('(max-width:900px)').matches, dir=mob?'seq/m/':'seq/d/';
- const cv=document.getElementById('cv'), cx=cv.getContext('2d'), sec=document.getElementById('top');
- const htxt=document.getElementById('htxt'), ph2=document.getElementById('ph2'), cue=document.getElementById('cue'), labs=document.getElementById('labels');
+ const cv=document.getElementById('cv'), cx=cv.getContext('2d'), sec=document.getElementById('real');
+ const htxt=document.getElementById('ph1'), ph2=document.getElementById('ph2'), cue=document.getElementById('cue'), labs=document.getElementById('labels');
  const imgs=new Array(N); let line=null, LAB=null;
  const LDEF=[['rail','LM 가이드','구매품 · 레일+블록','r'],['cyl','가이드 공압 실린더','구매품 · Z축 구동','r'],['cup','진공 패드','구매품 · Ø30 벨로즈','r'],['beam','알루미늄 프로파일','40×80 · 구조 프레임','r'],['tray','POM 트레이','가공품 · 6구 포켓','r'],['valve','솔레노이드 밸브','구매품 · 3연','r'],['chain','케이블 체인','배선·배관 가이드','r']];
  const MOBL=['rail','cyl','tray','valve'];const DESK=['rail','cyl','tray','valve','chain'];
@@ -439,39 +491,47 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
   if(mob){s=Math.max(W/iw*1.9,(H*.6)/ih);ox=W/2-.67*iw*s;oy=Math.max(56,H*.06)}
   else{s=H/ih*.94;ox=W-iw*s*.97;oy=(H-ih*s)/2+H*.03}
   return{s,ox,oy,iw,ih}}
- let cur=0,target=0,intro=0,introStart=0,last=-1;
+ let cur=0,target=0,intro=0,introStart=0,last=-1,scan=1.05,scanT=.55,mouseX=-1,mouseAt=0,t0=0;const SC=0.0001;
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){mouseX=e.clientX/W;mouseAt=performance.now()}},{passive:true});
  function prog(){const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
  function nearest(i){for(let d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null}
  function draw(force){
-  const p=cur, fi=Math.round(Math.min(1,p/.82)*(N-1)), im=nearest(fi);
+  const p=cur, fi=Math.round(Math.min(1,Math.max(0,(p-SC)/.74))*(N-1)), im=nearest(fi);
   if(!im)return;
   const g=geo(im);
   cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#040a16';cx.fillRect(0,0,W,H);
-  if(intro<1&&line){
+  if(p<SC&&line){
    cx.drawImage(line,g.ox,g.oy,g.iw*g.s,g.ih*g.s);
-   const e=intro<.5?2*intro*intro:1-Math.pow(-2*intro+2,2)/2, x=g.ox+g.iw*g.s*(.3+.72*e);
-   cx.save();cx.beginPath();cx.rect(0,0,x,H);cx.clip();cx.drawImage(imgs[0]||im,g.ox,g.oy,g.iw*g.s,g.ih*g.s);cx.restore();
-   const gr=cx.createLinearGradient(x-60,0,x+8,0);gr.addColorStop(0,'rgba(63,224,255,0)');gr.addColorStop(.85,'rgba(63,224,255,.35)');gr.addColorStop(1,'rgba(160,245,255,.95)');
-   cx.fillStyle=gr;cx.fillRect(x-60,0,68,H);
+   const x=scan*W;
+   cx.save();cx.beginPath();cx.rect(x,0,W-x,H);cx.clip();cx.drawImage(imgs[0]||im,g.ox,g.oy,g.iw*g.s,g.ih*g.s);cx.restore();
+   // x-ray band
+   let gr=cx.createLinearGradient(x-90,0,x+90,0);
+   gr.addColorStop(0,'rgba(63,224,255,0)');gr.addColorStop(.42,'rgba(63,224,255,.10)');gr.addColorStop(.5,'rgba(63,224,255,.28)');gr.addColorStop(.58,'rgba(63,224,255,.10)');gr.addColorStop(1,'rgba(63,224,255,0)');
+   cx.fillStyle=gr;cx.fillRect(x-90,0,180,H);
+   cx.fillStyle='rgba(190,250,255,.95)';cx.fillRect(x-1,0,2,H);
+   cx.fillStyle='rgba(63,224,255,.5)';for(let y=(t0/18)%6;y<H;y+=6)cx.fillRect(x-24,y,48,1);
   } else cx.drawImage(im,g.ox,g.oy,g.iw*g.s,g.ih*g.s);
   {const B='4,10,22',fw=g.iw*g.s,fh=g.ih*g.s,y2=g.oy+fh;let gr=cx.createLinearGradient(0,y2-140,0,y2);gr.addColorStop(0,`rgba(${B},0)`);gr.addColorStop(1,`rgba(${B},1)`);cx.fillStyle=gr;cx.fillRect(0,y2-140,W,141);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,y2,W,H);
    gr=cx.createLinearGradient(0,g.oy,0,g.oy+90);gr.addColorStop(0,`rgba(${B},1)`);gr.addColorStop(1,`rgba(${B},0)`);cx.fillStyle=gr;cx.fillRect(0,g.oy-1,W,91);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,0,W,g.oy);
    if(g.ox>0){gr=cx.createLinearGradient(g.ox,0,g.ox+120,0);gr.addColorStop(0,`rgba(${B},1)`);gr.addColorStop(1,`rgba(${B},0)`);cx.fillStyle=gr;cx.fillRect(g.ox-1,0,121,H);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,0,g.ox,H)}}
   // overlays
-  const a1=Math.max(0,1-p/.08), a2=Math.min(1,Math.max(0,(p-.62)/.12));
-  htxt.style.opacity=a1;htxt.style.transform=`translateY(${-p*120}px)`;htxt.style.pointerEvents=a1>.5?'auto':'none';
-  ph2.style.opacity=a2;ph2.style.transform=`translateY(${(1-a2)*30}px)`;cue.style.opacity=a1;
+  const a1=Math.max(0,1-Math.max(0,p-.04)/.12), a2=Math.min(1,Math.max(0,(p-.62)/.12));
+  htxt.style.opacity=a1;htxt.style.transform=`translateY(${-p*120}px)`;
+  ph2.style.opacity=a2;ph2.style.transform=`translateY(${(1-a2)*30}px)`;
   if(LAB){const L=LAB[fi];labs.querySelectorAll('.lab').forEach((el,k)=>{const q=L&&L[el.dataset.k];if(!q)return;
    const o=Math.min(1,Math.max(0,(p-.5-k*.025)/.08))*(p>.98?1:1);
    el.style.opacity=o;el.style.transform=`translate(${g.ox+q[0]*g.iw*g.s}px,${g.oy+q[1]*g.ih*g.s}px)`})}
  }
  function tick(t){
   target=prog(); cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0004)cur=target;
-  if(introStart&&intro<1){intro=Math.min(1,(t-introStart)/2300);if(target>.01)intro=1}
+  t0=t;
+  const idle=.56+.2*Math.sin((t-(introStart||t))/1000*.7);
+  let want=(introStart&&t>introStart)?((t-mouseAt<2500&&mouseX>=0)?Math.min(.97,Math.max(.03,mouseX)):idle):1.05;
+  const k=Math.min(1,Math.max(0,cur/SC)); want=want*(1-k)+(-0.08)*k;
+  scan+=(want-scan)*(t-mouseAt<2500?.14:.05);
   draw();requestAnimationFrame(tick)}
  addEventListener('resize',size);
- const li=new Image();li.src=dir+'line.webp';
- Promise.all([load(0),new Promise(r=>{li.onload=()=>{line=li;r()};li.onerror=r})]).then(()=>{size();introStart=performance.now()+400;requestAnimationFrame(tick);
+ Promise.all([load(0)]).then(()=>{size();introStart=performance.now()+400;requestAnimationFrame(tick);
   let i=1;const next=()=>{if(i>=N)return;const k=i++;load(k).then(next)};for(let c=0;c<6;c++)next()});
 })();
 </script>
