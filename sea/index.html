@@ -4,242 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NANATOPIA — 상상이 항해를 시작하는 곳</title>
+<meta name="description" content="캐릭터, AI 음악, AI 포토, 게임, 3D 웹, 앱, CAD, 퀀트 프로그램까지. 생각만 하던 것을 실제로 쓰는 결과물로 만드는 스튜디오, 나나토피아.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, cinematic, few words
-   IDEA: a glowing paper boat (an idea) sails a real-time sea; each lighthouse island it passes is a service; it lands at NANATOPIA at dawn
-   PICTURE: full-bleed WebGL ocean (dusk -> night -> dawn), lighthouses light up as the boat arrives
-   COLOUR: the sky does the colour; UI is warm white ink + lantern amber #ffc58a on glass
-   TYPE: Unbounded display + Noto Sans KR */
-:root{color-scheme:dark;--ink:#f7f3ee;--mut:#d9d2cc;--amber:#ffc58a;--deep:#0b1420}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--deep)}
-body{margin:0;color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-[hidden]{display:none!important}
-#tw-root{position:fixed;inset:0;background:var(--deep);overflow:hidden;z-index:0}
-#tw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
-#tw-ui{display:none}
-#tw-loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--deep);color:var(--mut);transition:opacity .9s;z-index:50;pointer-events:none;text-align:center}
-#tw-loading.tw-done{opacity:0}
-#tw-loading b{display:block;font:600 14px 'Unbounded',sans-serif;letter-spacing:.3em;color:var(--amber);margin-bottom:12px}
-#tw-loading span{font-size:14px}
-#tw-nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:linear-gradient(#2a2440,#e8a07a)}
-#track{position:relative;z-index:1;height:1000vh;pointer-events:none}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,16px)}
-.brand{font:700 15px 'Unbounded',sans-serif;letter-spacing:.16em;text-decoration:none;min-height:44px;display:flex;align-items:center;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#16202c;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 15px 'Noto Sans KR',sans-serif}
-.btn.ghost{background:rgba(10,18,30,.28);color:var(--ink);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px)}
-.rail{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:2px}
-.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:34px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer;font:500 13px 'Noto Sans KR',sans-serif;padding:0 4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.rail i{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:.3s}
-.rail span{opacity:0;transition:opacity .3s}
-.rail button:hover span,.rail button.on span{opacity:1}
-.rail button.on{color:#fff}.rail button.on i{background:var(--amber);border-color:var(--amber);transform:scale(1.35);box-shadow:0 0 12px var(--amber)}
-.panel{position:fixed;z-index:10;opacity:0;pointer-events:none;will-change:opacity,transform}
-.hero{left:0;right:0;top:13vh;text-align:center;padding:0 20px}
-.hero h1{margin:0;font:700 clamp(40px,7.4vw,108px)/1 'Unbounded','Noto Sans KR',sans-serif;letter-spacing:-.01em;text-shadow:0 4px 50px rgba(60,20,30,.35)}
-.hero p{margin:18px auto 0;max-width:32ch;font-size:clamp(16px,1.4vw,19px);font-weight:500;text-shadow:0 1px 2px rgba(40,20,30,.7),0 2px 18px rgba(40,20,30,.8)}
-.cue{left:50%;bottom:5vh;transform:translateX(-50%);text-align:center;font:600 11px 'Unbounded',sans-serif;letter-spacing:.24em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.cue::after{content:'';display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
+:root{--c:#ffc58a;--ink:#fbf7f2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#05060f;color:var(--ink);font:400 16px/1.6 'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+#tw-root{position:fixed;inset:0}
+#tw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tw-ui,#tw-loading{display:none!important}
+#tw-nogl{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;background:#0b0c22 url(isles/i9.webp) center/contain no-repeat;z-index:5}
+#tw-nogl[hidden]{display:none}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px 'Noto Sans KR',sans-serif;border-radius:999px;padding:0 18px;min-height:44px;border:1px solid rgba(255,255,255,.4);background:rgba(8,10,28,.42);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.16)}.btn:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.btn.solid{background:#fff;color:#141228;border-color:#fff}.btn.solid:hover{transform:translateY(-1px);background:#fff}
+/* gate */
+#gate{position:fixed;inset:0;z-index:90;background:#05060f;display:grid;place-items:center;text-align:center;transition:opacity 1.6s ease,visibility 0s 1.6s}
+#gate.open{opacity:0;visibility:hidden}
+#gate .logo{font:700 clamp(22px,4vw,34px) 'Unbounded';letter-spacing:.38em;margin:0 0 10px;padding-left:.38em}
+#gate .tag{margin:0 0 34px;color:#c9c4dc;font-size:15px}
+#gate .go{min-height:56px;padding:0 30px;font-size:16px;letter-spacing:.02em}
+#gate .mute{display:block;margin:16px auto 0;background:none;border:0;color:#9c97b4;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#gate .bar{width:140px;height:1px;margin:0 auto 34px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+#gate .bar i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+#gate.ready .bar{opacity:0;transition:opacity .6s}
+#gate .gacts{opacity:.25;pointer-events:none;transition:opacity .6s}#gate.ready .gacts{opacity:1;pointer-events:auto}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 0}
+.brand{all:unset;cursor:pointer;font:700 15px 'Unbounded';letter-spacing:.22em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hbtns{display:flex;gap:8px}
+.ic{width:44px;padding:0}
+/* compass */
+.compass{position:fixed;top:max(26px,calc(env(safe-area-inset-top) + 12px));left:50%;transform:translateX(-50%);z-index:29;width:min(360px,38vw)}
+.compass .bar{position:relative;height:14px}
+.compass .bar::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 6%,rgba(255,255,255,.55) 94%,transparent)}
+.compass .t{all:unset;cursor:pointer;position:absolute;top:2px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(10,12,30,.35);transition:.35s}
+.compass .t::after{content:'';position:absolute;inset:-12px}
+.compass .t.lit{background:var(--tc);border-color:var(--tc);box-shadow:0 0 10px var(--tc)}
+.compass .t.home{width:12px;height:12px;margin-left:-6px;top:.5px}
+.compass .lbl{margin-top:8px;text-align:center;font:600 11px 'Unbounded','Noto Sans KR';letter-spacing:.12em;text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+/* hero */
+.hero{position:fixed;left:0;right:0;top:13vh;text-align:center;z-index:10;padding:0 20px;pointer-events:none;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero h1{margin:0;font:700 clamp(40px,6.6vw,96px)/1.06 'Noto Sans KR';letter-spacing:-.025em;text-shadow:0 10px 50px rgba(60,20,40,.45)}
+.hero h1 span{display:block;clip-path:inset(0 0 100% 0)}
+.on .hero h1 span{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) .5s forwards}.on .hero h1 span:nth-child(2){animation-delay:.68s}
+.hero p{margin:18px auto 0;max-width:560px;font-size:clamp(15px,1.4vw,19px);opacity:0;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.on .hero p{animation:fade 1.2s 1.3s forwards}
+.hero .ctas{display:flex;gap:10px;justify-content:center;margin-top:24px;opacity:0;pointer-events:auto}
+.on .hero .ctas{animation:fade 1s 1.7s forwards}
+.hero.off{opacity:0;transform:translateY(-60px);pointer-events:none}.hero.off .ctas{pointer-events:none}
+@keyframes rise{to{clip-path:inset(0 0 0 0)}}@keyframes fade{to{opacity:1}}
+.cue{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;font:600 11px 'Unbounded';letter-spacing:.26em;text-align:center;transition:opacity .5s;text-shadow:0 1px 8px rgba(0,0,0,.4);opacity:0}
+.on .cue{opacity:1}.cue.off{opacity:0!important}
+.cue::after{content:'';display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.svc{top:50%;transform:translateY(-50%);width:min(410px,86vw);padding:26px 26px 24px;border-radius:26px;background:linear-gradient(160deg,rgba(14,22,36,.42),rgba(14,22,36,.22));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 20px 60px rgba(0,0,0,.18)}
-.svc.l{left:50%;top:auto;bottom:3.5vh;padding:22px 24px 20px;transform:translateX(-50%);width:min(820px,84vw);display:grid;grid-template-columns:minmax(220px,auto) 1fr;column-gap:34px;align-items:start}
-.svc.l .k{grid-column:1;grid-row:1}.svc.l h2{grid-column:1;grid-row:2}.svc.l>p:not(.k){grid-column:2;grid-row:1/3;margin:0}.svc.l ul:not(.works){grid-column:2;grid-row:3}.svc.l .btn{grid-column:1;grid-row:3;justify-self:start;align-self:end}.svc.r{right:max(8vw,20px)}
-.svc .k{margin:0 0 10px;font:600 12px 'Unbounded',sans-serif;letter-spacing:.14em;color:var(--amber);display:flex;gap:10px;align-items:center}
-.svc .k em{font-style:normal;color:var(--mut);letter-spacing:.06em}
-.svc h2{margin:0;font:700 clamp(30px,3.4vw,44px)/1.1 'Unbounded','Noto Sans KR',sans-serif}
-.svc p{margin:12px 0 0;color:#efe9e4}
-.svc ul:not(.works){display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
-.svc ul:not(.works) li{font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
-.svc .btn{margin-top:20px}
-.home{left:0;right:0;top:12vh;text-align:center;padding:0 20px}
-.home h2{margin:0;font:700 clamp(34px,5.4vw,76px)/1.05 'Unbounded','Noto Sans KR',sans-serif;text-shadow:0 4px 40px rgba(60,20,30,.4)}
-.home p{margin:14px auto 22px;max-width:34ch;text-shadow:0 2px 20px rgba(30,20,30,.7)}
-#contact{position:relative;z-index:12;padding:16vh max(6vw,20px) 12vh;background:linear-gradient(rgba(11,20,32,0),rgba(11,20,32,.9) 14%,#0b1420)}
-.ct{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
-.ct h2{margin:0;font:700 clamp(30px,4vw,52px)/1.1 'Unbounded','Noto Sans KR',sans-serif}
-.ct .lead{color:var(--mut);margin:16px 0 0;max-width:34ch}
-form{display:grid;gap:14px;padding:clamp(20px,3vw,30px);border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
-label,legend{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
-fieldset{border:0;margin:0;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;font-weight:500}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);cursor:pointer}
-.chips input:checked+span{background:var(--ink);color:#16202c}
-.chips input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
-input[type=text],textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:16px}
-textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.err{color:#ffb4a8;font-size:14px;margin:6px 0 0;min-height:1em}
-.note{font-size:13px;color:var(--mut);margin:0}
-.done{display:none;padding:26px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
-footer{position:relative;z-index:12;padding:24px max(6vw,20px) 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#0b1420;border-top:1px solid rgba(255,255,255,.1)}
-.compass{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:19;width:min(340px,46vw);text-align:center;pointer-events:none;transition:opacity .4s}
-.compass .bar{position:relative;height:14px;margin:0 6px}
-.compass .bar::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 8%,rgba(255,255,255,.55) 92%,transparent)}
-.compass .t{position:absolute;top:3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(10,18,30,.3);transition:.4s}
-.compass .t.lit{background:var(--amber);border-color:var(--amber);box-shadow:0 0 10px var(--amber)}
-.compass .t.hm{width:11px;height:11px;margin-left:-5.5px;top:1px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.compass .me{position:absolute;top:-1px;width:2px;height:16px;margin-left:-1px;background:#fff;box-shadow:0 0 8px #fff;border-radius:2px}
-.compass .lab{margin-top:6px;font:600 11px 'Unbounded','Noto Sans KR',sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55);white-space:nowrap}
-.flyer{position:fixed;z-index:40;pointer-events:none;left:0;top:0;width:100vw;height:100vh}
-@media(max-width:760px){.compass{top:64px;width:min(300px,78vw)}}
-@media(max-width:760px){header{padding:12px 14px}.brand{font-size:13px}.btn{padding:0 15px;font-size:14px;min-height:42px}.rail{display:none}
- .svc.l,.svc.r{left:14px;right:14px;top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none;width:auto;padding:20px}
- .svc.l{display:block}.svc.l>p:not(.k){margin:12px 0 0}
- .svc .works{display:flex;overflow-x:auto;gap:8px;margin:14px -20px 0;padding:14px 20px 2px;scroll-snap-type:x mandatory}.svc .works li{flex:0 0 44%;min-width:150px;scroll-snap-align:start}.svc .wk{aspect-ratio:16/10}.svc ul:not(.works){display:none}
- .svc h2{font-size:28px}.svc p{font-size:15px}.hero{top:12vh}.ct,.row{grid-template-columns:1fr}}
+/* card */
+.card{position:fixed;z-index:12;left:max(4vw,20px);top:50%;width:min(440px,40vw);padding:26px 26px 22px;border-radius:24px;background:rgba(10,10,30,.62);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.28);opacity:0;transform:translate(-14px,-46%);pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.card .k{margin:0 0 8px;font:600 12px 'Unbounded','Noto Sans KR';letter-spacing:.12em;color:var(--c)}
+.card h2{margin:0;font:700 clamp(28px,2.8vw,40px)/1.15 'Noto Sans KR';letter-spacing:-.02em}
+.card .one{margin:10px 0 0;font-weight:500;font-size:17px}
+.card .d{margin:8px 0 0;color:#ddd8ee;font-size:14.5px}
+.card h3{margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#bdb6d6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
+.note{margin:12px 0 0;font-size:12px;color:#b9b3cf;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.card .acts .solid{background:var(--c);border-color:var(--c);color:#141228}
+/* about */
+.about{position:fixed;z-index:12;left:max(4vw,20px);top:50%;width:min(480px,44vw);padding:28px;border-radius:24px;background:rgba(14,10,30,.6);border:1px solid rgba(255,255,255,.18);opacity:0;transform:translate(-14px,-46%);pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.about.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.about h2{margin:0;font:700 clamp(28px,3vw,40px)/1.2 'Noto Sans KR'}
+.about p{margin:12px 0 0;color:#efe9ff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;text-align:center}
+.steps li::before{content:counter(s);display:block;font:600 11px 'Unbounded';color:var(--c);margin-bottom:2px}
+.groups{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:#ddd7ee}
+.groups b{color:#fff;font-weight:700;margin-right:6px}
+/* menu sheet */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(4,5,14,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .bx{width:min(560px,92vw);max-height:86vh;overflow:auto;padding:26px;border-radius:24px;background:#12122a;border:1px solid rgba(255,255,255,.14);transform:translateY(16px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .bx{transform:none}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet h2{margin:0;font-size:20px}
+.zone{margin:16px 0 0}.zone p{margin:0 0 8px;font:600 12px 'Unbounded','Noto Sans KR';letter-spacing:.1em;color:#bdb6d6}
+.zone .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jump{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:500}
+.jump:hover{background:rgba(255,255,255,.1)}.jump i{width:10px;height:10px;border-radius:50%;background:var(--tc);box-shadow:0 0 10px var(--tc);flex:none}
+/* form */
+.form .bx{max-width:540px}
+.form label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 13px;outline:none;font-size:16px}
+.form input:focus,.form textarea:focus{border-color:#fff}
+.form textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.25);transition:.15s}
+.chips input:checked+span{background:#fff;color:#141228;border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--c);outline-offset:2px}
+.prog{font:600 11px 'Unbounded';letter-spacing:.14em;color:#bdb6d6}
+.err{color:#ffb4b4;font-size:12.5px;min-height:18px;margin-top:4px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#cfc9e2;margin-top:14px}
+.agree input{margin-top:4px}
+.fnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.done{text-align:center;padding:30px 10px}
+.done b{display:block;font-size:24px;margin-bottom:8px}
+.flyer{position:fixed;inset:0;z-index:80;pointer-events:none}
+/* flash */
+#flash{position:fixed;inset:0;z-index:20;background:#eef3ff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ask-fab{display:none}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ header{padding:max(10px,env(safe-area-inset-top)) 14px 0}.brand{font-size:13px}
+ .hbtns .askb{display:none}
+ .compass{top:calc(max(10px,env(safe-area-inset-top)) + 54px);width:80vw}
+ .hero{top:21vh}.hero h1{font-size:clamp(36px,10.5vw,52px)}
+ .card,.about{left:10px;right:10px;width:auto;top:auto;bottom:0;transform:translateY(30px);border-radius:22px 22px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));max-height:52vh;overflow:auto}
+ .card.on,.about.on{transform:none}
+ .card .d{display:none}.card h2{font-size:28px}.card .one{font-size:15.5px;margin-top:6px}.card h3{margin-top:12px}
+ .steps{grid-template-columns:repeat(4,1fr);margin-top:12px}.steps li{padding:6px 2px;font-size:12px}.about p{font-size:14px}.about h2{font-size:24px}.groups{display:none}
+ .ask-fab{display:inline-flex;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:25;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s}
+ body.sheeton .ask-fab,body.cardon .ask-fab{opacity:0;pointer-events:none}
+ .sheet{place-items:end center}.sheet .bx{width:100%;border-radius:22px 22px 0 0;max-height:90vh;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:reduce){.cue::after{animation:none}}
-
-.svc .works{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);list-style:none}
-.works li{margin:0;padding:0;border:0;background:none;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.svc.on .works li{opacity:1;transform:none}
-.svc.on .works li:nth-child(2){transition-delay:.08s}.svc.on .works li:nth-child(3){transition-delay:.16s}.svc.on .works li:nth-child(4){transition-delay:.24s}
-.wk{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:16/8;border-radius:12px;position:relative;overflow:hidden;background:var(--g);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s}
-.wk:hover,.wk:focus-visible{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 2px var(--c)}
-.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wk .gl{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:rgba(255,255,255,.9);text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.wk .wv{position:absolute;left:12%;right:12%;top:30%;bottom:38%;display:flex;align-items:center;gap:3px}
-.wk .wv i{flex:1;background:rgba(255,255,255,.75);border-radius:2px}
-.wk .nm{position:absolute;left:0;right:0;bottom:0;padding:16px 9px 7px;font:500 11.5px/1.3 'Noto Sans KR',sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(4,8,14,.72);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
-.lb.open{opacity:1;pointer-events:auto}
-.lb .bx{width:min(960px,92vw);transform:scale(.96);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.lb.open .bx{transform:none}
-.lb .md{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--g,#111);display:grid;place-items:center;position:relative}
-.lb .md img,.lb .md video,.lb .md iframe{width:100%;height:100%;object-fit:contain;border:0;background:#000}
-.lb .md audio{width:80%}
-.lb .ph{text-align:center;color:#fff;padding:20px}.lb .ph b{display:block;font:700 22px 'Noto Sans KR',sans-serif;margin-bottom:8px}.lb .ph span{color:rgba(255,255,255,.8);font-size:14px}
-.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;color:#fff}
-.lb .cap h3{margin:0;font:700 18px 'Noto Sans KR',sans-serif}.lb .cap p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.lb .nav{display:flex;gap:8px}.lb .nav button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px}
-.lb .nav button:hover{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
-<script>(function(){if(!/[?&]bg(=|&|$)/.test(location.search))return;var d=document.documentElement;d.classList.add('bgmode');
-var st=document.createElement('style');st.textContent='html.bgmode,html.bgmode body{overflow:hidden!important;height:100%}html.bgmode body>*:not(#tw-root){display:none!important}html.bgmode #tw-ui,html.bgmode #tw-loading{display:none!important}';document.head.appendChild(st);
-var n=0,iv=setInterval(function(){n++;var ng=document.getElementById('tw-nogl');if(ng&&!ng.hidden){parent.postMessage('seaNoGL','*');clearInterval(iv);return;}
-if(window.TW&&TW.stats&&TW.stats.frames>8){parent.postMessage('seaReady','*');clearInterval(iv);}if(n>200){parent.postMessage('seaNoGL','*');clearInterval(iv);}},100);})();</script>
 <div id="tw-root">
   <canvas id="tw-canvas" aria-hidden="true"></canvas>
   <div id="tw-ui"></div>
-  <div id="tw-loading"><div><b>NANATOPIA</b><span>종이배를 바다에 띄우는 중…</span></div></div>
-  <div id="tw-nogl" hidden>이 페이지는 WebGL 2가 필요해요. 최신 Chrome, Edge, Firefox, Safari에서 열어 주세요.</div>
+  <div id="tw-loading"></div>
+  <div id="tw-nogl" hidden></div>
 </div>
-<header><a class="brand" href="#" id="home">NANATOPIA</a><div style="display:flex;gap:8px"><button class="btn ghost" id="snd" aria-pressed="false">소리 켜기</button><a class="btn" href="#contact">프로젝트 의뢰</a></div></header>
-<nav class="rail" id="rail" aria-label="항로"></nav>
-<div class="compass" id="compass" aria-hidden="true"><div class="bar" id="cbar"></div><div class="lab" id="clab">출항</div></div>
-<div id="panels">
-  <section class="panel hero" data-s="0"><h1>상상이 항해를<br>시작하는 곳</h1><p>작은 아이디어 하나가 결과물이 되기까지. 나나토피아의 바다를 건너 보세요.</p></section>
-  <div class="panel cue" data-s="0" aria-hidden="true">SCROLL TO SAIL</div>
-  <section class="panel home" data-s="7"><h2>NANATOPIA</h2><p>여기까지 온 당신의 상상, 이제 현실로 만들 차례예요.</p><a class="btn" href="#contact">프로젝트 의뢰하기</a></section>
-</div>
-<div id="track"></div>
-<section id="contact" aria-labelledby="ct-h">
-  <div class="ct">
-    <div><h2 id="ct-h">다음 항해는<br>당신의 상상입니다.</h2><p class="lead">기획이 정리되지 않아도 괜찮아요. 필요한 서비스를 고르고 하고 싶은 일을 적어 주세요.</p></div>
-    <div>
-      <div style="position:relative"><form id="form" novalidate>
-        <fieldset><legend>필요한 서비스</legend><div class="chips" id="chips"></div></fieldset>
-        <div class="row">
-          <div><label for="name">이름 / 회사명</label><input type="text" id="name" autocomplete="name"><p class="err" id="e-name"></p></div>
-          <div><label for="reach">연락처 / 이메일</label><input type="text" id="reach" autocomplete="email"><p class="err" id="e-reach"></p></div>
-        </div>
-        <div><label for="desc">프로젝트 설명</label><textarea id="desc" placeholder="예: 브랜드 캐릭터를 만들고, 그 캐릭터로 짧은 뮤직비디오도 만들고 싶어요."></textarea></div>
-        <button class="btn" type="submit" style="justify-self:start">견적 요청 보내기</button>
-        <p class="note">시안 단계라 아직 실제로 전송되지는 않습니다.</p>
-      </form>
-      <div class="done" id="done" role="status"><b>종이비행기가 출발했어요.</b><p class="note">확인 후 연락드릴게요. (시안: 실제 전송 기능은 연결 전입니다)</p></div></div>
+<div id="flash"></div>
+<div id="gate" role="dialog" aria-label="나나토피아 입장">
+  <div>
+    <p class="logo">NANATOPIA</p>
+    <p class="tag">종이배 한 척이 당신을 기다리고 있어요</p>
+    <div class="bar"><i id="gbar"></i></div>
+    <div class="gacts">
+      <button class="btn solid go" id="goSnd">소리 켜고 출항</button>
+      <button class="mute" id="goMute">소리 없이 둘러보기</button>
     </div>
   </div>
+</div>
+<header>
+  <button class="brand" id="brand" aria-label="처음으로">NANATOPIA</button>
+  <div class="hbtns">
+    <button class="btn ic" id="snd" aria-pressed="false" aria-label="소리 켜기">♪</button>
+    <button class="btn" id="menuBtn">서비스</button>
+    <button class="btn solid askb" data-ask="">의뢰하기</button>
+  </div>
+</header>
+<nav class="compass" aria-label="항해 진행"><div class="bar" id="cbar"></div><div class="lbl" id="clab">출항</div></nav>
+<section class="hero" id="hero">
+  <h1><span>상상이 항해를</span><span>시작하는 곳</span></h1>
+  <p>작은 아이디어 하나가 결과물이 되기까지. 나나토피아의 바다를 건너 보세요.</p>
+  <div class="ctas"><button class="btn solid" data-ask="">의뢰하기</button><button class="btn" id="heroMenu">서비스 보기</button></div>
 </section>
-<footer><span><b style="font-family:Unbounded;letter-spacing:.14em;color:#fff">NANATOPIA</b> · 나나토피아</span><span>© 2026 NANATOPIA</span></footer>
-<script>
-{
-const SV=[
- {id:'character',t:'캐릭터 제작',d:'브랜드 마스코트부터 이모티콘, 굿즈용 캐릭터까지. 한 번 만든 캐릭터가 여러 곳에서 살아 움직이도록 설계합니다.',items:['캐릭터 기획·디자인','표정·포즈 시트','3D 피규어 스타일','굿즈']},
- {id:'music',t:'AI 음악',d:'브랜드 CM송, 영상 배경음악, 앨범용 음원까지. AI와 사람의 손을 함께 써서 빠르게, 귀에 남게 만듭니다.',items:['작사·작곡','편곡·보컬','믹싱·마스터링']},
- {id:'mv',t:'뮤직비디오',d:'음원의 분위기에 맞춰 장면을 설계하고, AI 영상과 모션그래픽으로 완성합니다.',items:['콘셉트·스토리보드','AI 영상','모션그래픽·편집','숏폼']},
- {id:'photo',t:'AI 포토스튜디오',d:'스튜디오 촬영 없이 프로필, 제품, 컨셉 사진을 AI로 만듭니다.',items:['프로필','제품 연출 컷','컨셉·화보']},
- {id:'cad',t:'CAD 설계',d:'제품과 기구를 설계하고, 시제품과 생산에 쓸 3D 모델과 도면을 만듭니다.',items:['제품·기구 설계','3D 모델링(STEP)','제작 도면']},
- {id:'app',t:'앱 개발',d:'기획과 화면 설계부터 iOS·안드로이드·웹앱 개발, 출시와 운영까지 이어 갑니다.',items:['기획·UI/UX','개발·출시','운영·업데이트']}];
-
-// ---- portfolio: fill WORKS with real files (src = image/video/audio file or YouTube link, thumb = optional cover image)
-const SC={character:['#ff7390','#7a2a4a'],music:['#a96bff','#3a2370'],mv:['#ffb347','#7a3e12'],photo:['#8fd4ff','#1d4a6e'],cad:['#4fe0a8','#145a44'],app:['#5b8dff','#1c2f73']};
-const TYPE={character:'image',music:'audio',mv:'video',photo:'image',cad:'image',app:'image'};
-const WORKS={};SV.forEach(s=>{WORKS[s.id]=[1,2,3,4].map(n=>({t:`${s.t} 작업 0${n}`,d:'',type:TYPE[s.id],src:'',thumb:''}));});
-function worksHTML(s,i){const c=SC[s.id];return WORKS[s.id].map((w,k)=>{const g=`linear-gradient(${135+k*25}deg,${c[0]},${c[1]})`;
- let inner=w.thumb?`<img src="${w.thumb}" alt="" loading="lazy">`:(w.type==='audio'?`<span class="wv">${Array.from({length:14},(_,j)=>`<i style="height:${30+Math.round(60*Math.abs(Math.sin(j*1.7+k*2.1)))}%"></i>`).join('')}</span>`:`<span class="gl">${w.type==='video'?'▶':'✦'}</span>`);
- return `<li><button class="wk" style="--g:${g};--c:${c[0]}" data-sv="${s.id}" data-k="${k}" aria-label="${w.t} 크게 보기">${inner}<span class="nm">${w.t}</span></button></li>`;}).join('');}
-const P=document.getElementById('panels');
-SV.forEach((s,i)=>{const el=document.createElement('section');el.className='panel svc l';el.dataset.s=i+1;
- el.innerHTML=`<p class="k">0${i+1} / 06 <em>등대 ${i+1}</em></p><h2>${s.t}</h2><p>${s.d}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ghost" href="#contact" data-ask="${s.id}">${s.t} 의뢰하기</a><ul class="works">${worksHTML(s,i)}</ul>`;P.appendChild(el);});
-
-const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-lb.innerHTML='<div class="bx"><div class="md"></div><div class="cap"><div><h3></h3><p></p></div><div class="nav"><button data-d="-1" aria-label="이전">‹</button><button data-d="1" aria-label="다음">›</button><button data-x aria-label="닫기">✕</button></div></div></div>';
-document.body.appendChild(lb);let cur=null,wasOn=false;
-function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return m&&m[1];}
-function show(sv,k){const L=WORKS[sv];k=(k+L.length)%L.length;cur={sv,k};const w=L[k],c=SC[sv],md=lb.querySelector('.md');
- md.style.setProperty('--g',`linear-gradient(135deg,${c[0]},${c[1]})`);let x;
- if(!w.src)x=`<div class="ph"><b>${w.t}</b><span>실제 작업물이 이 자리에 들어갑니다</span></div>`;
- else if(ytId(w.src))x=`<iframe src="https://www.youtube.com/embed/${ytId(w.src)}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
- else if(w.type==='video')x=`<video src="${w.src}" controls autoplay playsinline></video>`;
- else if(w.type==='audio')x=`${w.thumb?`<img src="${w.thumb}" alt="" style="position:absolute;inset:0;opacity:.5;object-fit:cover">`:''}<audio src="${w.src}" controls autoplay style="position:relative"></audio>`;
- else x=`<img src="${w.src}" alt="${w.t}">`;
- md.innerHTML=x;lb.querySelector('h3').textContent=w.t;lb.querySelector('.cap p').textContent=w.d||SV.find(s=>s.id===sv).t;
- if(!lb.classList.contains('open')){lb.classList.add('open');document.documentElement.style.overflow='hidden';const A=window.TW&&TW.audio;wasOn=!!(A&&!A.muted);if(wasOn&&w.type!=='image')A.setMuted(true);}}
-function hide(){lb.classList.remove('open');lb.querySelector('.md').innerHTML='';cur=null;document.documentElement.style.overflow='';const A=window.TW&&TW.audio;if(wasOn&&A&&A.muted){A.setMuted(false);}wasOn=false;}
-document.addEventListener('click',e=>{const b=e.target.closest('.wk');if(b){show(b.dataset.sv,+b.dataset.k);return;}
- if(!cur)return;const d=e.target.closest('[data-d]');if(d){show(cur.sv,cur.k+ +d.dataset.d);return;}
- if(e.target.closest('[data-x]')||e.target===lb)hide();});
-addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur.sv,cur.k+1);if(e.key==='ArrowLeft')show(cur.sv,cur.k-1);});
-const rail=document.getElementById('rail');['출항',...SV.map(s=>s.t),'나나토피아'].forEach((n,i)=>{const b=document.createElement('button');b.dataset.s=i;b.innerHTML=`<span>${n}</span><i></i>`;rail.appendChild(b);});
-const chips=document.getElementById('chips');chips.innerHTML=[...SV.map(s=>[s.id,s.t]),['mix','여러 서비스 묶음'],['etc','기타 문의']].map(([v,l])=>`<label><input type="checkbox" value="${v}"><span>${l}</span></label>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)chips.querySelectorAll('input').forEach(c=>{if(c.value===a.dataset.ask)c.checked=true;});});
-const form=document.getElementById('form');form.addEventListener('submit',e=>{e.preventDefault();let ok=true;[['name','이름이나 회사명을 적어 주세요.'],['reach','답장 받을 연락처나 이메일을 적어 주세요.']].forEach(([id,m])=>{const v=document.getElementById(id).value.trim();document.getElementById('e-'+id).textContent=v?'':m;if(!v)ok=false;});if(ok){flyAway(form).then(()=>{form.style.visibility='hidden';const dn=document.getElementById('done');dn.style.cssText='display:block;position:absolute;left:0;right:0;top:0';dn.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:600,delay:1400,fill:'backwards'});});}});
-/* scroll -> voyage */
-const track=document.getElementById('track'),panels=[...document.querySelectorAll('.panel')],btns=[...rail.children];
-const N=7;const span=()=>Math.max(1,track.offsetHeight-innerHeight);
-const uNow=()=>Math.min(1,Math.max(0,scrollY/span()));
-window.__navU=uNow();
-btns.forEach(b=>b.addEventListener('click',()=>scrollTo({top:(+b.dataset.s/N)*span(),behavior:'smooth'})));
-const snd=document.getElementById('snd');snd.addEventListener('click',()=>{const A=window.TW&&TW.audio;if(!A)return;const on=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',on);snd.textContent=on?'소리 끄기':'소리 켜기';A.muted=!on;if(on){A.start();A.setMuted(false);}else A.setMuted(true);});
-document.getElementById('home').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
-function tick(){const ut=uNow();const cvr=Math.min(1,Math.max(0,(document.getElementById('contact').getBoundingClientRect().top-innerHeight*0.35)/(innerHeight*0.45)));if(window.TW&&TW.site)TW.site.target=ut;const u=window.TW&&TW.site?TW.site.u:ut;
- panels.forEach(el=>{const s=+el.dataset.s,c=s/N,d=Math.abs(u-c)*N;let o=1-Math.min(1,Math.max(0,(d-.1)/.22));if(s===0)o=1-Math.min(1,u*N/.3);
-  o*=cvr;el.style.opacity=o;el.classList.toggle('on',o>.8);el.style.pointerEvents=o>.6?'auto':'none';el.style.translate=`0 ${(u-c)*N*-40}px`;});
- const near=Math.round(u*N);btns.forEach((b,i)=>b.classList.toggle('on',i===near));if(typeof compassTick==='function')compassTick(u);
- requestAnimationFrame(tick);}
-
-/* compass */
-const cbar=document.getElementById('cbar'),clab=document.getElementById('clab'),compass=document.getElementById('compass');
-const ticks=[];for(let i=1;i<=N;i++){const t=document.createElement('i');t.className='t'+(i===N?' hm':'');t.style.left=(i/N*100)+'%';cbar.appendChild(t);ticks.push(t);}
-const me=document.createElement('b');me.className='me';cbar.appendChild(me);
-const names=['출항',...SV.map(s=>s.t),'나나토피아'];
-function compassTick(u){me.style.left=(u*100)+'%';ticks.forEach((t,i)=>t.classList.toggle('lit',u>=(i+1)/N-0.012));
- const k=Math.round(u*N);clab.textContent=k===0?'출항 · 등대 0 / 6':(k===N?'도착 · 나나토피아':('등대 '+k+' / 6 · '+names[k]));
- const ct=document.getElementById('contact').getBoundingClientRect().top;compass.style.opacity=ct<innerHeight*0.6?0:1;}
-/* stir the sea */
-addEventListener('pointermove',e=>{if(window.TW&&TW.site&&TW.site.stir)TW.site.stir(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);},{passive:true});
-/* paper plane on submit */
-function flyAway(card){const r=card.getBoundingClientRect();const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','flyer');svg.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`);
- const x0=r.left+r.width/2,y0=r.top+r.height/2,x1=innerWidth+80,y1=-80;
- const d=`M${x0},${y0} C${x0+r.width*0.1},${y0-180} ${x0-160},${y0-260} ${x0+60},${y0-330} S${x1-260},${y1+260} ${x1},${y1}`;
- svg.innerHTML=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" id="trail"/><g id="pl"><path d="M0,0 L-34,-12 L-24,0 L-34,14 Z" fill="#f7f3ee"/><path d="M0,0 L-24,0 L-34,14 Z" fill="#cfc7bd"/><path d="M-24,0 L-30,5" stroke="#b9b0a5" stroke-width="1"/></g>`;
- document.body.appendChild(svg);const path=svg.querySelector('#trail'),pl=svg.querySelector('#pl'),L=path.getTotalLength();
- path.style.strokeDashoffset=0;const mask=L;path.style.opacity=0;
- card.animate([{transform:'perspective(900px) rotateX(0) scale(1)',opacity:1},{transform:'perspective(900px) rotateX(55deg) scale(.35)',opacity:0}],{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
- const T=1900,t0=performance.now()+500;
- (function step(now){const k=Math.min(1,Math.max(0,(now-t0)/T)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const p=path.getPointAtLength(e*L),q=path.getPointAtLength(Math.min(L,e*L+2));
-  const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;pl.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${a}) scale(${1-0.4*e})`);pl.style.opacity=now<t0?0:1;
-  path.style.opacity=now<t0?0:.9;path.setAttribute('stroke-dasharray',`2 7`);path.style.clipPath='none';
-  if(k<1)requestAnimationFrame(step);else{svg.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>svg.remove();}})(performance.now());
- return new Promise(res=>setTimeout(res,700));}
-requestAnimationFrame(tick);
-}
-</script>
+<div class="cue" id="cue">SCROLL TO SAIL</div>
+<section class="card" id="card" aria-live="polite"></section>
+<section class="about" id="about">
+  <p class="k" style="margin:0 0 8px;font:600 12px 'Unbounded';letter-spacing:.12em;color:var(--c)">NANATOPIA</p>
+  <h2>접어 둔 아이디어를<br>끝까지 데려다줍니다</h2>
+  <p>다들 아이디어 하나쯤은 접어 두고 삽니다. 나나토피아는 그걸 바다에 띄워서, 실제로 쓰는 결과물이 될 때까지 끝까지 데려다주는 곳입니다. 한 사람이 처음부터 끝까지 만들고, AI로 빠르게 만듭니다.</p>
+  <ol class="steps"><li>문의</li><li>상담·견적</li><li>시안</li><li>납품</li></ol>
+  <ul class="groups">
+    <li><b>보이고 들리는 것</b>캐릭터 · AI 음악 · AI 포토</li>
+    <li><b>쓰고 노는 것</b>게임 · 3D 웹 · 앱</li>
+    <li><b>정확해야 하는 것</b>CAD · 퀀트</li>
+  </ul>
+  <div class="acts"><button class="btn solid" data-ask="">종이배 띄우기</button><button class="btn" data-go="0">처음으로</button></div>
+</section>
+<button class="btn solid ask-fab" data-ask="">의뢰하기</button>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuT"><div class="bx">
+  <div class="hd"><h2 id="menuT">어디로 갈까요?</h2><button class="btn ic" data-close aria-label="닫기">✕</button></div>
+  <div id="menuZones"></div>
+  <div class="zone"><p>나나토피아</p><div class="row"><button class="jump" data-go="9" style="--tc:#ffe1a8"><i></i>회사 소개 · 본섬</button><button class="jump" data-ask="" style="--tc:#fff"><i></i>바로 의뢰하기</button></div></div>
+</div></div>
+<div class="sheet form" id="form" role="dialog" aria-modal="true" aria-labelledby="formT"><div class="bx">
+  <div class="hd"><span class="prog" id="fprog">1 / 2</span><button class="btn ic" data-close aria-label="닫기">✕</button></div>
+  <form id="f" novalidate>
+    <div id="f1">
+      <h2 id="formT">어떤 걸 만들고 싶으세요?</h2>
+      <label class="f">관심 서비스 (여러 개 선택 가능)</label><div class="chips" id="fsv"></div><div class="err" id="e-sv"></div>
+      <label class="f">예산</label><div class="chips" id="fbud"></div>
+      <label class="f">원하는 일정</label><div class="chips" id="fwhen"></div>
+      <div class="fnav"><span></span><button class="btn solid" type="button" id="toStep2">다음</button></div>
+    </div>
+    <div id="f2" hidden>
+      <h2>어떻게 연락드릴까요?</h2>
+      <label class="f" for="fnm">이름 또는 회사</label><input type="text" id="fnm" autocomplete="name"><div class="err" id="e-nm"></div>
+      <label class="f" for="frc">이메일 또는 연락처</label><input type="text" id="frc" autocomplete="email" inputmode="email"><div class="err" id="e-rc"></div>
+      <label class="f" for="fmsg">내용</label><textarea id="fmsg" placeholder="한두 줄이면 충분해요. 예) 우리 카페 캐릭터랑 로고송"></textarea>
+      <label class="agree"><input type="checkbox" id="fok"> 답장을 위해 이름과 연락처를 받는 데 동의합니다. 상담이 끝나면 지웁니다.</label><div class="err" id="e-ok"></div>
+      <div class="fnav"><button class="btn" type="button" id="toStep1">이전</button><button class="btn solid" type="submit">종이배 띄우기</button></div>
+    </div>
+  </form>
+  <div class="done" id="fdone" hidden><b>종이배가 출발했습니다</b>내용 읽어 보고 1영업일 안에 연락드릴게요.<div class="acts" style="justify-content:center"><button class="btn" data-close>바다 계속 둘러보기</button></div></div>
+</div></div>
 <script>
 // ===== 00-core.js =====
 // ============================================================================
@@ -2247,6 +2216,7 @@ void main(){
     { name: '할미 바위', x: 680, z: 640, ax: 40, az: 30, rot: 0.2, H: 6, pow: 1, plateau: 0.8, cliff: 7, ridge: 0.9, rf: 22, warp: 0.3, rough: 0.55, terr: 0, step: 5, seed: 27, skerry: true },
     { name: '부비새 바위', x: -40, z: 600, ax: 36, az: 30, rot: 0.9, H: 13, pow: 0.9, plateau: 0.7, cliff: 13, ridge: 0.8, rf: 24, warp: 0.25, rough: 0.45, terr: 0.2, step: 6, seed: 29, skerry: true },
   ];
+  ISLES.forEach((I) => { I.sea = true; });   // NANATOPIA v2: open sea, islands are drawn as image sculptures by isles.js
   // hand-placed hazards: [x, z, r, h, lean]
   const ROCKS_HAND = [];
   const ARCH = { ax: 280, az: -1000, bx: 310, bz: -1020, h: 19, r: 6.5 };   // "the Needle's Eye", off Mourn Holm
@@ -6542,536 +6512,105 @@ void main(){
   const post = (TW.post = { init, resize, begin, end, scene: null, depthTex: null, params });
 })();
 
-// ===== 35-marks.js =====
-// NANATOPIA landmarks: one giant emissive sculpture above each service island (additive, drawn after the sea).
+// ===== 35-isles.js =====
+// NANATOPIA v2: the service islands are AI-painted water-glass sculptures (black background, drawn additively)
+// standing in the real-time sea. They rise out of the water as the boat approaches and mirror on the swell.
 (function () {
   'use strict';
   const TW = window.TW;
-  const FOG = `float twMarkFog(vec3 P){ return 1.0 - twFogAmount(P)*0.82; }`;
-
-  // ---- AI music: sound rings, an equaliser crown, a sky beam ----------------------------------------
-  const VS_RING = `#include <env>
+  const VS = `#include <env>
 layout(location=0) in vec2 aA;
-uniform vec4 uC; uniform vec4 uK;
-out vec3 vP; out float vA;
+uniform vec3 uO; uniform vec3 uR; uniform vec4 uK;   // uK: height, base(0..1 of image), sink(m), mode(0 body,1 mirror)
+out vec3 vP; out vec2 vUV; out float vH;
 void main(){
-  float p = uC.w, a = aA.x*6.2831853, b = aA.y*6.2831853;
-  float R = uK.x + uK.y*p, tube = 0.55 + R*0.012;
-  float wob = sin(a*6.0 + uTime*2.4 + p*9.0)*(1.5 + 5.0*p) + sin(a*11.0 - uTime*3.7)*1.2*p;
-  vec3 c = uC.xyz + vec3(0.0, uK.z*p + wob*clamp(uK.z, 0.0, 1.0), 0.0);
-  vec3 P = c + vec3(cos(a), 0.0, sin(a))*(R + cos(b)*tube) + vec3(0.0, sin(b)*tube, 0.0);
-  vP = P; vA = pow(1.0 - p, 1.6)*smoothstep(0.0, 0.08, p)*uK.w;
+  float h = (aA.y - uK.y)*uK.x - uK.z;                 // metres above the water line
+  float y = uK.w > 0.5 ? -h*0.62 : h;
+  vec3 P = uO + uR*(aA.x*2.0 - 1.0) + vec3(0.0, y, 0.0);
+  vP = P; vH = h; vUV = vec2(aA.x, 1.0 - aA.y);
   gl_Position = uViewProj*vec4(P, 1.0);
 }`;
-  const VS_BAR = `#include <env>
-layout(location=0) in vec3 aPos; layout(location=1) in float aI;
-uniform vec4 uC; uniform vec4 uK;
-out vec3 vP; out float vA; out float vH;
-float hsh(float n){ return fract(sin(n*91.345)*47453.5453); }
+  const FS = `#include <fog>
+uniform sampler2D uTex; uniform vec4 uC; uniform vec4 uT;  // uC: tint rgb, gain ; uT: time, mode, rise, night
+in vec3 vP; in vec2 vUV; in float vH;
+out vec4 frag;
 void main(){
-  float a = aI/uC.w*6.2831853, t = uTime;
-  float lvl = 0.25 + 0.75*abs(sin(t*(1.6 + hsh(aI)*2.2) + hsh(aI + 7.0)*6.28))*(0.6 + 0.4*sin(t*0.7 + aI*0.4));
-  vec3 dir = vec3(cos(a), 0.0, sin(a)), side = vec3(-dir.z, 0.0, dir.x);
-  vec3 P = uC.xyz + dir*(uK.x + aPos.x*uK.z) + side*(aPos.z*uK.z) + vec3(0.0, aPos.y*uK.y*lvl, 0.0);
-  vP = P; vA = uK.w; vH = aPos.y;
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const VS_BEAMV = `#include <env>
-layout(location=0) in vec2 aA;
-uniform vec4 uC; uniform vec4 uK;
-out vec3 vP; out float vA; out vec3 vN; out float vY;
-void main(){
-  float a = aA.x*6.2831853; vec3 n = vec3(cos(a), 0.0, sin(a));
-  vec3 P = uC.xyz + n*uK.x*(1.0 + aA.y*0.6) + vec3(0.0, aA.y*uC.w, 0.0);
-  vP = P; vA = uK.w; vN = n; vY = aA.y;
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS_GLOW = `#include <fog>
-${FOG}
-in vec3 vP; in float vA; out vec4 o; uniform vec3 uCol;
-void main(){ o = vec4(uCol*vA*twMarkFog(vP), 0.0); }`;
-  const FS_BAR = `#include <fog>
-${FOG}
-in vec3 vP; in float vA; in float vH; out vec4 o; uniform vec3 uCol; uniform vec3 uCol2;
-void main(){ o = vec4(mix(uCol, uCol2, vH)*vA*(0.55 + 0.9*vH)*twMarkFog(vP), 0.0); }`;
-  const FS_BEAMV = `#include <fog>
-${FOG}
-in vec3 vP; in float vA; in vec3 vN; in float vY; out vec4 o; uniform vec3 uCol;
-void main(){
-  vec3 V = normalize(uCamPos.xyz - vP);
-  float g = pow(abs(dot(normalize(vN), V)), 2.2)*(1.0 - smoothstep(0.15, 1.0, vY))*smoothstep(0.0, 0.04, vY);
-  o = vec4(uCol*g*vA*twMarkFog(vP), 0.0);
-}`;
-
-  // ---- generic oriented quad with procedural faces: panels, film screen, iris, flare, laser grid -------
-  const VS_Q = `#include <env>
-layout(location=0) in vec2 aA;      // 0..1
-uniform vec3 uO; uniform vec3 uU; uniform vec3 uV;   // centre, half axes
-out vec3 vP; out vec2 vQ;
-void main(){ vec2 q = aA*2.0 - 1.0; vec3 P = uO + uU*q.x + uV*q.y; vP = P; vQ = q; gl_Position = uViewProj*vec4(P, 1.0); }`;
-  const FS_Q = `#include <noise>
-#include <fog>
-${FOG}
-in vec3 vP; in vec2 vQ; out vec4 o;
-uniform int uMode; uniform vec3 uCol; uniform vec4 uP; uniform float uI;
-float sdRR(vec2 p, vec2 b, float r){ vec2 d = abs(p) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
-void main(){
-  vec2 q = vQ; vec3 c = vec3(0.0);
-  if (uMode == 0) {                       // app panel: rounded rect, bright rim, faint glass, a few UI bars
-    vec2 b = vec2(uP.x, 1.0); float d = sdRR(vec2(q.x*uP.x, q.y), b, uP.y);
-    float rim = exp(-abs(d)*38.0)*1.6 + exp(-abs(d)*9.0)*0.35;
-    float fill = d < 0.0 ? 0.10 : 0.0;
-    vec2 u = vec2(q.x*uP.x, q.y);
-    float ui = 0.0;
-    if (d < -0.05) {
-      ui += step(abs(u.y - 0.62), 0.07)*step(abs(u.x + 0.08), uP.x*0.55)*0.5;
-      for (int k = 0; k < 3; k++) { float yy = 0.2 - float(k)*0.32; ui += step(abs(u.y - yy), 0.05)*step(abs(u.x - 0.12), uP.x*0.5)*0.3; }
-      ui += (1.0 - smoothstep(0.13, 0.16, length(u - vec2(-uP.x*0.62, 0.62))))*0.7;
-      ui += uP.z*(1.0 - smoothstep(0.0, 0.02, abs(sdRR(u - vec2(0.0, -0.78), vec2(uP.x*0.55, 0.12), 0.1))))*0.8;
-    }
-    c = uCol*(rim + fill + ui);
-  } else if (uMode == 1) {                // film screen: moving colour plates, grain, sprocket frame
-    vec2 uv = q*0.5 + 0.5; float t = uTime;
-    vec2 sp = uv*vec2(2.35, 1.0);
-    float n1 = twTexNoise(sp*0.35 + vec2(t*0.04, t*0.02)).r, n2 = twTexNoise(sp*0.8 - vec2(t*0.07, 0.0)).g;
-    vec3 a = mix(vec3(1.0, 0.45, 0.15), vec3(0.95, 0.2, 0.5), n1);
-    a = mix(a, vec3(0.2, 0.5, 1.0), smoothstep(0.45, 0.75, n2));
-    float sweep = 0.5 + 0.5*sin(uv.x*6.0 - t*1.3 + n1*4.0);
-    float body = smoothstep(0.08, 0.1, uv.y)*smoothstep(0.92, 0.9, uv.y);
-    vec3 img = a*(0.35 + 0.9*sweep)*body;
-    img *= 0.85 + 0.3*twHash(floor(uv*vec2(420.0, 180.0)) + floor(t*24.0));
-    float holes = step(0.5, fract(uv.x*28.0))*(1.0 - body)*step(0.025, abs(uv.y - 0.045))*step(0.025, abs(uv.y - 0.955));
-    float frame = 1.0 - body;
-    c = img*1.3 + uCol*(frame*(0.25 + 1.2*holes));
-    float rimd = max(abs(q.x), abs(q.y)); c += uCol*exp(-(1.0 - rimd)*60.0)*1.5;
-  } else if (uMode == 2) {                // iris: blades around an N-gon opening inside a ring
-    float r = length(q); if (r > 1.0) discard;
-    float ap = uP.x, ph = uP.y, N = 8.0, h = ap*cos(3.14159/N);
-    float inside = 1.0, line = 0.0;
-    for (int k = 0; k < 8; k++) {
-      float a = ph + float(k)*6.2831853/N; vec2 n = vec2(cos(a), sin(a)), tg = vec2(-n.y, n.x);
-      float s = dot(q, n) - h; inside *= step(s, 0.0);
-      line = max(line, exp(-abs(s)*70.0)*step(0.0, dot(q, tg))*step(0.0, s + 0.02));
-    }
-    float ring = exp(-abs(r - 0.96)*45.0)*1.8 + step(0.9, r)*0.25;
-    float blade = (1.0 - inside)*0.12*(0.7 + 0.3*sin(atan(q.y, q.x)*8.0 + ph*8.0));
-    float edge = inside*0.0;
-    c = uCol*(ring + line*1.4*step(r, 0.92) + blade) + vec3(1.0)*inside*uP.z*2.5*(1.0 - r);
-  } else if (uMode == 3) {                // flare
-    float r = length(q); c = uCol*(exp(-r*r*6.0)*0.8 + exp(-r*r*40.0)*2.0)*uP.x;
-  } else {                                // laser grid on the water
-    vec2 w = vP.xz*0.1; vec2 g = abs(fract(w) - 0.5);
-    float l = max(1.0 - smoothstep(0.0, 0.03, 0.5 - g.x), 1.0 - smoothstep(0.0, 0.03, 0.5 - g.y));
-    float fade = 1.0 - smoothstep(0.35, 1.0, length(q));
-    float scan = 0.5 + 0.5*sin(length(q)*18.0 - uTime*2.5);
-    c = uCol*l*fade*(0.25 + 0.75*scan)*0.8;
+  vec2 uv = vUV;
+  float mirror = uT.y;
+  if (mirror > 0.5) {
+    if (vH < 0.0) discard;
+    uv.x += sin(vP.y*0.35 + uT.x*1.7)*0.006 + sin(vP.y*1.3 - uT.x*2.3)*0.003;
   }
-  o = vec4(c*uI*twMarkFog(vP), 0.0);
-}`;
-
-  // ---- character: glowing beads that gather into a figure ---------------------------------------------
-  const VS_DOT = `#include <env>
-layout(location=0) in vec2 aC; layout(location=1) in vec4 aT;   // corner, target (xyz) + seed
-uniform vec3 uO; uniform vec4 uK;   // x = assemble 0..1, y = scale, z = dot size, w = facing angle
-out vec3 vP; out vec2 vC; out float vS;
-float hsh(float n){ return fract(sin(n*12.9898)*43758.5453); }
-void main(){
-  float s = aT.w, t = uTime;
-  vec3 tp = aT.xyz*uK.y;
-  float ca = cos(uK.w), sa = sin(uK.w);
-  tp = vec3(tp.x*ca - tp.z*sa, tp.y, tp.x*sa + tp.z*ca);
-  vec3 sc = vec3(hsh(s*3.1) - 0.5, hsh(s*7.7), hsh(s*5.3) - 0.5)*vec3(260.0, 140.0, 260.0) + vec3(0.0, -20.0, 0.0);
-  float k = smoothstep(0.0, 1.0, clamp(uK.x*1.25 - s*0.25, 0.0, 1.0));
-  vec3 P = uO + mix(sc, tp, k) + vec3(sin(t*1.3 + s*40.0), cos(t*1.1 + s*30.0), sin(t*0.9 + s*20.0))*(0.6 + 3.0*(1.0 - k));
-  vec3 R = vec3(uView[0][0], uView[1][0], uView[2][0]), U = vec3(uView[0][1], uView[1][1], uView[2][1]);
-  float sz = uK.z*(0.7 + 0.6*hsh(s*9.1));
-  P += (R*aC.x + U*aC.y)*sz;
-  vP = P; vC = aC; vS = s;
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS_DOT = `#include <fog>
-${FOG}
-in vec3 vP; in vec2 vC; in float vS; out vec4 o; uniform vec3 uCol; uniform float uI;
-void main(){ float r = length(vC); if (r > 1.0) discard; float g = exp(-r*r*5.0)*0.7 + exp(-r*r*30.0)*1.6; o = vec4(mix(uCol, vec3(1.0, 0.85, 0.9), 0.25*fract(vS*7.0))*g*uI*twMarkFog(vP), 0.0); }`;
-
-  // ---- CAD: gears (flat, rim-lit) -------------------------------------------------------------------
-  const VS_GEAR = `#include <env>
-layout(location=0) in vec3 aP;     // local x, y (plane), e = edge brightness
-uniform vec3 uO; uniform vec3 uU; uniform vec3 uV; uniform float uRot;
-out vec3 vP; out float vE;
-void main(){ float c = cos(uRot), s = sin(uRot); vec2 p = vec2(aP.x*c - aP.y*s, aP.x*s + aP.y*c); vec3 P = uO + uU*p.x + uV*p.y; vP = P; vE = aP.z; gl_Position = uViewProj*vec4(P, 1.0); }`;
-  const FS_GEAR = `#include <fog>
-${FOG}
-in vec3 vP; in float vE; out vec4 o; uniform vec3 uCol; uniform float uI;
-void main(){ o = vec4(uCol*(0.03 + 1.9*pow(vE, 4.0))*uI*twMarkFog(vP), 0.0); }`;
-
-
-  // ---- "the sea makes it": seawater rises and gathers into a sculpture (AI music: a grand piano) -------
-  const VS_WATER = `#include <env>
-layout(location=0) in vec2 aC; layout(location=1) in vec4 aT; layout(location=2) in float aK;
-uniform vec3 uO; uniform vec4 uK;   // x = form 0..1, y = dissolve 0..1, z = size, w = yaw
-out vec3 vP; out vec2 vC; out float vA; out float vS; out float vH;
-float hsh(float n){ return fract(sin(n*12.9898)*43758.5453); }
-vec2 rot(vec2 v, float a){ float c = cos(a), s = sin(a); return vec2(c*v.x - s*v.y, s*v.x + c*v.y); }
-void main(){
-  float s = aT.w, t = uTime, p = uK.x, d = uK.y;
-  vec3 tp = aT.xyz; tp.xz = rot(tp.xz, uK.w);
-  vec3 P; float a = 1.0, sz = uK.z*(0.65 + 0.7*hsh(s*9.1));
-  if (aK < 0.5) {
-    float ang = s*6.2831853*7.0 + hsh(s*3.3)*2.0, r = 100.0 + 130.0*hsh(s*5.7);
-    vec3 st = vec3(cos(ang)*r, -2.0, sin(ang)*r);
-    float k = clamp(p*1.7 - s*0.7, 0.0, 1.0);
-    float ky = smoothstep(0.0, 0.62, k), kx = smoothstep(0.22, 1.0, k);
-    vec2 xz = mix(st.xz, tp.xz, kx); xz = rot(xz, (1.0 - kx)*(2.6 + 1.5*hsh(s*2.1)));
-    P = vec3(xz.x, mix(st.y, tp.y, ky) + sin(k*3.14159)*6.0*hsh(s*4.4), xz.y);
-    // living surface: a slow ripple running over the formed shape
-    P += vec3(sin(t*1.3 + s*40.0), sin(t*1.7 + tp.x*0.15 + tp.z*0.1)*1.2, cos(t*1.1 + s*30.0))*0.35*k;
-    // a few drops keep running off the edges back into the sea
-    if (hsh(s*17.0) > 0.93) { float ph = fract(t*0.35 + s*13.0); P.y -= ph*ph*tp.y*k; a *= (1.0 - ph); }
-    // dissolve: the whole shape rains back down
-    float dd = clamp(d*1.5 - hsh(s*7.7)*0.5, 0.0, 1.0);
-    P.y = mix(P.y, -3.0, dd*dd); P.xz += normalize(P.xz + 0.001)*dd*8.0;
-    a *= smoothstep(0.0, 0.05, k)*(1.0 - smoothstep(0.85, 1.0, dd));
-  } else {
-    // spray at the foot: a ring of fountains that only runs while the sculpture stands
-    float ang = s*6.2831853*3.0, r = 80.0 + 30.0*hsh(s*3.7), ph = fract(t*(0.35 + 0.25*hsh(s*2.9)) + s*7.0);
-    float h = (18.0 + 40.0*hsh(s*8.3))*p*(1.0 - d);
-    P = vec3(cos(ang)*(r + ph*6.0), -1.0 + h*4.0*ph*(1.0 - ph), sin(ang)*(r + ph*6.0));
-    a = p*(1.0 - d)*(1.0 - ph)*0.8; sz *= 0.8;
+  vec3 c = texture(uTex, uv).rgb;
+  c = max(c - 0.02, 0.0)*1.02;
+  float day = 1.0 - uT.w;
+  c = mix(c, pow(c, vec3(1.7))*1.5, day*0.85);
+  if (uC.w < 0.0) { frag = vec4(vec3(min(1.0, max(c.r, max(c.g, c.b))*1.4))*(-uC.w), 1.0); return; }
+  float fog = 1.0 - twFogAmount(vP)*0.85;
+  float a = uC.w*fog;
+  if (mirror > 0.5) {
+    float d = clamp(vH/(uK_dummy() + 1.0), 0.0, 1.0);
+    a *= 0.14*(1.0 - smoothstep(0.0, 1.0, -vP.y/38.0));
   }
-  P += uO;
-  vec3 R = vec3(uView[0][0], uView[1][0], uView[2][0]), U = vec3(uView[0][1], uView[1][1], uView[2][1]);
-  P += (R*aC.x + U*aC.y)*sz;
-  vP = P; vC = aC; vA = a; vS = s; vH = clamp(tp.y/110.0, 0.0, 1.0);
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS_WATER = `#include <fog>
-${FOG}
-in vec3 vP; in vec2 vC; in float vA; in float vS; in float vH; out vec4 o; uniform vec3 uCol; uniform float uI;
-void main(){
-  float r = length(vC); if (r > 1.0) discard;
-  float g = exp(-r*r*4.0)*0.55 + exp(-r*r*28.0)*1.3;
-  vec3 water = mix(vec3(0.55, 0.85, 1.0), vec3(1.0), 0.35*fract(vS*31.0));
-  vec3 c = mix(water, uCol*1.6, 0.5 + 0.3*vH);
-  o = vec4(c*g*vA*uI*twMarkFog(vP), 0.0);
-}`;
-
-
-  // ---- AI music: a giant vinyl record of water-glass that rises out of the sea --------------------------
-  const VS_LP = `#include <env>
-layout(location=0) in vec3 aL;   // disc-local: x, y in units of the radius; z = -1 back face, +1 front face, 0 rim
-layout(location=1) in vec3 aN;
-uniform vec3 uO; uniform vec3 uRt; uniform vec3 uU; uniform vec3 uN; uniform vec4 uD; // x radius, y half thickness
-out vec3 vP; out vec3 vL; out vec3 vNw;
-void main(){
-  vec3 P = uO + uRt*(aL.x*uD.x) + uU*(aL.y*uD.x) + uN*(aL.z*uD.y);
-  vP = P; vL = aL; vNw = normalize(uRt*aN.x + uU*aN.y + uN*aN.z);
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS_LP = `#include <noise>
-#include <fog>
-#include <sky>
-in vec3 vP; in vec3 vL; in vec3 vNw; out vec4 o;
-uniform vec3 uCol; uniform vec4 uS;   // x spin angle, y wetness, z intensity, w night
-uniform vec3 uRt; uniform vec3 uU;
-void main(){
-  vec3 N = normalize(vNw), V = normalize(uCamPos.xyz - vP);
-  if (dot(N, V) < 0.0) N = -N;
-  float ndv = clamp(dot(N, V), 0.0, 1.0), fr = 0.04 + 0.96*pow(1.0 - ndv, 5.0);
-  float r = length(vL.xy), th = atan(vL.y, vL.x);
-  vec3 refl = twSkyReflect(reflect(-V, N));
-  vec3 deep = mix(vec3(0.05, 0.05, 0.20), vec3(0.12, 0.14, 0.34), uDawn) + uCol*0.06;
-  vec3 c; float a;
-  if (abs(vL.z) > 0.5) {
-    // grooves: fine rings that catch light in two fixed wedges while the record turns under them
-    float g = 0.5 + 0.5*sin(r*420.0 + sin(th*3.0 + uS.x)*0.6);
-    vec3 H = normalize(V + normalize(uSunDir.xyz + uMoonDir.xyz*0.6 + vec3(0.0, 0.3, 0.0)));
-    float lt = dot(normalize(vec2(dot(H, uRt), dot(H, uU))), vec2(cos(th), sin(th)));
-    float wedge = pow(1.0 - abs(lt), 5.0);
-    float grooveZone = smoothstep(0.34, 0.37, r)*(1.0 - smoothstep(0.96, 0.985, r));
-    c = deep*(0.6 + 0.25*g) + refl*fr*0.55;
-    float tracks = 1.0 - 0.55*(exp(-abs(r - 0.52)*90.0) + exp(-abs(r - 0.68)*90.0) + exp(-abs(r - 0.83)*90.0));
-    c *= tracks;
-    c += vec3(0.7, 0.8, 1.0)*wedge*grooveZone*(0.2 + 0.5*g)*0.45;
-    float caus = twTexNoise(vL.xy*3.2 + vec2(uTime*0.02, -uTime*0.015)).b;
-    c += mix(vec3(0.5, 0.75, 1.0), uCol, 0.4)*grooveZone*pow(1.0 - caus, 7.0)*0.4;
-    c += vec3(0.75, 0.88, 1.0)*pow(1.0 - ndv, 3.0)*0.35;
-    c += uCol*0.06*grooveZone*g;
-    // the label: glowing in the service colour, a dark spindle hole, a thin bright ring
-    float lab = 1.0 - smoothstep(0.32, 0.335, r);
-    vec3 labC = uCol*uCol*(0.75 + 0.35*uS.w)*(0.85 + 0.15*sin(th*2.0 - uS.x*1.0)) + vec3(1.0)*0.15*exp(-r*r*40.0);
-    c = mix(c, labC, lab);
-    c *= 1.0 - (1.0 - smoothstep(0.022, 0.03, r))*0.9;
-    c += uCol*exp(-abs(r - 0.34)*160.0)*0.9 + vec3(0.7, 0.85, 1.0)*exp(-abs(r - 0.99)*120.0)*0.6;
-    a = mix(0.82, 0.97, lab) + fr*0.15;
-  } else {
-    c = vec3(0.7, 0.85, 1.0)*(0.5 + 0.8*fr) + uCol*0.5; a = 0.9;
-  }
-  // seawater still running down the face
-  vec2 sp = vec2(dot(vP, uRt)*0.06, vP.y*0.012 + uTime*0.6);
-  float run = twTexNoise(sp*vec2(4.0, 0.35)).r;
-  float sheet = smoothstep(0.62, 0.9, run)*uS.y;
-  c += vec3(0.6, 0.78, 1.0)*sheet*0.35;
-  c *= uS.z;
-  float f = twFogAmount(vP);
-  o = vec4(mix(c, uFogColor.rgb, f*0.85), a);
-}`;
-  const VS_FALL = `#include <env>
-layout(location=0) in vec2 aC; layout(location=1) in vec2 aS;   // corner, (seed, kind)
-uniform vec3 uO; uniform vec3 uRt; uniform vec3 uU; uniform vec3 uN; uniform vec4 uD; // x radius, y wetness, z size, w lift 0..1
-out vec3 vP; out vec2 vC; out float vA;
-float hsh(float n){ return fract(sin(n*12.9898)*43758.5453); }
-void main(){
-  float s = aS.x, t = uTime, R = uD.x; vec3 P; float a;
-  if (aS.y < 0.5) {               // sheets of water pouring off the rim
-    float ang = (hsh(s*3.1) - 0.5)*3.0 + 1.5708;   // upper part of the disc
-    vec3 e = uO + (uRt*cos(ang) + uU*sin(ang))*R*0.99 + uN*(hsh(s*5.3) - 0.5)*4.0;
-    float T = sqrt(max(e.y, 1.0)*2.0/9.8), ph = fract(t*(0.45 + 0.3*hsh(s*7.7)) + s*11.0), tt = ph*T;
-    vec3 out_ = normalize((uRt*cos(ang) + uU*sin(ang))*vec3(1.0, 0.0, 1.0) + vec3(0.0001));
-    P = e + out_*tt*3.0 - vec3(0.0, 4.9*tt*tt, 0.0);
-    a = step(0.0, e.y)*step(0.0, P.y + 1.0)*(1.0 - ph*0.4)*(0.15 + 0.85*uD.y);
-  } else {                        // white spray where the record cuts the water
-    float x = (hsh(s*2.3)*2.0 - 1.0), h = uO.y, half_ = sqrt(max(R*R - h*h, 0.0));
-    vec3 e = uO + uRt*x*half_ - uU*0.0; e.y = 0.0; e += uN*(hsh(s*4.1) - 0.5)*10.0;
-    float ph = fract(t*(0.5 + 0.4*hsh(s*6.6)) + s*9.0), v = 6.0 + 16.0*hsh(s*8.8)*(0.4 + uD.w);
-    P = e + vec3((hsh(s*1.7) - 0.5)*8.0*ph, v*ph*1.6 - 9.8*ph*ph*1.3, (hsh(s*9.4) - 0.5)*8.0*ph);
-    a = step(0.5, half_)*(1.0 - ph)*(0.35 + 0.65*uD.y);
-  }
-  vec3 Rv = vec3(uView[0][0], uView[1][0], uView[2][0]), Uv = vec3(uView[0][1], uView[1][1], uView[2][1]);
-  float sz = uD.z*(0.6 + 0.8*hsh(s*12.0));
-  P += (Rv*aC.x + Uv*aC.y*1.6)*sz;
-  vP = P; vC = aC; vA = a;
-  gl_Position = uViewProj*vec4(P, 1.0);
-}`;
-  const FS_FALL = `#include <fog>
-${FOG}
-in vec3 vP; in vec2 vC; in float vA; out vec4 o; uniform vec3 uCol; uniform float uI;
-void main(){ float r = length(vC); if (r > 1.0) discard; float g = exp(-r*r*3.0); o = vec4(mix(vec3(0.85, 0.93, 1.0), uCol, 0.15)*g*vA*uI*twMarkFog(vP), 0.0); }`;
-  function lpMesh() {
-    const p = [], n = [], idx = [], NA = 160, NR = 24;
-    for (const side of [1, -1]) {
-      const base = p.length / 3;
-      for (let j = 0; j <= NR; j++) for (let i = 0; i <= NA; i++) { const a = i / NA * 6.2831853, r = j / NR; p.push(Math.cos(a) * r, Math.sin(a) * r, side); n.push(0, 0, side); }
-      for (let j = 0; j < NR; j++) for (let i = 0; i < NA; i++) { const a = base + j * (NA + 1) + i, b = a + NA + 1; idx.push(a, a + 1, b + 1, a, b + 1, b); }
-    }
-    const base = p.length / 3;
-    for (let i = 0; i <= NA; i++) { const a = i / NA * 6.2831853, c = Math.cos(a), s = Math.sin(a); p.push(c, s, 1, c, s, -1); n.push(c, s, 0, c, s, 0); }
-    for (let i = 0; i < NA; i++) { const a = base + i * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); }
-    for (let i = 0; i < p.length; i += 3) if (p[i + 2] === 0) p[i + 2] = 0;
-    return { p: new Float32Array(p), n: new Float32Array(n), i: new Uint32Array(idx) };
-  }
-
-  let P = {}, M = {}, ready = false;
-  const marks = [];
-  function grid(nu, nv) {
-    const p = [], idx = [];
-    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) p.push(i / nu, j / nv);
-    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; idx.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1); }
-    return { p: new Float32Array(p), i: new Uint16Array(idx) };
-  }
-  function bars(n) {
-    const Pp = [], I = [], idx = [];
-    const c = [[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1], [-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1]];
-    const f = [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7]];
-    for (let b = 0; b < n; b++) { const base = Pp.length / 3; c.forEach((q) => { Pp.push(q[0], q[1], q[2]); I.push(b); }); f.forEach((q) => idx.push(base + q[0], base + q[1], base + q[2], base + q[0], base + q[2], base + q[3])); }
-    return { p: new Float32Array(Pp), a: new Float32Array(I), i: new Uint16Array(idx) };
-  }
-  // bead targets: a chibi figure (big head, two little horns, small body), eyes left empty
-  function figure(n) {
-    const out = [], rnd = TW.rng(4242);
-    const parts = [
-      { c: [0, 34, 0], r: [20, 18, 17], w: 0.55 },      // head
-      { c: [0, 10, 0], r: [11, 13, 9], w: 0.22 },       // body
-      { c: [-13, 4, 0], r: [4, 9, 4], w: 0.04 }, { c: [13, 4, 0], r: [4, 9, 4], w: 0.04 },   // arms
-      { c: [-5, -6, 0], r: [4.5, 6, 4.5], w: 0.04 }, { c: [5, -6, 0], r: [4.5, 6, 4.5], w: 0.04 },   // legs
-      { c: [-9, 53, 0], r: [3, 5, 3], w: 0.035 }, { c: [9, 53, 0], r: [3, 5, 3], w: 0.035 },   // horns
-    ];
-    const eye = (p) => (Math.hypot(p[0] + 7, p[1] - 33) < 3.4 || Math.hypot(p[0] - 7, p[1] - 33) < 3.4) && p[2] > 8;
-    let k = 0;
-    while (out.length < n * 4 && k++ < n * 40) {
-      let u = rnd(), acc = 0, pt = parts[0];
-      for (const q of parts) { acc += q.w; if (u <= acc) { pt = q; break; } }
-      const th = rnd() * 6.2832, ph = Math.acos(2 * rnd() - 1);
-      const p = [pt.c[0] + pt.r[0] * Math.sin(ph) * Math.cos(th), pt.c[1] + pt.r[1] * Math.cos(ph), pt.c[2] + pt.r[2] * Math.sin(ph) * Math.sin(th)];
-      if (eye(p)) continue;
-      out.push(p[0], p[1], p[2], rnd());
-    }
-    return out;
-  }
-
-  // grand piano as a cloud of target points (local metres: keyboard at +z, straight side at -x, lid hinged on it)
-  function pianoPoints(n) {
-    const rnd = TW.rng(9090), out = [];
-    const ctl = [[-18, 7], [-18, -20], [-18, -46], [-12, -55], [-2, -56], [6, -49], [11, -37], [13, -26], [17, -13], [18, -2], [18, 7]];
-    const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return [0, 1].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)); };
-    const poly = [];
-    for (let i = 0; i < ctl.length - 1; i++) { const p0 = ctl[Math.max(0, i - 1)], p3 = ctl[Math.min(ctl.length - 1, i + 2)]; for (let k = 0; k < 8; k++) poly.push(cr(p0, ctl[i], ctl[i + 1], p3, k / 8)); }
-    poly.push(ctl[ctl.length - 1]);
-    const per = [0]; for (let i = 1; i < poly.length; i++) per.push(per[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]));
-    const L = per[per.length - 1];
-    const onPer = (u) => { const s = u * L; let i = 1; while (i < per.length - 1 && per[i] < s) i++; const f = (s - per[i - 1]) / Math.max(1e-6, per[i] - per[i - 1]); return [poly[i - 1][0] + (poly[i][0] - poly[i - 1][0]) * f, poly[i - 1][1] + (poly[i][1] - poly[i - 1][1]) * f]; };
-    const inside = (x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-    const inArea = () => { for (;;) { const x = -18 + rnd() * 36, z = -56 + rnd() * 63; if (inside(x, z)) return [x, z]; } };
-    const LA = 0.78, lid = (x, z) => { const dx = x + 18; return [-18 + dx * Math.cos(LA), 25 + dx * Math.sin(LA), z]; };
-    const SC = 2.3, push = (p) => out.push(p[0] * SC, p[1] * SC, (p[2] + 24) * SC, rnd());
-    for (let k = 0; k < n; k++) {
-      const u = rnd();
-      if (u < 0.30) { const q = onPer(rnd()); push([q[0], 15 + rnd() * 10, q[1]]); }                     // rim
-      else if (u < 0.36) { const q = onPer(rnd()); push([q[0], rnd() < 0.5 ? 15 : 25, q[1]]); }          // rim edges
-      else if (u < 0.62) { const q = inArea(); push(lid(q[0], q[1])); }                                   // open lid
-      else if (u < 0.70) { const q = onPer(rnd()); push(lid(q[0], q[1])); }                               // lid outline
-      else if (u < 0.77) { const q = inArea(); push([q[0], 23.5, q[1]]); }                                // soundboard
-      else if (u < 0.86) { const x = -18 + rnd() * 36, z = 7 + rnd() * 6, top = rnd() < 0.7; push([x, top ? 18 : 15 + rnd() * 3, top ? z : (rnd() < 0.5 ? 7 : 13)]); }  // keyboard
-      else if (u < 0.95) { const L3 = [[-15, 3], [15, 3], [-9, -48]][Math.floor(rnd() * 3)], a = rnd() * 6.283, r = 1.6 + rnd() * 0.4; push([L3[0] + Math.cos(a) * r, rnd() * 15, L3[1] + Math.sin(a) * r]); }  // legs
-      else if (u < 0.975) { const f = rnd(), b = [14, 25, -22], e = lid(14, -22); push([b[0] + (e[0] - b[0]) * f, b[1] + (e[1] - b[1]) * f, -22]); }   // lid prop
-      else { push([-12 + rnd() * 24, 25 + rnd() * 7, 4 + rnd() * 0.6]); }                                 // music desk
-    }
-    return out;
-  }
-
-  function gearMesh(R, teeth, hole) {
-    const p = [], idx = [], N = teeth * 12, rim = 0.9;
-    const prof = (a) => { const t = (a / 6.2831853 * teeth) % 1; const tooth = t < 0.42 ? 1 : (t < 0.5 ? 1 - (t - 0.42) / 0.08 : (t > 0.92 ? (t - 0.92) / 0.08 : 0)); return R + tooth * R * 0.2; };
-    for (let i = 0; i <= N; i++) {
-      const a = i / N * 6.2831853, c = Math.cos(a), s = Math.sin(a), r = prof(a);
-      p.push(c * r, s * r, 1, c * (r - rim), s * (r - rim), 0.35, c * (hole + rim), s * (hole + rim), 0.35, c * hole, s * hole, 1);
-    }
-    for (let i = 0; i < N; i++) { const a = i * 4, b = a + 4; idx.push(a, b, b + 1, a, b + 1, a + 1, a + 1, b + 1, b + 2, a + 1, b + 2, a + 2, a + 2, b + 2, b + 3, a + 2, b + 3, a + 3); }
-    // spokes
-    const base0 = p.length / 3;
-    for (let k = 0; k < 5; k++) {
-      const a = k / 5 * 6.2831853, c = Math.cos(a), s = Math.sin(a), w = R * 0.06, r0 = hole + rim, r1 = R - rim;
-      const b = p.length / 3;
-      p.push(c * r0 - s * w, s * r0 + c * w, 0.9, c * r1 - s * w, s * r1 + c * w, 0.9, c * r1 + s * w, s * r1 - c * w, 0.9, c * r0 + s * w, s * r0 - c * w, 0.9);
-      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
-    }
-    return { p: new Float32Array(p), i: new Uint16Array(idx) };
+  frag = vec4(c*uC.rgb*a, 1.0);
+}`.replace('float d = clamp(vH/(uK_dummy() + 1.0), 0.0, 1.0);\n', '');
+  const P = {}; let M = null, ready = false;
+  const tex = [];
+  function loadTex(i, url) {
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => {
+      const gl = TW.gl, t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const ext = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      tex[i] = { t, w: img.naturalWidth, h: img.naturalHeight };
+    };
+    img.src = url;
   }
   function init() {
     const glx = TW.glx;
-    P.ring = glx.program(VS_RING, FS_GLOW, 'marks-ring'); P.bar = glx.program(VS_BAR, FS_BAR, 'marks-bar'); P.beam = glx.program(VS_BEAMV, FS_BEAMV, 'marks-beam');
-    P.q = glx.program(VS_Q, FS_Q, 'marks-quad'); P.dot = glx.program(VS_DOT, FS_DOT, 'marks-dot'); P.gear = glx.program(VS_GEAR, FS_GEAR, 'marks-gear');
-    const g = grid(160, 8); M.ring = glx.mesh({ attribs: [{ loc: 0, size: 2, data: g.p }], indices: g.i });
-    const b = bars(36); M.bar = glx.mesh({ attribs: [{ loc: 0, size: 3, data: b.p }, { loc: 1, size: 1, data: b.a }], indices: b.i });
-    const c = grid(48, 24); M.beam = glx.mesh({ attribs: [{ loc: 0, size: 2, data: c.p }], indices: c.i });
-    const qd = grid(1, 1); M.q = glx.mesh({ attribs: [{ loc: 0, size: 2, data: qd.p }], indices: qd.i });
-    const F = figure(1400), nd = F.length / 4, C = [], T = [], I = [];
-    for (let i = 0; i < nd; i++) { const base = i * 4; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((q) => { C.push(q[0], q[1]); T.push(F[base], F[base + 1], F[base + 2], F[base + 3]); }); I.push(base, base + 1, base + 2, base, base + 2, base + 3); }
-    M.dot = glx.mesh({ attribs: [{ loc: 0, size: 2, data: new Float32Array(C) }, { loc: 1, size: 4, data: new Float32Array(T) }], indices: new Uint32Array(I) });
-    M.gears = [gearMesh(26, 18, 7), gearMesh(15, 11, 4.5), gearMesh(10, 8, 3)].map((m) => glx.mesh({ attribs: [{ loc: 0, size: 3, data: m.p }], indices: m.i }));
-
-
-    P.lp = glx.program(VS_LP, FS_LP, 'marks-lp'); P.fall = glx.program(VS_FALL, FS_FALL, 'marks-fall');
-    { const m = lpMesh(); M.lp = glx.mesh({ attribs: [{ loc: 0, size: 3, data: m.p }, { loc: 1, size: 3, data: m.n }], indices: m.i }); }
-    { const NF = 5200, C = [], S = [], I = [];
-      for (let i = 0; i < NF; i++) { const kind = i < 3400 ? 0 : 1, sd = i / NF; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((q) => { C.push(q[0], q[1]); S.push(sd, kind); }); const b = i * 4; I.push(b, b + 1, b + 2, b, b + 2, b + 3); }
-      M.fall = glx.mesh({ attribs: [{ loc: 0, size: 2, data: new Float32Array(C) }, { loc: 1, size: 2, data: new Float32Array(S) }], indices: new Uint32Array(I) }); }
-    P.water = glx.program(VS_WATER, FS_WATER, 'marks-water');
-    { const F = pianoPoints(11000), nb = F.length / 4, NS = 1400, C = [], T = [], K = [], I = [];
-      for (let i = 0; i < nb + NS; i++) {
-        const sp = i >= nb, base = (i * 4);
-        const tx = sp ? 0 : F[i * 4], ty = sp ? 0 : F[i * 4 + 1], tz = sp ? 0 : F[i * 4 + 2], sd = sp ? (i - nb) / NS : F[i * 4 + 3];
-        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((q) => { C.push(q[0], q[1]); T.push(tx, ty, tz, sd); K.push(sp ? 1 : 0); });
-        I.push(base, base + 1, base + 2, base, base + 2, base + 3);
-      }
-      M.water = glx.mesh({ attribs: [{ loc: 0, size: 2, data: new Float32Array(C) }, { loc: 1, size: 4, data: new Float32Array(T) }, { loc: 2, size: 1, data: new Float32Array(K) }], indices: new Uint32Array(I) }); }
-    { let st = 0; TW.world.beacons.forEach((bc, i) => { if (!bc.isHeart) st++; if (bc.kind) marks.push({ type: bc.kind, i, st, sea: !!bc.sea, lamp: bc.lamp, col: bc.col || [1, 1, 1], f: bc.lamp[2] < 0 ? 1 : -1 }); }); }
-    ready = Object.values(P).every((p) => p.ok);
-  }
-  const u3 = (p, n, v) => TW.gl.uniform3f(p.loc(n), v[0], v[1], v[2]);
-  function quad(mode, O, U, V, col, I, par) {
-    const p = P.q, gl = TW.gl; p.use();
-    u3(p, 'uO', O); u3(p, 'uU', U); u3(p, 'uV', V); u3(p, 'uCol', col);
-    gl.uniform1i(p.loc('uMode'), mode); p.set1f('uI', I); p.set4f('uP', par ? par[0] : 0, par ? par[1] : 0, par ? par[2] : 0, 0);
-    M.q.draw();
+    P.q = glx.program(VS, FS, 'isles');
+    M = glx.mesh({ attribs: [{ loc: 0, size: 2, data: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]) }], indices: new Uint16Array([0, 1, 2, 0, 2, 3]) });
+    const list = (TW.site && TW.site.isles) || [];
+    list.forEach((I, i) => loadTex(i, I.src));
+    ready = P.q.ok;
   }
   const sm = (a, b, x) => TW.smoothstep(a, b, x);
   function draw() {
-    if (!ready || !marks.length) return;
-    const gl = TW.gl, S = TW.state, t = S.time;
-    gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.CULL_FACE);
+    if (!ready || !TW.site || !TW.site.isles) return;
+    const gl = TW.gl, S = TW.state, p = P.q, cp = S.cam.pos;
     const night = 1 - sm(0.2, 0.9, S.dawn);
-    for (const m of marks) {
-      const sb = S.beacons[m.i], lit = sb ? TW.saturate(sb.lit) : 0;
-      const L = m.lamp, col = m.col, f = m.f, gain = (0.35 + 0.65 * lit) * (1.2 + 2.4 * night);
-      if (Math.hypot(L[0] - S.cam.pos[0], L[2] - S.cam.pos[2]) > 1500) continue;
-      // every landmark gets a soft sky beam in its colour
-      if (!m.sea) { P.beam.use(); u3(P.beam, 'uCol', [col[0] * 0.5, col[1] * 0.5, col[2] * 0.5]); P.beam.set4f('uC', L[0], L[1] - 4, L[2], 520); P.beam.set4f('uK', 3.0, 0, 0, gain); M.beam.draw(); }
-      if (m.type === 'music') {
-        // a vinyl record of water-glass rises out of the sea as the boat nears, turns, and sinks again once passed
-        const U = m.st / 7, u = TW.site ? TW.site.u : 0;
-        const rise = sm(U - 0.11, U - 0.015, u) * (1 - sm(U + 0.05, U + 0.12, u));
-        if (rise > 0.001) {
-          const R = 66, cy = -R - 6 + rise * (R * 0.88 + R + 6), wet = 0.35 + 0.65 * (1 - sm(0.85, 1, rise) * 0.7);
-          const cp = S.cam.pos; let nx = cp[0] - L[0], nz = cp[2] - L[2]; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl;
-          const yaw = Math.atan2(nx, nz) + 0.55 * Math.sin(t * 0.05) + 0.35, tl = 0.16;
-          const N = [Math.sin(yaw) * Math.cos(tl), Math.sin(tl), Math.cos(yaw) * Math.cos(tl)];
-          const Rt = [Math.cos(yaw), 0, -Math.sin(yaw)];
-          const Up = [N[1] * Rt[2] - N[2] * Rt[1], N[2] * Rt[0] - N[0] * Rt[2], N[0] * Rt[1] - N[1] * Rt[0]];
-          const O = [L[0], cy, L[2]];
-          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(true);
-          P.lp.use(); u3(P.lp, 'uO', O); u3(P.lp, 'uRt', Rt); u3(P.lp, 'uU', Up); u3(P.lp, 'uN', N); P.lp.set4f('uD', R, 1.4, 0, 0);
-          u3(P.lp, 'uCol', col); P.lp.set4f('uS', t * 0.55, wet, 0.85, night); M.lp.draw();
-          gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
-          P.fall.use(); u3(P.fall, 'uO', O); u3(P.fall, 'uRt', Rt); u3(P.fall, 'uU', Up); u3(P.fall, 'uN', N); P.fall.set4f('uD', R, wet, 0.7, 1 - sm(0.8, 1, rise));
-          u3(P.fall, 'uCol', col); P.fall.set1f('uI', (0.35 + 0.5 * night) * sm(0.02, 0.2, rise)); M.fall.draw();
-          // violet sound ripples spreading over the sea from the record
-          P.ring.use(); u3(P.ring, 'uCol', [col[0] * 0.9, col[1] * 0.9, col[2] * 0.9]);
-        }
-      } else if (m.type === 'char') {
-        const cyc = ((t + 6) % 16) / 16, asm = sm(0.0, 0.25, cyc) * (1 - sm(0.86, 1.0, cyc));
-        P.dot.use(); u3(P.dot, 'uO', [L[0], L[1] + 14, L[2]]); P.dot.set4f('uK', asm, 1.55, 1.25, f > 0 ? 0 : Math.PI); u3(P.dot, 'uCol', col); P.dot.set1f('uI', gain * 1.8); M.dot.draw();
-      } else if (m.type === 'mv') {
-        const W = 58, H = 24.7, O = [L[0] + 26, L[1] + 12, L[2] + f * 6];
-        quad(1, O, [W, 0, 0], [0, H, 0], col, gain * 0.9);
-        // two searchlights sweeping from the screen's upper corners
-        for (const sx of [-1, 1]) {
-          const a = Math.sin(t * 0.5 + sx) * 0.7 + sx * 0.35, dir = [Math.sin(a) * 0.5, 0.86, f * Math.cos(a) * 0.35];
-          const base = [O[0] + sx * W, O[1] + H, O[2]];
-          P.beam.use(); u3(P.beam, 'uCol', [col[0] * 0.6, col[1] * 0.55, col[2] * 0.4]);
-          P.beam.set4f('uC', base[0], base[1], base[2], 300); P.beam.set4f('uK', 2.0, 0, 0, gain * 0.8); M.beam.draw();
-        }
-      } else if (m.type === 'photo') {
-        const cyc = (t % 7) / 7, ap = 0.18 + 0.6 * sm(0.15, 0.45, cyc) * (1 - sm(0.6, 0.9, cyc)), flash = Math.exp(-Math.pow((cyc - 0.45) * 30, 2));
-        const O = [L[0], L[1] + 42, L[2] - f * 4], R = 40, tilt = 0.45;
-        const U = [R, 0, 0], V = [0, R * Math.cos(tilt), -f * R * Math.sin(tilt) * -1];
-        quad(2, O, U, V, col, gain, [ap, t * 0.3 + ap * 2.0, flash]);
-        if (flash > 0.02) quad(3, [O[0], O[1], O[2] + f * 2], [140, 0, 0], [0, 140, 0], [1, 1, 1], gain, [flash * 2.5]);
-      } else if (m.type === 'cad') {
-        quad(4, [L[0], 1.8, L[2]], [190, 0, 0], [0, 0, 190], col, gain);
-        const cyc = (t % 12) / 12, asm = sm(0.05, 0.4, cyc) * (1 - sm(0.8, 0.98, cyc));
-        const ex = (1 - asm), base = [L[0], L[1] + 40, L[2] + f * 2];
-        const gs = [[0, 0, 0, 1], [26 + 15 + 1.5, 6, 0, -18 / 11], [-(26 + 10 + 1.2), -10, 0, -18 / 8]];
-        P.gear.use(); u3(P.gear, 'uCol', col); P.gear.set1f('uI', gain * 1.2);
-        gs.forEach((g, i) => {
-          const O = [base[0] + g[0] + ex * (i === 0 ? 0 : (i === 1 ? 24 : -24)), base[1] + g[1] + ex * (i === 0 ? 10 : (i === 1 ? 22 : -14)), base[2] + ex * f * (i * 18 - 8)];
-          u3(P.gear, 'uO', O); u3(P.gear, 'uU', [1, 0, 0]); u3(P.gear, 'uV', [0, 1, 0]); P.gear.set1f('uRot', t * 0.35 * g[3] + (i === 2 ? 0.2 : 0)); M.gears[i].draw();
-        });
-      } else if (m.type === 'app') {
-        const cyc = (t % 12) / 12, asm = sm(0.15, 0.45, cyc) * (1 - sm(0.8, 0.98, cyc));
-        const O = [L[0], L[1] + 46, L[2] + f * 4];
-        quad(0, O, [16 * asm + 0.001, 0, 0], [0, 32 * asm + 0.001, 0], col, gain * 1.2 * asm, [0.5, 0.18, 0]);
-        for (let k = 0; k < 9; k++) {
-          const a = k / 9 * 6.2832 + t * 0.15, rad = 46, hy = (k % 3 - 1) * 14 + Math.sin(t * 1.1 + k) * 2.5;
-          const free = [L[0] + Math.cos(a) * rad, L[1] + 40 + hy, L[2] + Math.sin(a) * rad];
-          const slot = [O[0] + ((k % 3) - 1) * 9.5, O[1] + 18 - Math.floor(k / 3) * 12, O[2] + f * 0.5];
-          const pos = [free[0] + (slot[0] - free[0]) * asm, free[1] + (slot[1] - free[1]) * asm, free[2] + (slot[2] - free[2]) * asm];
-          const sz = 7 - 2.6 * asm;
-          quad(0, pos, [sz, 0, 0], [0, sz, 0], col, gain * 1.1, [1.0, 0.28, k === 4 ? 1 : 0]);
-        }
-      }
-    }
-    // the paper boat's glow: a soft halo around the little light and its warm streak on the water (fake bloom)
-    if (TW.env.lanternWorld) {
-      const lw = TW.env.lanternWorld, cp = S.cam.pos, ct = S.cam.target;
-      let dx = ct[0] - cp[0], dy = ct[1] - cp[1], dz = ct[2] - cp[2]; const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
-      let rx = -dz, rz = dx; const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;
-      const ux = -dy * rz, uy = dz * rx - dx * rz, uz = dy * rx; // cross(right, dir) simplified with right.y = 0
-      const warm = [1.0, 0.62, 0.28], k = 0.25 + 1.0 * night;
+    // warm at sunset, cool and brighter at night, golden at dawn
+    const warm = sm(0.35, 0.65, S.dawn);
+    const tint = [1.0, 0.92 + 0.08 * night, 0.9 + 0.1 * night];
+    const gain = 1.05 + 0.55 * night - 0.15 * warm;
+    gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    p.use(); gl.activeTexture(gl.TEXTURE0); p.set1i('uTex', 0);
+    TW.site.isles.forEach((I, i) => {
+      const T = tex[i]; if (!T || I.rise < 0.002) return;
+      const dx = I.x - cp[0], dz = I.z - cp[2], d = Math.hypot(dx, dz);
+      if (d > 1400) return;
+      // cylindrical billboard: always faces the lens, never tilts
+      let rx = -dz / d, rz = dx / d;
+      const H = I.h, W = H * T.w / T.h;
+      const sink = (1 - I.rise) * H * 0.95 - Math.sin(S.time * 0.6 + i) * 0.35;
+      gl.bindTexture(gl.TEXTURE_2D, T.t);
+      p.set3f('uO', I.x, 0.0, I.z); p.set3f('uR', rx * W * 0.5, 0, rz * W * 0.5);
+      // mirror on the water first (no depth test so the swell cannot hide it), then the sculpture itself
       gl.disable(gl.DEPTH_TEST);
-      quad(3, [lw[0], lw[1] + 0.6, lw[2]], [rx * 3.6, 0, rz * 3.6], [ux * 3.6, uy * 3.6, uz * 3.6], warm, 0.14 * k, [1]);
+      p.set4f('uK', H, I.base, sink, 1); p.set4f('uT', S.time, 1, I.rise, night); p.set4f('uC', tint[0], tint[1], tint[2], gain * I.rise); M.draw();
       gl.enable(gl.DEPTH_TEST);
-          }
+      p.set4f('uK', H, I.base, sink, 0); p.set4f('uT', S.time, 0, I.rise, night);
+      const dk = 0.72 * (1 - night);
+      if (dk > 0.02) { gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR); p.set4f('uC', 1, 1, 1, -dk); M.draw(); gl.blendFunc(gl.ONE, gl.ONE); }
+      p.set4f('uC', tint[0], tint[1], tint[2], gain); M.draw();
+    });
     gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE);
   }
   TW.marks = { init, draw, update() {} };
@@ -8284,185 +7823,130 @@ void main(){ float r = length(vC); if (r > 1.0) discard; float g = exp(-r*r*3.0)
 })();
 
 // ===== 80-site.js =====
-// NANATOPIA: scroll drives a paper boat along a route past six lighthouse islands to the home island.
+// NANATOPIA v2: a paper boat sails straight ahead across an open sea. One step of input = one island.
+// Stations: 0 hero, 1..8 service islands, 9 home island. The camera never rolls and never swings sideways.
 (function () {
   'use strict';
   const TW = window.TW, S = TW.state;
   TW.noSail = true;
   const sm = TW.smoothstep, lerp = TW.lerp, clamp = TW.clamp;
-  const NST = 8;                                   // 0 hero, 1..6 islands, 7 home
-  const U = []; for (let i = 0; i < NST; i++) U.push(i / (NST - 1));
-  let path = null, len = 0, stS = [], lamps = [], home = null;
-  let uT = 0, uS = 0, tReach = -1;
-  const cam = { p: null, t: null };
-
-  function catmull(p0, p1, p2, p3, t) {
-    const t2 = t * t, t3 = t2 * t;
-    return [0, 1].map((k) => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3));
+  const NST = 10, X0 = -1250, SP = 270, AHEAD = 175, SIDE = 34;
+  const META = { 1: [906, 0.084], 2: [836, 0.118], 3: [783, 0.107], 4: [652, 0.096], 5: [696, 0.082], 6: [801, 0.054], 7: [644, 0.069], 8: [746, 0.141], 9: [670, 0.087] };
+  const HGT = { 1: 92, 2: 80, 3: 76, 4: 62, 5: 66, 6: 78, 7: 66, 8: 70, 9: 120 };
+  const isles = [];
+  for (let i = 1; i < NST; i++) {
+    const home = i === NST - 1;
+    isles.push({ st: i, src: `isles/i${i}.webp`, x: X0 + i * SP + (home ? 200 : AHEAD), z: home ? 0 : SIDE, h: HGT[i], base: META[i][1], rise: 0 });
   }
-  function buildPath() {
-    const W = TW.world, bs = W.beacons;
-    const outer = bs.filter((b) => !b.isHeart), heart = bs.find((b) => b.isHeart);
-    const wp = [[-1320, 0], [-1150, 0]];
-    outer.forEach((b) => wp.push([b.x, 0]));
-    const d = heart.dock; wp.push([lerp(outer[outer.length - 1].x, d.x, 0.55), d.z * 0.5]); wp.push([d.x, d.z]); wp.push([d.x + 20, d.z]);
-    const pts = [];
-    for (let i = 1; i < wp.length - 2; i++) for (let k = 0; k < 40; k++) pts.push(catmull(wp[i - 1], wp[i], wp[i + 1], wp[i + 2], k / 40));
-    pts.push(wp[wp.length - 2]);
-    const acc = [0];
-    for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    path = { pts, acc }; len = acc[acc.length - 1];
-    // station positions along the path (arc length)
-    const near = (x, z) => { let bi = 0, bd = 1e9; pts.forEach((p, i) => { const dd = Math.hypot(p[0] - x, p[1] - z); if (dd < bd) { bd = dd; bi = i; } }); return acc[bi]; };
-    stS = [0]; outer.forEach((b) => stS.push(near(b.x, 0) - 110)); stS.push(len);
-    lamps = bs.map((b) => b.lamp); home = heart;
-  }
-  function at(s) {
-    s = clamp(s, 0, len); const a = path.acc, p = path.pts;
-    let lo = 0, hi = a.length - 1;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (a[m] < s) lo = m; else hi = m; }
-    const f = (s - a[lo]) / Math.max(1e-6, a[hi] - a[lo]);
-    const x = p[lo][0] + (p[hi][0] - p[lo][0]) * f, z = p[lo][1] + (p[hi][1] - p[lo][1]) * f;
-    const dx = p[hi][0] - p[lo][0], dz = p[hi][1] - p[lo][1], l = Math.hypot(dx, dz) || 1;
-    return { x, z, fx: dx / l, fz: dz / l };
-  }
-  // scroll u -> arc length, lingering at every station
-  function sOf(u) {
-    const k = Math.min(NST - 2, Math.floor(u * (NST - 1))), t = u * (NST - 1) - k;
-    const e = t * t * t * (t * (t * 6 - 15) + 10);
-    const m = lerp(t, e, 0.75);
-    return lerp(stS[k], stS[k + 1], m);
-  }
-  const DAWN = [[0, 0.62], [0.14, 0.52], [0.28, 0.2], [0.42, 0.02], [0.57, 0.0], [0.7, 0.12], [0.84, 0.5], [0.95, 0.85], [1, 0.95]];
-  function dawnOf(u) {
-    for (let i = 1; i < DAWN.length; i++) if (u <= DAWN[i][0]) { const a = DAWN[i - 1], b = DAWN[i], t = (u - a[0]) / (b[0] - a[0]); return lerp(a[1], b[1], t * t * (3 - 2 * t)); }
+  // dawn per station: 0..3 sunset, 4..6 night, 7..9 dawn
+  const DAWN = [[0, 0.62], [1, 0.57], [2, 0.5], [3, 0.4], [3.55, 0.12], [4, 0.03], [6, 0.0], [6.45, 0.1], [7, 0.28], [8, 0.58], [9, 0.9]];
+  function dawnOf(p) {
+    for (let i = 1; i < DAWN.length; i++) if (p <= DAWN[i][0]) { const a = DAWN[i - 1], b = DAWN[i], t = (p - a[0]) / (b[0] - a[0]); return lerp(a[1], b[1], t * t * (3 - 2 * t)); }
     return DAWN[DAWN.length - 1][1];
   }
+  let pos = 0, from = 0, to = 0, t0 = 0, dur = 0, moving = false, settled = 0, bolted = false;
+  const cam = { p: null, t: null };
   const mixv = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const tmp = { x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0 };
+  const W = { flashT: -1, amp: 1, n: 3, f1: 0.07, f2: 0.17 };
+  function bolt(b) {
+    const lx = b.x + 520, lz = b.z + 160;
+    S.lightning.x = lx; S.lightning.y = 0; S.lightning.z = lz; S.lightning.seed = 1 + ((Math.random() * 9973) | 0);
+    W.flashT = 0; W.amp = 1.5; W.n = 3; W.f1 = 0.07; W.f2 = 0.18;
+    TW.emit('lightning', { x: lx, y: 0, z: lz, dist: 550 });
+    if (site.onBolt) site.onBolt();
+  }
 
   const site = TW.site = TW.game = {
-    get u() { return uS; },
-    set target(v) { if (!TW.q.has('u')) uT = clamp(v, 0, 1); },
-    stations: U,
+    isles, stations: NST,
+    get u() { return pos / (NST - 1); },
+    get pos() { return pos; },
+    get moving() { return moving; },
+    get station() { return settled; },
+    set target(v) { site.go(Math.round(clamp(v, 0, 1) * (NST - 1))); },
+    // sail to station i; cut=true jumps there instantly (menu / deep link)
+    go(i, cut) {
+      i = clamp(Math.round(i), 0, NST - 1);
+      if (cut) { pos = from = to = i; moving = false; settled = i; cam.p = null; isles.forEach((I) => { I.rise = I.st <= i ? 1 : 0; I.riseV = I.rise; }); bolted = i >= 7; if (site.onArrive) site.onArrive(i); return; }
+      if (i === to && moving) return;
+      from = pos; to = i; t0 = S.time; moving = true;
+      const n = Math.abs(to - from);
+      dur = n <= 1.01 ? 1.15 : Math.min(2.4, 1.0 + n * 0.28);
+      if (site.onDepart) site.onDepart(to);
+    },
+    next() { site.go((moving ? to : settled) + 1); },
+    prev() { site.go((moving ? to : settled) - 1); },
     init() {
-      S.beacons = TW.world.beacons.map(() => ({ lit: 0, kindled: false, progress: 0 }));
-      if (TW.audio) TW.audio.muted = true; S.phase = 'sailing'; S.storm = 0.12; S.rain = 0; S.wind.speed = 8;
-      buildPath();
-      uS = uT = TW.q.has('u') ? TW.qf('u', 0) : (window.__navU || 0);
+      S.beacons = (TW.world.beacons || []).map(() => ({ lit: 0, kindled: false, progress: 0 }));
+      if (TW.audio) TW.audio.muted = true; S.phase = 'sailing'; S.storm = 0.1; S.rain = 0; S.wind.speed = 7;
+      const q = TW.q.has('st') ? TW.qf('st', 0) : (window.__navSt || 0);
+      pos = from = to = settled = q;
+      isles.forEach((I) => { I.rise = I.st <= q ? 1 : 0; I.riseV = I.rise; });
     },
     update(dt) {
-      uS = TW.damp ? TW.damp(uS, uT, 3.2, dt) : uT;
-      if (Math.abs(uS - uT) < 1e-4) uS = uT;
-      const u = uS, b = S.boat;
-      const s = Math.min(sOf(u), len - 8), P = at(s), P2 = at(s + 6);
-      const prevx = b.x, prevz = b.z;
-      b.x = P.x; b.z = P.z;
-      const fx = P2.x - P.x, fz = P2.z - P.z, fl = Math.hypot(fx, fz) || 1;
-      const Fx = fx / fl, Fz = fz / fl;
-      b.heading = Math.atan2(Fx, Fz);
+      if (moving) {
+        const k = clamp((S.time - t0) / dur, 0, 1);
+        pos = lerp(from, to, ease(k));
+        if (k >= 1) { moving = false; pos = to; settled = to; if (site.onArrive) site.onArrive(to); }
+      }
+      const b = S.boat, prevx = b.x;
+      b.x = X0 + pos * SP; b.z = 0;
+      b.heading = Math.PI / 2;            // facing +x
+      const Fx = 1, Fz = 0;
       b.y = TW.env.seaHeight(b.x, b.z, tmp);
-      const hF = TW.env.seaHeight(b.x + Fx * 2.4, b.z + Fz * 2.4), hB = TW.env.seaHeight(b.x - Fx * 2.4, b.z - Fz * 2.4);
-      const hL = TW.env.seaHeight(b.x - Fz * 1.0, b.z + Fx * 1.0), hR = TW.env.seaHeight(b.x + Fz * 1.0, b.z - Fx * 1.0);
+      const hF = TW.env.seaHeight(b.x + 2.4, b.z), hB = TW.env.seaHeight(b.x - 2.4, b.z);
+      const hL = TW.env.seaHeight(b.x, b.z + 1.0), hR = TW.env.seaHeight(b.x, b.z - 1.0);
       b.pitch = TW.damp(b.pitch, -Math.atan2(hF - hB, 4.8) * 0.8, 6, dt);
       b.roll = TW.damp(b.roll, Math.atan2(hL - hR, 2.0) * 0.6, 6, dt);
       b.y = (hF + hB) * 0.5 * 0.4 + b.y * 0.6;
-      const v = Math.hypot(b.x - prevx, b.z - prevz) / Math.max(dt, 1e-3);
-      b.speed = TW.damp(b.speed || 0, Math.min(v, 5), 4, dt); b.vx = Fx * b.speed; b.vz = Fz * b.speed; b.sail = 0;
+      const v = Math.abs(b.x - prevx) / Math.max(dt, 1e-3);
+      b.speed = TW.damp(b.speed || 0, Math.min(v * 0.05, 5), 4, dt); b.vx = Fx * b.speed; b.vz = 0; b.sail = 0;
       S.lantern.intensity = 1.25; S.lantern.oil = 1; S.lantern.flicker = 0.92 + 0.08 * Math.sin(S.time * 7.3) * Math.sin(S.time * 3.1);
-      S.dawn = TW.q.has('dawn') ? TW.qf('dawn', 0.5) : dawnOf(u);
-      const nt = 1 - sm(0.1, 0.42, S.dawn), ns = sm(0.37, 0.44, u) * (1 - sm(0.52, 0.6, u));
-      S.storm = lerp(0.12, 0.86, ns);
-      if (TW.post && TW.post.params) TW.post.params.exposure = lerp(1.6, 1.25, nt) * lerp(1, 0.85, ns); S.rain = 0.62 * sm(0.4, 0.9, ns); S.vortexStrength = 0;
-      S.wind.speed = lerp(7, 16, ns);
-      // lightning in the dark hours: bolts far ahead of the lens, two or three pulses each
-      const W = site._wx || (site._wx = { boltT: 3, flashT: -1, amp: 1, n: 2, f1: 0.08, f2: 0.18 });
-      if (ns > 0.6 && !TW.q.has('nobolt')) {
-        W.boltT -= dt;
-        if (W.boltT <= 0) {
-          W.boltT = 5 + Math.random() * 9;
-          let yaw = 0; if (cam.p) yaw = Math.atan2(cam.t[0] - cam.p[0], cam.t[2] - cam.p[2]);
-          const ang = yaw + (Math.random() - 0.5) * 1.1, dist = 450 + Math.random() * 650;
-          const lx = b.x + Math.sin(ang) * dist, lz = b.z + Math.cos(ang) * dist;
-          S.lightning.x = lx; S.lightning.y = 0; S.lightning.z = lz; S.lightning.seed = 1 + ((Math.random() * 9973) | 0);
-          W.flashT = 0; W.amp = 1 + Math.random() * 0.4; W.n = Math.random() < 0.45 ? 3 : 2; W.f1 = 0.06 + Math.random() * 0.05; W.f2 = 0.15 + Math.random() * 0.08;
-          TW.emit('lightning', { x: lx, y: 0, z: lz, dist });
-        }
-      } else if (W.boltT < 2) W.boltT = 2;
+      S.dawn = TW.q.has('dawn') ? TW.qf('dawn', 0.5) : dawnOf(pos);
+      const nt = 1 - sm(0.1, 0.42, S.dawn);
+      S.storm = 0.1; S.rain = 0; S.vortexStrength = 0; S.wind.speed = lerp(6, 9, nt);
+      if (TW.post && TW.post.params) TW.post.params.exposure = lerp(1.6, 1.3, nt);
+      const portraitNow = TW.canvas && TW.canvas.height > TW.canvas.width;
+      isles.forEach((I) => { if (I.st < NST - 1) I.z = portraitNow ? 13 : SIDE; });
+      // islands rise from the sea as the boat draws near (time-based, so a jump still shows the rise)
+      isles.forEach((I) => {
+        const want = pos > I.st - 0.8 ? 1 : 0;
+        I.riseV = TW.damp(I.riseV || 0, want, want ? 1.6 : 3, dt);
+        I.rise = sm(0, 1, I.riseV);
+      });
+      // one lightning strike on the night -> dawn crossing
+      if (!bolted && pos > 6.25 && to >= 7) { bolted = true; bolt(b); }
+      if (pos < 5.5) bolted = false;
       if (W.flashT >= 0) {
         W.flashT += dt; const ft = W.flashT;
         let f = Math.exp(-ft * 15);
         if (ft >= W.f1) f = Math.max(f, 0.6 * Math.exp(-(ft - W.f1) * 15));
-        if (W.n > 2 && ft >= W.f2) f = Math.max(f, 0.85 * Math.exp(-(ft - W.f2) * 13));
-        S.flash = W.amp * f; if (ft > 0.6) { W.flashT = -1; S.flash = 0; }
+        if (ft >= W.f2) f = Math.max(f, 0.9 * Math.exp(-(ft - W.f2) * 12));
+        S.flash = W.amp * f; if (ft > 0.7) { W.flashT = -1; S.flash = 0; }
       } else S.flash = 0;
-      // lighthouses wake as the boat arrives
-      const nb = S.beacons.length;
-      for (let i = 0; i < nb; i++) {
-        const heart = TW.world.beacons[i].isHeart;
-        const ui = heart ? U[NST - 1] : U[i + 1];
-        const lit = heart ? sm(0.9, 0.985, u) : sm(ui - 0.06, ui - 0.005, u);
-        S.beacons[i].lit = lit; S.beacons[i].progress = lit;
-        const k = lit > 0.5; if (k && !S.beacons[i].kindled) TW.emit('beaconLit', { index: i, count: i + 1, total: nb, isHeart: !!heart }); S.beacons[i].kindled = k;
-      }
-      S.litCount = S.beacons.filter((q) => q.kindled).length;
-      if (u > 0.985) { if (tReach < 0) tReach = S.time; S.heart.t = S.time - tReach; S.heart.x = home.lamp[0]; S.heart.y = home.lamp[1]; S.heart.z = home.lamp[2]; }
-      else { tReach = -1; S.heart.t = -1; }
-      S.heart.hush = 0;
-
-      const Rx = Fz, Rz = -Fx;
-      S.monster = null;
-      const night = nt;
-      // ---- the visitor's pointer stirs the water
-      if (site._stir) {
-        const m = site._stir; site._stir = null;
-        const inv = TW.env.invViewProj;
-        const un = (x, y, z) => { const w = inv[3] * x + inv[7] * y + inv[11] * z + inv[15]; return [(inv[0] * x + inv[4] * y + inv[8] * z + inv[12]) / w, (inv[1] * x + inv[5] * y + inv[9] * z + inv[13]) / w, (inv[2] * x + inv[6] * y + inv[10] * z + inv[14]) / w]; };
-        const A = un(m[0], m[1], -1), Bq = un(m[0], m[1], 1), dy = Bq[1] - A[1];
-        if (dy < -1e-4) {
-          const t = (0.2 - A[1]) / dy, hx = A[0] + (Bq[0] - A[0]) * t, hz = A[2] + (Bq[2] - A[2]) * t;
-          if (Math.hypot(hx - S.cam.pos[0], hz - S.cam.pos[2]) < 140 && TW.fx && TW.fx.emit) {
-            const hy = TW.env.seaHeight(hx, hz) + 0.05;
-            if (night < 0.25) TW.fx.emit('sparkle', hx, hy, hz, { n: 2, size: 0.45, up: 0.2, spread: 0.6, life: 0.6 });
-          }
-        }
-      }
-      // ---- camera
-      const by = b.y, B = [b.x, by, b.z];
-      let cp = [b.x - Fx * 13 + Rx * 2.2, by + 4.2, b.z - Fz * 13 + Rz * 2.2], ct = [b.x + Fx * 26 - Rx * 0.8, by + 2.2, b.z + Fz * 26 - Rz * 0.8];
-      // hero: low, just behind the boat, the sunset ahead; boat sits low-right under the title
-      const w0 = 1 - sm(0.0, 0.07, u);
-      cp = mixv(cp, [b.x - Fx * 3.5 + Rx * 11, by + 1.9, b.z - Fz * 3.5 + Rz * 11], w0);
-      ct = mixv(ct, [b.x + Fx * 6 - Rx * 40, by + 6.5, b.z + Fz * 6 - Rz * 40], w0);
-      // island stations: boat in the foreground, its lighthouse beyond; the light sits on the side opposite the text
-      for (let i = 1; i < NST - 1; i++) {
-        const w = Math.exp(-Math.pow((u - U[i]) / 0.05, 2));
-        if (w < 0.002) continue;
-        // steady chase view: camera stays behind the boat, only turns its head part-way toward the light
-        const L = lamps[i - 1];
-        let dx = L[0] - b.x, dz = L[2] - b.z; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
-        let vx = Fx * 0.55 + dx * 0.45, vz = Fz * 0.55 + dz * 0.45; const vl = Math.hypot(vx, vz) || 1; vx /= vl; vz /= vl;
-        const p = [b.x - vx * 17, by + 6.0, b.z - vz * 17];
-        const sea = TW.world.beacons[i - 1] && TW.world.beacons[i - 1].sea, t = sea ? [L[0], 2, L[2]] : [L[0], L[1] - 34, L[2]];
-        cp = mixv(cp, p, w); ct = mixv(ct, t, w);
-      }
-      // home: rise up to show the island and its light
-      const wf = sm(0.9, 1.0, u);
-      if (home) {
-        const H = home.lamp;
-        cp = mixv(cp, [b.x - Fx * 70 + Rx * 25, by + 34, b.z - Fz * 70 + Rz * 25], wf);
-        ct = mixv(ct, [H[0] * 0.7 + b.x * 0.3, H[1] * 0.55, H[2] * 0.7 + b.z * 0.3], wf);
-      }
+      S.litCount = 0; S.heart.t = -1; S.heart.hush = 0; S.monster = null;
+      // ---- camera: fixed chase rig, no roll, no sideways swing
+      const portrait = TW.canvas && TW.canvas.height > TW.canvas.width;
+      const by = b.y;
+      const sp = moving ? Math.sin(clamp((S.time - t0) / dur, 0, 1) * Math.PI) : 0;
+      let cp = [b.x - 15, by + (portrait ? 6.0 : 5.0), b.z + (portrait ? 2 : 4)], ct = [b.x + 40, by + (portrait ? 1.0 : 3.4), b.z + (portrait ? 5 : 3)];
+      // hero: low beside the boat, the sun ahead
+      const w0 = 1 - sm(0.0, 0.45, pos);
+      cp = mixv(cp, [b.x - 17, by + 3.0, b.z + 1.5], w0);
+      ct = mixv(ct, [b.x + 40, by + (portrait ? 4.5 : 7.0), b.z - 5], w0);
+      // home: rise to frame the island
+      const wf = sm(8.2, 9.0, pos);
+      cp = mixv(cp, [b.x - 22, by + 9, b.z + (portrait ? 0 : 3)], wf);
+      ct = mixv(ct, [b.x + 160, by + 34, b.z - (portrait ? 0 : 52)], wf);
       if (!cam.p) { cam.p = cp.slice(); cam.t = ct.slice(); }
-      const k = Math.min(1, dt * 4.5);
+      const k = Math.min(1, dt * 6);
       cam.p = mixv(cam.p, cp, k); cam.t = mixv(cam.t, ct, k);
-      // keep the lens above the swell
       const hs = TW.env.seaHeight(cam.p[0], cam.p[2]);
       if (cam.p[1] < hs + 0.9) cam.p[1] = hs + 0.9;
-      if (!TW.q.has('cam')) { S.cam.pos = cam.p.slice(); S.cam.target = cam.t.slice(); S.cam.fov = TW.canvas && TW.canvas.height > TW.canvas.width ? 62 : 50; }
+      if (!TW.q.has('cam')) { S.cam.pos = cam.p.slice(); S.cam.target = cam.t.slice(); S.cam.fov = (portrait ? 64 : 50) + 6 * sp; }
     },
-    stir(x, y) { site._stir = [x, y]; },
-    pause() {}, start() {},
+    stir() {}, pause() {}, start() {},
   };
 })();
 
@@ -8664,6 +8148,111 @@ void main(){ float r = length(vC); if (r > 1.0) discard; float g = exp(-r*r*3.0)
 
 
 
+
+</script>
+<script>
+(function(){
+'use strict';
+const SV=[
+ {id:'character',n:'캐릭터 제작',c:'#ff8aa5',z:0,one:'설정부터 3D 턴어라운드까지, 오래 쓸 얼굴을 만듭니다.',d:'브랜드 마스코트, 이모티콘, 굿즈용 캐릭터. 한 번 만든 캐릭터가 여러 곳에서 살아 움직이도록 설계합니다.',out:['캐릭터 시트','표정·포즈','3D 턴어라운드','굿즈용 파일']},
+ {id:'music',n:'AI 음악',c:'#b78cff',z:0,one:'CM송, 브랜드 송, 배경음. 분위기만 말해 주세요.',d:'AI와 사람의 귀를 함께 써서 빠르게, 귀에 남게 만듭니다.',out:['작사·작곡','편곡·보컬','믹싱·마스터링','음원 파일']},
+ {id:'photo',n:'AI 포토스튜디오',c:'#8fd4ff',z:0,one:'스튜디오 없이 프로필·제품 사진을 찍습니다.',d:'촬영 장비와 장소 없이 프로필, 제품 연출 컷, 컨셉 화보를 AI로 만듭니다.',out:['프로필','제품 연출 컷','컨셉 화보','고해상도 원본']},
+ {id:'game',n:'게임 제작',c:'#c4ff5c',z:1,one:'기획서 한 장을, 직접 해 볼 수 있는 게임으로.',d:'브라우저와 모바일에서 바로 즐기는 게임을 기획부터 출시까지 만듭니다.',out:['게임 기획','웹·모바일 게임','캐릭터·연출','출시 지원']},
+ {id:'web3d',n:'3D 웹디자인',c:'#5ce8ff',z:1,one:'지금 보고 계신 이 바다가 샘플입니다.',d:'스크롤하고 만지는 순간 살아나는 웹사이트를 만듭니다. 실시간 3D, 시네마틱 연출, 포트폴리오와 브랜드 사이트.',out:['인터랙티브 웹','실시간 3D','시네마틱 스크롤','반응형·모바일']},
+ {id:'app',n:'앱 개발',c:'#6f9bff',z:1,one:'꼭 필요한 기능만 담아, 매일 쓰는 앱으로.',d:'기획과 화면 설계부터 iOS·안드로이드·웹앱 개발, 출시와 운영까지 이어 갑니다.',out:['기획·UI/UX','앱 개발','스토어 출시','운영·업데이트']},
+ {id:'cad',n:'CAD 설계',c:'#4fe0a8',z:2,one:'도면을 3D 모델로, 바로 제작에 넘길 수 있게.',d:'제품과 기구를 설계하고, 시제품과 생산에 쓸 3D 모델과 도면을 만듭니다.',out:['제품·기구 설계','3D 모델(STEP)','제작 도면','시제품 대응']},
+ {id:'quant',n:'주식 퀀트 프로그램',c:'#ffcf5c',z:2,one:'내 매매 규칙을 코드로 옮기고, 과거 데이터로 검증합니다.',d:'전략을 프로그램으로 만들고 백테스트와 자동화 도구까지 만듭니다.',out:['전략 코딩','백테스트','자동화 도구','결과 리포트'],note:'투자 자문이 아닌 프로그램 개발 서비스입니다. 수익을 약속하지 않습니다.'}];
+const ZONES=[['노을 바다','보이고 들리는 것'],['밤바다','쓰고 노는 것'],['새벽 바다','정확해야 하는 것']];
+const N=9,HOMEC='#ffe1a8',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const card=$('#card'),about=$('#about'),hero=$('#hero'),cue=$('#cue'),clab=$('#clab'),gate=$('#gate');
+// compass
+const cbar=$('#cbar');const ticks=[];for(let i=0;i<=N;i++){const b=document.createElement('button');b.className='t'+(i===N?' home':'');b.style.left=(i/N*100)+'%';const col=i===0?'#ffc58a':i===N?HOMEC:SV[i-1].c;b.style.setProperty('--tc',col);b.setAttribute('aria-label',i===0?'출항':i===N?'나나토피아 본섬':SV[i-1].n);b.onclick=()=>go(i);cbar.appendChild(b);ticks.push(b);}
+// menu
+$('#menuZones').innerHTML=ZONES.map((z,k)=>`<div class="zone"><p>${z[0]} · ${z[1]}</p><div class="row">${SV.map((s,i)=>s.z===k?`<button class="jump" data-go="${i+1}" style="--tc:${s.c}"><i></i>${s.n}</button>`:'').join('')}</div></div>`).join('');
+// form chips
+const chip=(name,v,l,type)=>`<label><input type="${type||'checkbox'}" name="${name}" value="${v}"><span>${l}</span></label>`;
+$('#fsv').innerHTML=SV.map(s=>chip('sv',s.id,s.n)).join('')+chip('sv','etc','기타·잘 모르겠어요');
+$('#fbud').innerHTML=['아직 몰라요','50만 원 이하','50~200만 원','200만 원 이상'].map(x=>chip('bud',x,x,'radio')).join('');
+$('#fwhen').innerHTML=['급해요 (2주 안)','한두 달 안','여유 있어요'].map(x=>chip('when',x,x,'radio')).join('');
+function renderCard(i){const s=SV[i-1];card.style.setProperty('--c',s.c);
+ card.innerHTML=`<p class="k">${String(i).padStart(2,'0')} / 08 · ${ZONES[s.z][0]}</p><h2>${s.n}</h2><p class="one">${s.one}</p><p class="d">${s.d}</p><h3>이렇게 받아 보실 수 있어요</h3><ul class="tags">${s.out.map(t=>`<li>${t}</li>`).join('')}</ul>${s.note?`<p class="note">${s.note}</p>`:''}<div class="acts"><button class="btn solid" data-ask="${s.id}">이 서비스로 의뢰</button>${i<8?`<button class="btn" data-go="${i+1}">다음 섬 →</button>`:`<button class="btn" data-go="9">본섬으로 →</button>`}</div>`;}
+let site=null,started=false,cur=0;
+function ui(i,arrived){const moving=site&&site.moving;cur=i;
+ hero.classList.toggle('off',!(i===0&&!moving));cue.classList.toggle('off',!(i===0&&!moving));
+ if(i>0&&i<N&&!moving){renderCard(i);card.classList.add('on');}else card.classList.remove('on');
+ about.classList.toggle('on',i===N&&!moving);
+ document.body.classList.toggle('cardon',i>0&&!moving);
+ clab.textContent=i===0?'출항':i===N?'나나토피아 본섬':`${i} / 8 · ${SV[i-1].n}`;
+ ticks.forEach((t,k)=>t.classList.toggle('lit',k<=i));
+ document.documentElement.style.setProperty('--c',i===0?'#ffc58a':i===N?HOMEC:SV[i-1].c);
+ if(arrived){const h=i===0?'':i===N?'#home':'#'+SV[i-1].id;if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);}}
+function go(i,cut){if(!site)return;closeAll();if(cut||Math.abs(i-(site.moving?cur:site.station))>3&&!matchMedia('(prefers-reduced-motion:reduce)').matches){warp(i);return;}site.go(i);}
+function warp(i){const fl=$('#flash');fl.style.transition='opacity .25s';fl.style.background='#05060f';fl.style.mixBlendMode='normal';fl.style.opacity=1;setTimeout(()=>{site.go(i,true);setTimeout(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0;setTimeout(()=>{fl.style.background='';fl.style.mixBlendMode='';},700);},120);},260);}
+// sheets
+let lastFocus=null;
+function openSheet(el){lastFocus=document.activeElement;closeAll();el.classList.add('open');document.body.classList.add('sheeton');setTimeout(()=>{const f=el.querySelector('input,button.jump,button');f&&f.focus({preventScroll:true});},60);}
+function closeAll(){$$('.sheet.open').forEach(s=>s.classList.remove('open'));document.body.classList.remove('sheeton');}
+const anyOpen=()=>!!$('.sheet.open');
+$('#menuBtn').onclick=()=>openSheet($('#menu'));$('#heroMenu').onclick=()=>openSheet($('#menu'));
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-close]');if(c){closeAll();if(lastFocus)lastFocus.focus({preventScroll:true});return;}
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}
+ const a=e.target.closest('[data-ask]');if(a){openForm(a.dataset.ask);return;}
+ if(e.target.classList.contains('sheet'))closeAll();});
+$('#brand').onclick=()=>go(0);
+// form
+function openForm(sv){$('#f').reset();$('#f1').hidden=false;$('#f2').hidden=true;$('#fdone').hidden=true;$('#f').hidden=false;$('#fprog').textContent='1 / 2';$$('.err').forEach(x=>x.textContent='');
+ if(sv){const b=document.querySelector(`#fsv input[value="${sv}"]`);if(b)b.checked=true;}openSheet($('#form'));}
+$('#toStep2').onclick=()=>{if(!$$('#fsv input:checked').length){$('#e-sv').textContent='하나 이상 골라 주세요. 잘 모르겠으면 "기타"를 눌러 주세요.';return;}$('#e-sv').textContent='';$('#f1').hidden=true;$('#f2').hidden=false;$('#fprog').textContent='2 / 2';$('#fnm').focus();};
+$('#toStep1').onclick=()=>{$('#f1').hidden=false;$('#f2').hidden=true;$('#fprog').textContent='1 / 2';};
+const FORM_ENDPOINT='';   // 문의 받을 주소(Formspree 등)를 정하면 여기에 넣습니다
+$('#f').addEventListener('submit',async e=>{e.preventDefault();let ok=true;
+ const nm=$('#fnm').value.trim(),rc=$('#frc').value.trim();
+ $('#e-nm').textContent=nm?'':'이름이나 회사명을 적어 주세요.';$('#e-rc').textContent=rc?'':'답장 받을 이메일이나 연락처를 적어 주세요.';$('#e-ok').textContent=$('#fok').checked?'':'동의해 주셔야 답장을 드릴 수 있어요.';
+ if(!nm||!rc||!$('#fok').checked)return;
+ const data={services:$$('#fsv input:checked').map(x=>x.value).join(', '),budget:($('#fbud input:checked')||{}).value||'',when:($('#fwhen input:checked')||{}).value||'',name:nm,contact:rc,message:$('#fmsg').value.trim()};
+ if(FORM_ENDPOINT){try{await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});}catch(err){}}
+ await foldAndSail();$('#f').hidden=true;$('#fdone').hidden=false;$('#fprog').textContent='';});
+function foldAndSail(){return new Promise(res=>{const bx=$('#form .bx').getBoundingClientRect();const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','flyer');s.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`);
+ s.innerHTML='<g id="pb"><path d="M-30 0 L30 0 L18 12 L-18 12 Z" fill="#fff8ec"/><path d="M-4 0 L6 -26 L14 0 Z" fill="#fff"/><path d="M6 -26 L14 0 L22 0 Z" fill="#e9dcc8"/></g>';document.body.appendChild(s);
+ const pb=s.querySelector('#pb'),x0=bx.left+bx.width/2,y0=bx.top+bx.height/2,x1=innerWidth*0.62,y1=innerHeight*0.42,t0=performance.now();sfx('paper');
+ (function f(n){const k=Math.min(1,(n-t0)/1900),e=k*k*(3-2*k),sc=(2.2-2.0*e),x=x0+(x1-x0)*e,y=y0+(y1-y0)*e+Math.sin(k*Math.PI*3)*4*(1-k);pb.setAttribute('transform',`translate(${x},${y}) scale(${sc}) rotate(${Math.sin(k*9)*4})`);pb.style.opacity=k>0.85?(1-k)/0.15:1;if(k<1)requestAnimationFrame(f);else{s.remove();res();}})(t0);});}
+// input
+let lock=0,acc=0,accT=0;
+const canNav=()=>started&&site&&!anyOpen();
+addEventListener('wheel',e=>{if(!canNav())return;if(e.target.closest('.card,.about')&&e.target.closest('.card,.about').scrollHeight>e.target.closest('.card,.about').clientHeight+4)return;const now=performance.now();if(now<lock)return;if(now-accT>350)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)<80)return;const d=acc;acc=0;lock=now+650;d>0?site.next():site.prev();},{passive:true});
+let ty=null,tx=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(ty===null||!canNav())return;const dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;ty=null;if(Math.abs(dy)<60||Math.abs(dy)<Math.abs(dx))return;const sc=e.target.closest('.card,.about');if(sc&&sc.scrollHeight>sc.clientHeight+4)return;dy>0?site.next():site.prev();},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();return;}if(!canNav()||e.target.closest('input,textarea'))return;if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();site.next();}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();site.prev();}});
+// ---- sound: AI lofi track + thunder + paper
+let A=null,soundOn=false;
+function audio(){if(A)return A;const ac=new (window.AudioContext||window.webkitAudioContext)();const out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;out.connect(comp).connect(ac.destination);
+ const el=new Audio('bgm.mp4');el.loop=true;el.preload='auto';const src=ac.createMediaElementSource(el);src.connect(out);
+ const nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),nd=nb.getChannelData(0);let bb=0;for(let i=0;i<nd.length;i++){bb=(bb+0.02*(Math.random()*2-1))/1.02;nd[i]=bb*3.2;}
+ A={ac,out,el,nb};return A;}
+function sfx(kind){if(!soundOn||!A)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter(),g=ac.createGain();
+ if(kind==='thunder'){f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(120,t+2.5);g.gain.setValueAtTime(0,t+0.12);g.gain.linearRampToValueAtTime(0.9,t+0.3);g.gain.exponentialRampToValueAtTime(0.001,t+3.4);s.connect(f).connect(g).connect(A.out);s.start(t,0.2);s.stop(t+3.5);}
+ else if(kind==='paper'){f.type='bandpass';f.frequency.value=2600;f.Q.value=0.8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.25,t+0.05);g.gain.exponentialRampToValueAtTime(0.001,t+0.5);s.connect(f).connect(g).connect(A.out);s.start(t,Math.random());s.stop(t+0.6);}
+ else{f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(1500,t+0.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.16,t+0.4);g.gain.exponentialRampToValueAtTime(0.001,t+1.8);s.connect(f).connect(g).connect(A.out);s.start(t,Math.random());s.stop(t+2);}}
+function setSound(on){const a=audio();soundOn=on;a.ac.resume();if(on)a.el.play().catch(()=>{});a.out.gain.setTargetAtTime(on?0.85:0,a.ac.currentTime,on?0.6:0.3);if(!on)setTimeout(()=>{if(!soundOn)a.el.pause();},1200);const b=$('#snd');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'소리 끄기':'소리 켜기');b.style.opacity=on?1:0.55;}
+$('#snd').onclick=()=>setSound(!soundOn);
+// ---- gate
+function enter(withSound){if(started)return;started=true;if(withSound)setSound(true);else $('#snd').style.opacity=0.55;gate.classList.add('open');document.body.classList.add('on');setTimeout(()=>gate.remove(),1700);}
+$('#goSnd').onclick=()=>enter(true);$('#goMute').onclick=()=>enter(false);
+// ---- hook into the sea
+const HASH={home:9};SV.forEach((s,i)=>HASH[s.id]=i+1);
+window.__navSt=HASH[location.hash.slice(1)]||0;
+(function wait(){const T=window.TW;
+ const nogl=document.getElementById('tw-nogl');if(nogl&&!nogl.hidden){gate.classList.add('ready');$('#gbar').style.transform='scaleX(1)';return;}
+ if(!T||!T.site||!T.stats){setTimeout(wait,100);return;}
+ site=T.site;const fr=T.stats.frames||0;$('#gbar').style.transform=`scaleX(${Math.min(1,0.2+fr/12)})`;
+ if(fr<10){setTimeout(wait,100);return;}
+ gate.classList.add('ready');
+ site.onArrive=i=>{ui(i,true);};site.onDepart=i=>{ui(cur);sfx('whoosh');};
+ site.onBolt=()=>{const fl=$('#flash');fl.animate([{opacity:0},{opacity:.85,offset:.08},{opacity:.1,offset:.22},{opacity:.7,offset:.32},{opacity:0}],{duration:900});sfx('thunder');};
+ ui(site.station,false);})();
+setInterval(()=>{if(site&&site.moving){const p=site.pos;const i=Math.round(p);if(clab)clab.textContent=i===0?'출항':i===N?'나나토피아 본섬':`${i} / 8 · ${SV[i-1].n}`;}},200);
+})();
 </script>
 </body>
 </html>
