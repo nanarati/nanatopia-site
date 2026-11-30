@@ -172,12 +172,12 @@ function ui(){const at=!busy;hero.classList.toggle('off',!(stop===0&&at));cue.st
  ticks.forEach((t,i)=>t.classList.toggle('lit',i<=stop));document.documentElement.style.setProperty('--c',S[stop].c);}
 // forward: play transition stop+1 by itself, then settle on its loop
 function forward(){if(stop>=N)return;if(busy){queue=Math.min(queue+1,2);return;}busy=true;ui();const i=stop+1,t=T[i];want(t);want(L[i]);
- const go=()=>{t.currentTime=0;t.playbackRate=2.6;show(t);t.play().catch(()=>{});L[stop].pause();document.body.style.setProperty('--sd',((t.duration||8)/2.6).toFixed(2)+'s');document.body.classList.add('sail');sailing=performance.now();sfx();};
+ const go=()=>{t.currentTime=0;t.playbackRate=1.4;show(t);t.play().catch(()=>{});L[stop].pause();document.body.style.setProperty('--sd',((t.duration||5)/1.4).toFixed(2)+'s');document.body.classList.add('sail');sailing=performance.now();sfx();};
  t.readyState>=2?go():t.addEventListener('canplay',go,{once:true});
  t.onended=()=>{document.body.classList.remove('sail');sailing=0;stop=i;L[i].currentTime=0;L[i].play().catch(()=>{});show(L[i]);busy=false;prefetch(i);ui();if(queue>0){queue--;setTimeout(forward,250);}};}
 function backward(){if(stop<=0)return;document.body.classList.remove('sail');sailing=0;if(busy)return;busy=true;ui();const t=T[stop],j=stop-1;want(L[j]);t.pause();
  const run=()=>{t.currentTime=Math.max(0,t.duration-0.05);show(t);L[stop].pause();let last=performance.now();
-  (function step(now){const dt=(now-last)/1000;last=now;const nt=t.currentTime-dt*4.5;
+  (function step(now){const dt=(now-last)/1000;last=now;const nt=t.currentTime-dt*2.8;
    if(nt<=0.03){stop=j;L[j].currentTime=0;L[j].play().catch(()=>{});show(L[j]);busy=false;prefetch(j);ui();return;}
    if(!t.seeking)t.currentTime=nt;requestAnimationFrame(step);})(last);};
  t.readyState>=1?run():t.addEventListener('loadedmetadata',run,{once:true});}
