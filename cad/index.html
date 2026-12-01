@@ -413,7 +413,7 @@ summary{min-height:44px;align-items:center}
   <div class="phase2" id="ph2"><div class="wrap">
    <div class="eyebrow mono">REAL CAD DATA · 66 PARTS</div>
    <h2>부품 66종,<br>정적 간섭 0건.</h2>
-   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 솔리드 80개 전 쌍(3,160쌍)의 간섭을 자동으로 검사했습니다.</p>
+   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 형상 74개 전 쌍(2,701쌍)의 간섭을 자동으로 검사했습니다. 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
    <div class="qa mono"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
   </div></div>
   <div id="labels"></div>
@@ -503,7 +503,7 @@ summary{min-height:44px;align-items:center}
   <div class="rows">
    <div class="row rv"><div class="rn mono">01</div><h3>2D 도면 → 3D 변환</h3><p>DWG·DXF·PDF 도면을 치수 그대로 3D 솔리드로 옮깁니다. 정면·평면·측면을 교차 확인해 빠진 형상까지 찾아냅니다.</p><div class="rt mono">DWG · DXF · PDF → STEP</div></div>
    <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono">어셈블리 · BOM 요청 시</div></div>
-   <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>Festo·MISUMI 등 구매품은 형번을 확인해 제조사에서 제공하는 CAD 데이터로 넣습니다.</p><div class="rt mono">형번 확인</div></div>
+   <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono">형번 확인</div></div>
    <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono">스케치 · 사진 · 실측</div></div>
    <div class="row rv"><div class="rn mono">05</div><h3>제작용 2D 도면</h3><p>3D 모델에서 가공·조립용 2D 도면이 필요하시면 범위와 표기 기준을 먼저 맞춘 뒤 진행합니다.</p><div class="rt mono">별도 협의</div></div>
    <div class="row rv"><div class="rn mono">06</div><h3>3D 프린팅·렌더·뷰어</h3><p>출력용 STL, 제안서용 렌더 이미지, 설치 없이 브라우저로 열어 돌려보는 3D 뷰어 파일(HTML)까지.</p><div class="rt mono">STL · PNG · HTML</div></div>
@@ -515,6 +515,7 @@ summary{min-height:44px;align-items:center}
  <div class="wrap">
   <div class="head rv"><div class="eyebrow mono">SAMPLE WORK</div><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
   <div class="works" id="works"></div>
+  <p class="fine">3D 탭 이미지의 가이드·실린더·밸브·패드·센서·풀리는 제조사에서 받은 CAD입니다. 받으시는 샘플 STEP과 아래 3D 뷰어는 제조사 CAD 재배포 조건 때문에 이 부품들을 단순 형상으로 바꿔 두었습니다. 실제 납품 파일에는 제조사 CAD를 넣습니다.</p>
  </div>
 </section>
 <section id="why">
@@ -854,7 +855,7 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  const cv=document.getElementById('cv'), cx=cv.getContext('2d'), sec=document.getElementById('real');
  const htxt=document.getElementById('ph1'), ph2=document.getElementById('ph2'), cue=document.getElementById('cue'), labs=document.getElementById('labels');
  const imgs=new Array(N); let line=null, LAB=null;
- const LDEF=[['rail','LM 가이드','구매품 · 레일+블록','r'],['cyl','가이드 공압 실린더','구매품 · Z축 구동','r'],['cup','진공 패드','구매품 · Ø30 벨로즈','r'],['beam','알루미늄 프로파일','40×80 · 구조 프레임','r'],['tray','POM 트레이','가공품 · 6구 포켓','r'],['valve','솔레노이드 밸브','구매품 · 3연','r'],['chain','케이블 체인','배선·배관 가이드','r']];
+ const LDEF=[['rail','LM 가이드','THK HSR15R · 제조사 CAD','r'],['cyl','가이드 실린더','SMC MGPM20-50Z · 제조사 CAD','r'],['cup','진공 패드','SMC ZP32UN · 제조사 CAD','r'],['beam','알루미늄 프로파일','40×80 · 구조 프레임','r'],['tray','POM 트레이','가공품 · 6구 포켓','r'],['valve','솔레노이드 밸브','SMC SY3120 ×3 · 제조사 CAD','r'],['chain','케이블 체인','배선·배관 가이드','r']];
  const MOBL=['rail','cyl','tray','valve'];const DESK=['rail','cyl','tray','valve','chain'];
  labs.innerHTML=LDEF.filter(d=>(mob?MOBL:DESK).includes(d[0])).map(d=>`<div class="lab ${d[3]}" data-k="${d[0]}"><i></i><u></u><div>${d[1]}<small>${d[2]}</small></div></div>`).join('');
  fetch(dir.replace(/[dm]\/$/,'')+'labels.json').then(r=>r.json()).then(j=>LAB=j).catch(()=>{});
