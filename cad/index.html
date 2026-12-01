@@ -87,6 +87,8 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .ck li b{color:var(--tx)}
 /* deliverables */
 .zip{margin-top:22px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03)}.zip .zh{font-size:13px;color:#7fe3ff;margin-bottom:8px}.zip .zr{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;font-size:14px}.zip .zr span{color:#7f8fa3}.zip .zr b{font-weight:500;color:#dbe4ee}.zip .zl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.free{display:flex;gap:28px;align-items:center;justify-content:space-between;border:1px solid rgba(64,224,255,.45);background:linear-gradient(120deg,rgba(64,224,255,.10),rgba(64,224,255,.02));border-radius:18px;padding:26px 30px;margin:0 0 28px}.free h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}.free p{color:#aebbc9;margin:0 0 12px}.free ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#cfd9e4}.free li:before{content:"✓ ";color:var(--cy)}.free .btn{flex:none}
+@media(max-width:760px){.free{flex-direction:column;align-items:stretch;padding:20px}.free .btn{justify-content:center}}
 .dlv{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:10px}
 .dl{border:1px dashed rgba(63,224,255,.35);border-radius:10px;padding:22px 16px;text-align:center;background:rgba(63,224,255,.03)}
 .dl .ext{font-size:20px;font-weight:800;color:var(--cy)}
@@ -319,7 +321,7 @@ summary{min-height:44px;align-items:center}
    <div class="tag mono">CAD MODELING OUTSOURCING</div>
    <h1>도면 한 장이면,<br><em>3D가 됩니다.</em></h1>
    <p class="lead">2D 도면·스케치·사진을 정밀한 3D STEP 모델로 바꿔 드립니다. 설비·지그·기계 부품 모델링 전문, 납품 전 간섭 검사까지 마칩니다.</p>
-   <div class="cta"><a href="#contact" class="btn">도면 보내고 견적 받기 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
+   <div class="cta"><a href="#free" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
    <div class="chips"><span>영업일 24시간 견적</span><span>간섭 자동 검사</span><span>STEP 납품</span><span>도면 비밀 유지</span></div>
   </div></div>
   <div class="cue mono" id="cue"><span></span>SCROLL</div>
@@ -444,6 +446,7 @@ summary{min-height:44px;align-items:center}
 <section id="price" class="grid-bg">
  <div class="wrap">
   <div class="head rv" style="text-align:center"><div class="eyebrow mono">06 — PRICING</div><h2>규모에 맞게, 투명하게</h2><p class="sub" style="margin:0 auto">정확한 금액은 자료와 구매품 형번이 확정되면 영업일 기준 24시간 안에 알려 드립니다. 견적은 무료입니다.</p></div>
+  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 유료 작업과 똑같이 STEP과 검사표까지 드립니다.</p><ul><li>회사당 1회, 첫 거래만</li><li>단품 부품 1개 · 도면 1~2장 이내</li><li>어셈블리 · 구매품 · 2D 도면 제외</li><li>매월 선착순 5건</li></ul></div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div>
   <div class="price">
    <div class="pc rv"><h3>단품 부품</h3><div class="amt" data-price="part">견적 문의</div><div class="ds">브래킷, 지그, 하우징 등 부품 1개</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
    <div class="pc hot rv"><h3>유닛 어셈블리</h3><div class="amt" data-price="unit">견적 문의</div><div class="ds">부품 여러 개로 된 모듈·유닛</div><ul><li>어셈블리 3D STEP</li><li>구매품 정품 CAD 적용</li><li>간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
@@ -485,6 +488,7 @@ summary{min-height:44px;align-items:center}
    <div class="fr"><div class="f"><label for="f-name">성함 *</label><input id="f-name" name="name" autocomplete="name" required></div><div class="f"><label for="f-co">회사명</label><input id="f-co" name="company" autocomplete="organization"></div></div>
    <div class="fr"><div class="f"><label for="f-tel">연락처 *</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" required></div><div class="f"><label for="f-em">이메일</label><input id="f-em" name="email" type="email" autocomplete="email"></div></div>
    <div class="f"><label>작업 종류</label><div class="pill" id="types">
+    <label><input type="checkbox" value="무료 샘플"><span>첫 부품 무료 샘플</span></label>
     <label><input type="checkbox" value="2D→3D 변환"><span>2D→3D 변환</span></label>
     <label><input type="checkbox" value="단품 부품"><span>단품 부품</span></label>
     <label><input type="checkbox" value="유닛 어셈블리"><span>유닛 어셈블리</span></label>
@@ -504,7 +508,7 @@ summary{min-height:44px;align-items:center}
 </section>
 
 <footer><div class="wrap"><div>© 2026 NANACAD · 나나토피아 (NANATOPIA)</div><div>도면 한 장이면, 3D가 됩니다.</div></div></footer>
-<a href="#contact" class="btn fab">무료 견적</a>
+<a href="#free" class="btn fab">첫 부품 무료</a>
 
 <script>
 const nav=document.getElementById('nav');
