@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://nanarati.github.io/nanatopia-site/cad/work/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./viewer/lib/three.module.min.js","three/addons/":"./viewer/lib/addons/"}}</script>
 <style>@font-face{font-family:Pretendard;src:url(hero/pretendard-sub.woff2) format("woff2");font-weight:45 920;font-display:swap}</style>
 <style>
 :root{--am:#ffb547;--bg:#060d1a;--bg2:#0a1528;--line:rgba(120,200,255,.14);--cy:#3fe0ff;--cy2:#1aa7d6;--tx:#e8f1fb;--mu:#8ea3bd;--card:rgba(14,28,52,.72)}
@@ -104,6 +105,51 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 .cg small{display:block;font-size:11px;color:#8a9bb0}.cg b{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cg u{text-decoration:none;color:#8a9bb0;font-size:12px;margin-left:4px}
 @media(max-width:900px){.mech{grid-template-columns:1fr;gap:28px}.cg b{font-size:20px}}
+/* 3D viewer */
+#view3d{border-bottom:1px solid var(--line)}
+.vhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:28px}
+.v3{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;background:#05090f}
+#v3dc{display:block;width:100%;height:min(68vh,620px);touch-action:none;cursor:grab}
+.vtabs{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.vtabs button{font-size:12px;padding:7px 11px;background:rgba(4,10,22,.75);color:#aab6c4;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer;font-family:inherit;letter-spacing:.04em}
+.vtabs button.on{color:#04121f;background:var(--cy);border-color:var(--cy);font-weight:700}
+.vbar{position:absolute;left:12px;right:12px;bottom:40px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:2;font-size:12px;color:#aab6c4}
+.vbar label{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:#aab6c4}
+.vbar input[type=range]{width:160px;padding:0;border:0;background:none;accent-color:var(--am)}
+.vbar .vchk input{width:auto;accent-color:var(--am)}
+.vbar button{font-size:12px;padding:6px 10px;background:rgba(4,10,22,.75);color:#aab6c4;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer;font-family:inherit}
+.vinfo{position:absolute;right:12px;top:12px;z-index:2;max-width:46%;text-align:right;font-size:12px;color:#8a9bb0;background:rgba(4,10,22,.7);padding:7px 10px;border-radius:4px}
+.vinfo b{display:block;color:var(--tx);font-size:14px}.vinfo small{font-family:ui-monospace,monospace;font-size:10px;color:#6f8399}
+.vstat{position:absolute;left:12px;bottom:12px;font-size:11px;color:#6f8399;z-index:2}
+.vdrop{position:absolute;inset:0;display:grid;place-items:center;background:rgba(63,224,255,.12);border:2px dashed var(--cy);color:var(--tx);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.vdrop.on{opacity:1}
+.vgate{display:none}
+@media(max-width:900px){.vhead{grid-template-columns:1fr;gap:10px}#v3dc{height:62vh;touch-action:pan-y}.vinfo{top:auto;bottom:78px;right:12px;max-width:70%}.vbar{bottom:34px;gap:10px}.vbar input[type=range]{width:110px}
+ .vgate{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(4,10,22,.82);color:var(--tx);border:1px solid var(--cy);padding:12px 18px;border-radius:4px;font-family:inherit;font-size:14px}}
+/* comparison + estimate + security */
+.cmpw{overflow-x:auto;margin-top:34px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.cmp th,.cmp td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}
+.cmp th{font-size:13px;color:var(--tx);font-weight:700;border-bottom:1px solid rgba(255,255,255,.2)}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:#8a9bb0;font-size:13px}
+.cmp td b{color:var(--am)}
+.calc2{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;margin-top:40px;border:1px solid rgba(255,181,71,.35);border-radius:6px;padding:28px;background:rgba(255,181,71,.03)}
+.calc2 h3{font-size:22px;margin:4px 0 16px}
+.calc2 label{display:block;font-size:13px;color:#aab6c4;margin:0 0 14px}.calc2 label b{color:var(--tx)}
+.calc2 input[type=range]{display:block;width:100%;padding:0;margin-top:8px;border:0;background:none;accent-color:var(--am)}
+.calc2 select{margin-top:6px}
+.seg{display:flex;gap:0;margin-bottom:18px;border:1px solid rgba(255,255,255,.16);border-radius:4px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;background:none;color:#aab6c4;border:0;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--am);color:#1a1206;font-weight:700}
+.ck2 label{display:flex;gap:8px;align-items:center;margin:0 0 8px}.ck2 input{width:auto;accent-color:var(--am)}
+.ce-r{border-left:1px solid rgba(255,255,255,.1);padding-left:30px}
+.ce-r .big{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.ce-r .sm{font-size:13px;color:#8a9bb0}
+.exs{margin-top:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#9fb0c4;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.exs b{font-size:11px;color:#8a9bb0}
+.secg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sc{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:20px}.sc b{font-size:11px;color:var(--am);letter-spacing:.14em}.sc h4{font-size:17px;margin:8px 0 6px}.sc p{font-size:14px;color:#9fb0c4}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#c8d6e6;margin:4px 0 14px}.agree input{width:auto;margin-top:3px}.agree small{display:block;color:#8a9bb0;font-size:12px}
+@media(max-width:900px){.calc2{grid-template-columns:1fr;padding:18px}.ce-r{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}.secg{grid-template-columns:1fr 1fr}}
 /* deliverables */
 .zip{margin-top:22px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03)}.zip .zh{font-size:13px;color:#7fe3ff;margin-bottom:8px}.zip .zr{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;font-size:14px}.zip .zr span{color:#7f8fa3}.zip .zr b{font-weight:500;color:#dbe4ee}.zip .zl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .free{display:flex;gap:28px;align-items:center;justify-content:space-between;border:1px solid rgba(64,224,255,.45);background:linear-gradient(120deg,rgba(64,224,255,.10),rgba(64,224,255,.02));border-radius:18px;padding:26px 30px;margin:0 0 28px}.free h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}.free p{color:#aebbc9;margin:0 0 12px}.free ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#cfd9e4}.free li:before{content:"✓ ";color:var(--cy)}.free .btn{flex:none}
@@ -427,6 +473,27 @@ summary{min-height:44px;align-items:center}
   </div>
  </div>
 </section>
+<section id="view3d">
+ <div class="wrap">
+  <div class="vhead rv"><div><div class="eyebrow mono">3D VIEWER · 실제 CAD 데이터</div><h2>이미지 말고,<br>직접 돌려 보세요.</h2></div>
+   <p class="sub">위에서 받은 STEP 샘플과 같은 모델입니다. 드래그해서 돌리고, 분해하고, 부품을 눌러 이름을 확인해 보세요. 가지고 계신 STEP·STL 파일도 여기서 바로 열어 볼 수 있습니다.</p></div>
+  <div class="v3 rv" id="v3d">
+   <div class="vtabs mono" id="vTabs"><button data-k="planetary" class="on">유성기어 감속기</button><button data-k="gantry">갠트리 장비</button><button data-k="file">내 파일 열기 ↑</button></div>
+   <canvas id="v3dc"></canvas>
+   <button class="vgate" id="vGate" type="button">눌러서 3D 조작하기</button>
+   <div class="vdrop mono" id="vDrop">여기에 놓으면 이 브라우저 안에서만 열립니다</div>
+   <div class="vinfo" id="vInfo">부품을 누르면 이름이 보입니다</div>
+   <div class="vbar">
+    <label class="mono">분해<input type="range" id="vExp" min="0" max="100" value="0"></label>
+    <label class="mono vchk"><input type="checkbox" id="vSec" checked>단면 보기</label>
+    <button type="button" class="mono" id="vReset">처음 위치</button>
+   </div>
+   <div class="vstat mono" id="vStat">3D 뷰어 준비 중…</div>
+   <input type="file" id="vFile" accept=".step,.stp,.iges,.igs,.stl,.glb" hidden>
+  </div>
+  <p class="fine" id="vMsg">내 파일 열기: STEP·STP·IGES·STL·GLB를 지원합니다. 파일은 서버로 올라가지 않고 이 기기의 브라우저 안에서만 처리됩니다.</p>
+ </div>
+</section>
 <section id="svc">
  <div class="wrap">
   <div class="head rv"><div class="eyebrow mono">SERVICES</div><h2 class="xl">필요한 3D,<br>한 곳에서.</h2></div>
@@ -503,18 +570,69 @@ summary{min-height:44px;align-items:center}
 <section id="price" class="grid-bg">
  <div class="wrap">
   <div class="head rv" style="text-align:center"><div class="eyebrow mono">PRICING</div><h2>오픈 기념가, 약 50% 낮췄습니다</h2><p class="sub" style="margin:0 auto">정확한 금액은 자료와 구매품 형번이 확정되면 영업일 기준 24시간 안에 알려 드립니다. 견적은 무료입니다.</p></div>
-  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono">이번 달 <b>5건</b> 한정</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
+  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono">무료 샘플은 매월 <b>5건</b>까지</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
   <div class="pick rv"><span>어떤 플랜인지 모르겠다면</span><b>부품 1개</b> → 단품 · <b>조립된 모듈</b> → 유닛 · <b>장비 한 대</b> → 설비 &nbsp;·&nbsp; 그래도 헷갈리면 도면만 보내 주세요. 맞는 플랜을 골라 견적 드립니다.</div>
-  <div class="launch rv mono"><b>OPEN PRICE</b><span>2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>작업물 포트폴리오 공개에 동의하시면 적용 · 비공개는 정상가</span></div>
+  <div class="launch rv mono"><b>OPEN PRICE</b><span>오픈가 · 2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>작업물 포트폴리오 공개에 동의하시면 적용 · 비공개는 정상가</span></div>
   <div class="price">
    <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">견적 문의</div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
    <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">견적 문의</div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 3만원부터</div><ul><li>어셈블리 3D STEP</li><li>제조사 제공 CAD 적용</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
    <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">견적 문의</div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 20만원 · 일정은 견적 시 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · BOM 요청 시</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
   </div>
   <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 급한 납기: 48시간 이내 +30% (단품·유닛만) · 모든 금액은 부가세 별도 · 정확한 금액은 자료와 형번 확인 후 영업일 24시간 안에 알려 드립니다 · 건축 설계는 하지 않습니다</p>
+  <div class="cmpw rv"><table class="cmp">
+   <thead><tr><th></th><th>단품 부품</th><th>유닛 어셈블리</th><th>설비 전체</th></tr></thead>
+   <tbody>
+    <tr><td>오픈가</td><td><b>4만원~</b></td><td><b>19만원~</b></td><td><b>90만원~</b></td></tr>
+    <tr><td>2027년 2월부터</td><td>8만원~</td><td>35만원~</td><td>150만원~</td></tr>
+    <tr><td>보통 작업 기간</td><td>1~2일</td><td>3~5일</td><td>견적 때 협의</td></tr>
+    <tr><td>도면 기준 오류 수정</td><td>무제한</td><td>무제한</td><td>무제한</td></tr>
+    <tr><td>사양 변경 무료</td><td>1회</td><td>2회</td><td>협의</td></tr>
+    <tr><td>STEP · 미리보기 PNG</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><td>확인 필요 목록</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><td>정적 간섭 검사표 PDF</td><td>—</td><td>●</td><td>●</td></tr>
+    <tr><td>3D 뷰어 파일 (HTML)</td><td>—</td><td>●</td><td>●</td></tr>
+    <tr><td>BOM (부품표)</td><td>—</td><td>요청 시</td><td>요청 시</td></tr>
+    <tr><td>긴급 48시간 (+30%)</td><td>●</td><td>●</td><td>—</td></tr>
+   </tbody></table></div>
+
+  <div class="calc2 rv" id="est">
+   <div class="ce-l">
+    <div class="eyebrow mono">QUICK ESTIMATE</div>
+    <h3>대략 얼마인지 먼저 계산해 보세요</h3>
+    <div class="seg" id="eP"><button type="button" data-p="part" class="on">단품 부품</button><button type="button" data-p="unit">유닛 어셈블리</button><button type="button" data-p="line">설비 전체</button></div>
+    <div class="eg" data-for="part"><label>도면 장수 <b id="eSv">2</b>장<input type="range" id="eS" min="1" max="8" value="2"></label>
+     <label>형상 난이도<select id="eD"><option value="0">단순 (각형·구멍 위주)</option><option value="3">보통 (곡면·포켓 여러 개)</option><option value="10">복잡 (자유곡면·다수 홀 패턴)</option></select></label></div>
+    <div class="eg" data-for="unit" hidden><label>가공품 수 <b id="eMv">10</b>개<input type="range" id="eM" min="2" max="40" value="10"></label>
+     <label>구매품 종류 <b id="eBv">5</b>종<input type="range" id="eB" min="0" max="20" value="5"></label></div>
+    <div class="eg" data-for="line" hidden><label>전체 부품 수 <b id="eNv">50</b>종<input type="range" id="eN" min="20" max="300" step="10" value="50"></label></div>
+    <label>자료 형태<select id="eSrc"><option value="1">치수가 다 있는 도면</option><option value="1.3">스케치·사진·실측 (+30%)</option></select></label>
+    <div class="ck2"><label><input type="checkbox" id="eU"> 48시간 이내 긴급 (+30%)</label><label><input type="checkbox" id="eO" checked> 포트폴리오 공개 동의 (오픈가 적용)</label></div>
+   </div>
+   <div class="ce-r">
+    <small class="mono">예상 견적 (VAT 별도)</small>
+    <div class="big" id="eOut">4 ~ 5만원</div>
+    <div class="sm" id="eNote">정상가 기준 8 ~ 10만원 · 보통 1~2일</div>
+    <a class="btn g sm" href="work/nanacad_intro.pdf" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:16px">사내 결재용 1장 소개서 PDF</a>
+    <button type="button" class="btn" id="eGo" style="width:100%;justify-content:center;margin-top:18px">이 조건으로 견적 요청 →</button>
+    <p class="fine">계산 결과는 참고용입니다. 도면과 구매품 형번을 확인한 뒤 확정 금액을 영업일 24시간 안에 드립니다.</p>
+    <div class="exs"><b class="mono">계산 예시</b><span>브래킷 1개 · 도면 2장 · 단순 → 오픈가 약 4~5만원</span><span>그리퍼 유닛 · 가공품 8개 + 구매품 4종 → 약 19~24만원</span><span>픽앤플레이스 장비 · 부품 70종 → 약 114~143만원</span></div>
+   </div>
+  </div>
  </div>
 </section>
 
+<section id="secure">
+ <div class="wrap">
+  <div class="head rv"><div class="eyebrow mono">SECURITY · 도면 보안</div><h2>도면은 맡기신 일에만 씁니다</h2></div>
+  <div class="secg">
+   <div class="sc rv"><b class="mono">NDA</b><h4>비밀유지계약 먼저</h4><p>요청하시면 작업 전에 NDA를 맺습니다. 귀사 양식으로도 가능합니다.</p></div>
+   <div class="sc rv"><b class="mono">DELETE</b><h4>납품 후 자료 삭제</h4><p>받은 도면과 작업 파일은 납품 확정 후 30일 보관한 뒤 삭제합니다. 요청하시면 바로 지웁니다.</p></div>
+   <div class="sc rv"><b class="mono">OWNER</b><h4>결과물은 의뢰처 소유</h4><p>납품한 모델과 도면의 권리는 의뢰하신 곳에 있습니다. 제3자에게 넘기지 않습니다.</p></div>
+   <div class="sc rv"><b class="mono">PUBLIC</b><h4>공개는 동의한 건만</h4><p>포트폴리오 공개에 동의하신 건도 업종·부품 종류 정도만 밝히고, 원본 도면은 공개하지 않습니다.</p></div>
+  </div>
+  <p class="fine rv" style="margin-top:18px">받지 않는 작업: 금형 설계 · 구조해석(FEA) · PCB 설계 · 건축·토목 설계</p>
+ </div>
+</section>
 <section id="faq">
  <div class="wrap">
   <div class="faqg"><div class="head rv" style="text-align:center"><div class="eyebrow mono">FAQ</div><h2>자주 묻는<br>질문</h2></div>
@@ -539,6 +657,7 @@ summary{min-height:44px;align-items:center}
    <div class="cinfo" style="margin-top:30px">
     <div><small>전화 · 문자</small><a class="tel" href="tel:01047976699"><b>010-4797-6699</b></a></div>
     <div><small>카카오톡</small><button type="button" id="kkBtn" class="btn kakao sm" style="margin-top:8px">카톡 ID 복사 · raticeo</button><small id="kkMsg" style="display:block;margin-top:6px;color:var(--cy)"></small></div>
+    <div><small>소개서</small><a href="work/nanacad_intro.pdf" target="_blank" rel="noopener"><b>서비스 소개서 1장 (PDF) ↓</b></a></div>
     <div><small>응답 시간</small><b>영업일 기준 24시간 이내</b></div>
     <div><small>운영</small><b>NANACAD · 설계 엔지니어 김현우</b></div>
    </div>
@@ -562,6 +681,7 @@ summary{min-height:44px;align-items:center}
    <div class="f"><label for="f-pn">구매품 형번</label><input id="f-pn" name="pn" placeholder="예) SMC MGPM20-50, THK HSR15 (모르면 비워 두셔도 됩니다)"></div>
    </details>
    <div class="f"><label>작업 내용</label><textarea name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
+   <label class="agree"><input type="checkbox" id="qfAgree" required> 개인정보(성함·연락처) 수집·이용에 동의합니다 <small>견적 회신과 작업 진행에만 쓰고, 거래가 없으면 6개월 안에 삭제합니다.</small></label>
    <button class="btn" id="qfBtn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
    <p class="fine" id="qfMsg">휴대폰에서는 문자 앱이 열리고 내용이 자동으로 채워집니다. 도면 사진은 문자나 카카오톡(ID: raticeo)으로 함께 보내 주세요.</p>
   </form>
@@ -611,6 +731,32 @@ else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}cat
   $('oP').textContent=f(Math.abs((n-nc)*Zs/Zp),0);$('oV').textContent=f(Math.PI*ds*n/60000,2)}
  inp.addEventListener('input',up);up();
  const v=$('gearv');new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/gear.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v);
+})();
+// ===== lazy 3D viewer =====
+(function(){const s=document.getElementById('view3d');if(!s)return;let go=false;
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!go){go=true;import('./viewer/app.js').catch(()=>{document.getElementById('vStat').textContent='이 브라우저에서는 3D 뷰어를 열 수 없습니다.'})}},{rootMargin:'400px'}).observe(s);})();
+// ===== quick estimate =====
+(function(){const $=id=>document.getElementById(id);if(!$('est'))return;let P='part';
+ const R={part:.5,unit:19/35,line:.6},W={part:'보통 1~2일',unit:'보통 3~5일',line:'일정은 견적 때 협의'};
+ const r5=v=>v<20?Math.round(v*2)/2:Math.round(v);
+ function calc(){let n;
+  if(P==='part')n=8+Math.max(0,$('eS').value-2)*2+ +$('eD').value;
+  else if(P==='unit')n=35+Math.max(0,$('eM').value-10)*3+Math.max(0,$('eB').value-5)*1;
+  else n=150+Math.ceil(Math.max(0,$('eN').value-50)/10)*20;
+  n*=+$('eSrc').value; if($('eU').checked&&P!=='line')n*=1.3;
+  const o=$('eO').checked,v=o?n*R[P]:n,lo=r5(v),hi=r5(v*1.25);
+  $('eOut').textContent=`${lo} ~ ${hi}만원`;$('eNote').textContent=(o?`정상가 기준 ${r5(n)} ~ ${r5(n*1.25)}만원 · `:'정상가 · ')+W[P]+(P==='line'&&$('eU').checked?' · 설비는 긴급 불가':'');
+  ['eS','eM','eB','eN'].forEach(k=>$(k+'v').textContent=$(k).value);return{lo,hi,o}}
+ document.querySelectorAll('#eP button').forEach(b=>b.onclick=()=>{P=b.dataset.p;document.querySelectorAll('#eP button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.eg').forEach(g=>g.hidden=g.dataset.for!==P);calc()});
+ document.querySelectorAll('#est input,#est select').forEach(e=>e.addEventListener('input',calc));calc();
+ $('eGo').onclick=()=>{const c=calc(),name={part:'단품 부품',unit:'유닛 어셈블리',line:'설비 전체'}[P];
+  document.querySelectorAll('#types input').forEach(x=>x.checked=x.value===name);if(typeof qMode==='function')qMode();
+  const pf=document.querySelector('select[name=pf]');if(pf)pf.selectedIndex=c.o?2:0;
+  if($('eU').checked){const d=document.querySelector('select[name=due]');if(d)d.selectedIndex=1}
+  if($('eSrc').value!=='1'){const s=document.querySelector('select[name=src]');if(s)s.selectedIndex=2}
+  const m=document.querySelector('textarea[name=msg]');const det=P==='part'?`도면 ${$('eS').value}장, 난이도 ${$('eD').selectedOptions[0].text.split(' ')[0]}`:P==='unit'?`가공품 ${$('eM').value}개, 구매품 ${$('eB').value}종`:`부품 약 ${$('eN').value}종`;
+  m.value=`[사이트 계산기] ${name} · ${det} · 예상 ${c.lo}~${c.hi}만원${c.o?' (오픈가)':''}\n`+m.value.replace(/^\[사이트 계산기\].*\n/,'');
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'})};
 })();
 // ===== samples =====
 const WORKS=[
