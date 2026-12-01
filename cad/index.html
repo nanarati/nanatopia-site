@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NANACAD · 도면 한 장이면 3D가 됩니다</title>
-<meta name="description" content="2D 도면을 정밀 3D STEP 모델로. 설비·지그·기계 부품 3D 모델링 외주 전문 NANACAD.">
+<meta name="description" content="2D 도면을 3D STEP 모델로. 설비·지그·기계 부품 3D 모델링 외주 전문 NANACAD.">
 <meta property="og:title" content="NANACAD · 도면 한 장이면 3D가 됩니다">
 <meta property="og:description" content="2D 도면 → 3D STEP 변환, 설비 어셈블리 모델링, 간섭 자동 검사까지. 도면 보내주시면 영업일 기준 24시간 안에 견적드립니다.">
 <meta property="og:image" content="https://nanarati.github.io/nanatopia-site/cad/work/og.jpg">
@@ -12,7 +12,7 @@
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Pretendard;src:url(hero/pretendard-sub.woff2) format("woff2");font-weight:45 920;font-display:swap}</style>
 <style>
-:root{--bg:#060d1a;--bg2:#0a1528;--line:rgba(120,200,255,.14);--cy:#3fe0ff;--cy2:#1aa7d6;--tx:#e8f1fb;--mu:#8ea3bd;--card:rgba(14,28,52,.72)}
+:root{--am:#ffb547;--bg:#060d1a;--bg2:#0a1528;--line:rgba(120,200,255,.14);--cy:#3fe0ff;--cy2:#1aa7d6;--tx:#e8f1fb;--mu:#8ea3bd;--card:rgba(14,28,52,.72)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{word-break:keep-all;background:var(--bg);color:var(--tx);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -49,7 +49,7 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(-
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .chips{display:flex;gap:22px;flex-wrap:wrap;margin-top:54px;font-size:14px;color:var(--mu)}
 .chips span{display:flex;align-items:center;gap:8px}
-.chips span:before{content:"✓";color:var(--cy);font-weight:800}
+.chips span:before{content:"/";color:#4d6079;font-weight:400}.chips span:first-child:before{content:none}
 /* stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -59,7 +59,7 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(-
 .st small{color:var(--mu);font-size:14px}
 /* sections */
 section{padding:120px 0;position:relative}
-.eyebrow{font-size:13px;color:var(--cy);margin-bottom:14px}
+.eyebrow{font-size:12px;color:#8a9bb0;margin-bottom:14px;letter-spacing:.14em}
 h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.025em;margin-bottom:18px}
 .sub{color:var(--mu);font-size:17px;max-width:620px}
 .head{margin-bottom:56px}
@@ -83,12 +83,33 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .im .lb{position:absolute;left:14px;top:14px;font-size:11px;background:rgba(6,13,26,.8);border:1px solid var(--line);padding:4px 9px;border-radius:4px;color:var(--cy)}
 .ck{list-style:none;margin-top:26px}
 .ck li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;color:#c8d6e6}
-.ck li:before{content:"";position:absolute;left:4px;top:21px;width:14px;height:8px;border-left:2px solid var(--cy);border-bottom:2px solid var(--cy);transform:rotate(-45deg)}
+.ck li:before{content:"";position:absolute;left:4px;top:21px;width:14px;height:8px;border-left:2px solid #8a9bb0;border-bottom:2px solid #8a9bb0;transform:rotate(-45deg)}
 .ck li b{color:var(--tx)}
+/* mechanism showcase */
+#mech{background:radial-gradient(70% 60% at 30% 50%,rgba(158,77,18,.10),transparent 70%),#03070f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mech{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.mv{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#000}
+.mv video{width:100%;height:100%;object-fit:cover;display:block}
+.mtag{position:absolute;left:14px;top:14px;font-size:11px;color:#c9d4e0;background:rgba(0,0,0,.55);padding:5px 9px;border-left:2px solid var(--am)}
+.mleg{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#aab6c4}
+.mleg i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+.spec{display:grid;grid-template-columns:max-content 1fr;font-size:13px;border-top:1px solid rgba(255,255,255,.12);margin:26px 0}
+.spec dt,.spec dd{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.spec dt{color:#8a9bb0;padding-right:22px}
+.spec dd{color:#dbe4ee;letter-spacing:.02em}.spec dd b{color:var(--tx);font-size:15px}.spec em{font-style:normal;color:var(--am);margin-left:8px;font-size:11px}
+.calc{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:18px 18px 14px;background:rgba(255,255,255,.02)}
+.calc .ch{font-size:13px;color:var(--tx);margin-bottom:12px}.calc .ch small{color:#8a9bb0;letter-spacing:0}
+.calc label{font-size:12px;color:#8a9bb0}.calc label b{color:var(--tx)}
+.calc input[type=range]{width:100%;padding:0;margin:10px 0 14px;accent-color:var(--am);background:none;border:0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.cg small{display:block;font-size:11px;color:#8a9bb0}.cg b{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cg u{text-decoration:none;color:#8a9bb0;font-size:12px;margin-left:4px}
+@media(max-width:900px){.mech{grid-template-columns:1fr;gap:28px}.cg b{font-size:20px}}
 /* deliverables */
 .zip{margin-top:22px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03)}.zip .zh{font-size:13px;color:#7fe3ff;margin-bottom:8px}.zip .zr{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;font-size:14px}.zip .zr span{color:#7f8fa3}.zip .zr b{font-weight:500;color:#dbe4ee}.zip .zl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .free{display:flex;gap:28px;align-items:center;justify-content:space-between;border:1px solid rgba(64,224,255,.45);background:linear-gradient(120deg,rgba(64,224,255,.10),rgba(64,224,255,.02));border-radius:18px;padding:26px 30px;margin:0 0 28px}.free h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}.free p{color:#aebbc9;margin:0 0 12px}.free ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#cfd9e4}.free li:before{content:"✓ ";color:var(--cy)}.free .btn{flex:none}
 @media(max-width:760px){.free{flex-direction:column;align-items:stretch;padding:20px}.free .btn{justify-content:center}}
+.free .tb{display:grid;grid-template-columns:max-content 1fr;border:1px solid rgba(255,255,255,.14);border-radius:4px;font-size:12.5px;margin-top:6px;max-width:560px}.free .tb dt,.free .tb dd{padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.1)}.free .tb dt{color:#8a9bb0;border-right:1px solid rgba(255,255,255,.1)}.free .tb dd{color:#dbe4ee;letter-spacing:0;font-family:Pretendard,sans-serif}.free .tb dt:nth-last-child(2),.free .tb dd:last-child{border-bottom:0}.free .fr-r{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:none}.free .slot{font-size:13px;color:var(--am);text-align:center;border:1px solid rgba(255,181,71,.4);border-radius:4px;padding:7px 10px}.free .slot b{color:var(--am)}
+.more summary{font-size:14px;color:var(--mu);font-weight:500;margin-bottom:12px}.more{border:0;padding:0 0 4px}
 .dlv{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:10px}
 .dl{border:1px dashed rgba(63,224,255,.35);border-radius:10px;padding:22px 16px;text-align:center;background:rgba(63,224,255,.03)}
 .dl .ext{font-size:20px;font-weight:800;color:var(--cy)}
@@ -104,17 +125,22 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 28px;display:flex;flex-direction:column}
 .pc.hot{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 20px 60px rgba(63,224,255,.12);position:relative}
-.pc.hot:before{content:"가장 많이 찾는";position:absolute;top:-12px;left:28px;background:var(--cy);color:#04121f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.pc.hot:before{content:"직접 비교해 보세요";display:none;position:absolute;top:-12px;left:28px;background:var(--cy);color:#04121f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
 .pc h3{font-size:20px}
 .pc .amt{font-size:30px;font-weight:800;margin:14px 0 4px}
-.pc .amt small{font-size:15px;color:var(--mu);font-weight:500}
+.pc .amt small{font-size:13px;color:var(--am);font-weight:600;margin-left:4px}.pc .amt .np{display:block;font-style:normal;font-size:13px;color:var(--mu);font-weight:500;margin-top:4px}
+.pc .pimg{width:calc(100% + 56px);margin:-34px -28px 16px;height:150px;object-fit:cover;border-radius:14px 14px 0 0;display:block;opacity:.92}
+.pc .when{font-size:13px;color:var(--am);margin-bottom:6px}.pc .when b{color:var(--am)}.pc .ex{font-size:13px;color:#9fb0c4;margin:6px 0 2px;line-height:1.5}
+.pick{text-align:center;font-size:14px;color:#c8d6e6;margin:0 0 14px;line-height:1.8}.pick span{display:block;font-size:12px;color:#8a9bb0;letter-spacing:.1em}.pick b{color:var(--tx)}
+.launch{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center;border:1px solid rgba(255,181,71,.45);border-radius:4px;padding:12px 16px;margin:0 0 22px;font-size:12.5px;color:#cfd9e4}.launch b{color:var(--am);letter-spacing:.16em}.launch span{letter-spacing:0;font-family:Pretendard,sans-serif}
 .pc .ds{color:var(--mu);font-size:14px;margin-bottom:20px}
 .pc ul{list-style:none;flex:1;margin-bottom:26px}
 .pc li{font-size:15px;padding:7px 0 7px 22px;position:relative;color:#c8d6e6}
 .pc li:before{content:"—";position:absolute;left:0;color:var(--cy)}
 .note{color:var(--mu);font-size:14px;margin-top:22px;text-align:center}
 /* faq */
-.faq{max-width:820px;margin:0 auto}
+.faqg{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}.faqg .head{text-align:left!important;margin:0;position:sticky;top:100px}@media(max-width:900px){.faqg{grid-template-columns:1fr;gap:20px}.faqg .head{position:static}}
+.faq{max-width:none}
 details{border-bottom:1px solid var(--line);padding:22px 0}
 summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
 summary::-webkit-details-marker{display:none}
@@ -311,7 +337,7 @@ summary{min-height:44px;align-items:center}
 <nav id="nav" class="s"><div class="wrap">
  <a href="#top" class="logo"><i></i><span>NANA<b>CAD</b></span></a>
  <div class="nl"><a href="#svc">서비스</a><a href="#why">품질 관리</a><a href="#proc">작업 과정</a><a href="#price">가격</a><a href="#faq">FAQ</a></div>
- <a href="#contact" class="btn sm">무료 견적</a>
+ <a href="#contact" class="btn sm" data-type="무료 샘플">첫 부품 무료</a>
 </div></nav>
 
 <header class="xhero" id="top">
@@ -320,9 +346,9 @@ summary{min-height:44px;align-items:center}
   <div class="hero-txt" id="htxt"><div class="wrap">
    <div class="tag mono">CAD MODELING OUTSOURCING</div>
    <h1>도면 한 장이면,<br><em>3D가 됩니다.</em></h1>
-   <p class="lead">2D 도면·스케치·사진을 정밀한 3D STEP 모델로 바꿔 드립니다. 설비·지그·기계 부품 모델링 전문, 납품 전 간섭 검사까지 마칩니다.</p>
-   <div class="cta"><a href="#free" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
-   <div class="chips"><span>영업일 24시간 견적</span><span>간섭 자동 검사</span><span>STEP 납품</span><span>도면 비밀 유지</span></div>
+   <p class="lead">2D 도면·스케치·실측 자료를 3D STEP 모델로 바꿔 드립니다. 사진만 있는 부분은 추정 치수로 따로 표시합니다. 설비·지그·기계 부품 모델링 전문입니다.</p>
+   <div class="cta"><a href="#contact" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
+   <div class="chips mono"><span>24h 견적 (영업일)</span><span>정적 간섭 검사</span><span>STEP AP214</span><span>NDA 가능</span></div>
   </div></div>
   <div class="cue mono" id="cue"><span></span>SCROLL</div>
 </header>
@@ -337,17 +363,17 @@ summary{min-height:44px;align-items:center}
   </div></div>
   <div class="phase2" id="ph2"><div class="wrap">
    <div class="eyebrow mono">REAL CAD DATA · 66 PARTS</div>
-   <h2>부품 66개,<br>하나도 겹치지 않게.</h2>
-   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 납품 전 모든 부품 사이의 간섭을 자동으로 검사합니다.</p>
-   <div class="qa mono"><b>INTERFERENCE CHECK</b><span>66 PARTS · 0 CLASH ✓</span></div>
+   <h2>부품 66종,<br>정적 간섭 0건.</h2>
+   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 솔리드 80개 전 쌍(3,160쌍)의 간섭을 자동으로 검사했습니다.</p>
+   <div class="qa mono"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
   </div></div>
   <div id="labels"></div>
  </div>
 </section>
 
 <div class="band" aria-hidden="true"><div class="band-in">
- <span>0 CLASH</span><i>✦</i><span>24H 견적</span><i>✦</i><span>STEP AP214</span><i>✦</i><span>CATIA</span><i>✦</i><span>도면 → 3D</span><i>✦</i>
- <span>0 CLASH</span><i>✦</i><span>24H 견적</span><i>✦</i><span>STEP AP214</span><i>✦</i><span>CATIA</span><i>✦</i><span>도면 → 3D</span><i>✦</i>
+ <span>gantry_pnp_rev03.step</span><i>/</i><span>qa_report.pdf</span><i>/</i><span>open_items.pdf</span><i>/</i><span>3D_viewer.html</span><i>/</i>
+ <span>gantry_pnp_rev03.step</span><i>/</i><span>qa_report.pdf</span><i>/</i><span>open_items.pdf</span><i>/</i><span>3D_viewer.html</span><i>/</i>
 </div></div>
 
 <section id="me" class="me-scroll"><div class="me-sticky">
@@ -370,9 +396,44 @@ summary{min-height:44px;align-items:center}
   </div>
  </div>
 </div></section>
+<section id="mech">
+ <div class="wrap mech">
+  <div class="mv rv">
+   <video id="gearv" muted playsinline loop preload="none" poster="mech/poster.webp"></video>
+   <div class="mtag mono">SECTION A–A · 실시간 기어비 그대로 회전</div>
+   <div class="mleg mono"><span><i style="background:#9e4d12"></i>단면 (고정부)</span><span><i style="background:#c9ced6"></i>태양·유성기어</span><span><i style="background:#1d5aa0"></i>캐리어 (출력)</span></div>
+  </div>
+  <div class="mt rv">
+   <div class="eyebrow mono">ENGINEERING · PLANETARY REDUCER</div>
+   <h2>치형까지<br>계산해서 그립니다.</h2>
+   <p class="sub">인벌류트 치형을 직접 계산해 모델링한 1단 유성기어 감속기입니다. 링기어는 하우징에 고정, 태양기어로 입력, 캐리어로 출력합니다. 영상 속 기어도 실제 기어비대로 돌아갑니다.</p>
+   <dl class="spec mono">
+    <dt>모듈 · 압력각</dt><dd>m 1.5 · α 20°</dd>
+    <dt>잇수</dt><dd>Zs 12 · Zp 18 ×3 · Zr 48</dd>
+    <dt>감속비</dt><dd>i = 1 + Zr/Zs = <b>5.0</b></dd>
+    <dt>중심거리</dt><dd>a = m(Zs+Zp)/2 = 22.5 mm</dd>
+    <dt>동축 조건</dt><dd>Zr = Zs + 2Zp → 48 = 12 + 36 <em>OK</em></dd>
+    <dt>조립 조건</dt><dd>(Zs+Zr)/N = 60/3 = 20 <em>정수 OK</em></dd>
+    <dt>베어링</dt><dd>입력 6001 · 출력 6003 · 유성 니들 HK1012</dd>
+   </dl>
+   <div class="calc">
+    <div class="ch mono">200W 서보에 물리면? <small>(앞 장비의 X축 모터 기준)</small></div>
+    <label class="mono">입력 회전수 <b id="cN">3000</b> rpm<input type="range" id="cIn" min="300" max="3000" step="100" value="3000"></label>
+    <div class="cg">
+     <div><small>출력 회전수</small><b id="oN">600</b><u>rpm</u></div>
+     <div><small>출력 토크 (η 0.97)</small><b id="oT">3.10</b><u>N·m</u></div>
+     <div><small>유성기어 자전 (캐리어 기준)</small><b id="oP">1600</b><u>rpm</u></div>
+     <div><small>태양기어 피치원 속도</small><b id="oV">2.83</b><u>m/s</u></div>
+    </div>
+    <p class="fine">입력 토크는 200W급 서보 정격 0.64 N·m 기준입니다. 계산식은 그대로 공개하고, 실제 설계에서는 치면 강도·수명 검토를 따로 합니다.</p>
+   </div>
+   <a class="btn g sm" href="mech/nanacad_planetary_i5.zip" download style="margin-top:18px">감속기 STEP 받기 · ZIP 2.9MB</a>
+  </div>
+ </div>
+</section>
 <section id="svc">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">01 — SERVICES</div><h2 class="xl">필요한 3D,<br>한 곳에서.</h2></div>
+  <div class="head rv"><div class="eyebrow mono">SERVICES</div><h2 class="xl">필요한 3D,<br>한 곳에서.</h2></div>
   <div class="rows">
    <div class="row rv"><div class="rn mono">01</div><h3>2D 도면 → 3D 변환</h3><p>DWG·DXF·PDF 도면을 치수 그대로 3D 솔리드로 옮깁니다. 정면·평면·측면을 교차 확인해 빠진 형상까지 찾아냅니다.</p><div class="rt mono">DWG · DXF · PDF → STEP</div></div>
    <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono">어셈블리 · BOM 요청 시</div></div>
@@ -386,22 +447,22 @@ summary{min-height:44px;align-items:center}
 
 <section id="work">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">02 — SAMPLE WORK</div><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
+  <div class="head rv"><div class="eyebrow mono">SAMPLE WORK</div><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
   <div class="works" id="works"></div>
  </div>
 </section>
 <section id="why">
  <div class="wrap">
   <div class="show">
-   <div class="im rv"><img src="work/explode.webp" alt="실제 CAD 장비 분해도" loading="lazy"><div class="lb mono">66 PARTS · 0 CLASH</div></div>
+   <div class="im rv"><img src="work/explode.webp" alt="실제 CAD 장비 분해도" loading="lazy"><div class="lb mono">66 COMPONENTS · STATIC CLASH 0</div></div>
    <div class="rv">
-    <div class="eyebrow mono">03 — QUALITY</div>
+    <div class="eyebrow mono">QUALITY</div>
     <h2>보내기 전에<br>먼저 검사합니다</h2>
-    <p class="sub">모델이 예뻐 보여도 조립이 안 되면 소용없습니다. 모든 납품물은 자동 검사를 통과한 뒤에만 나갑니다.</p>
+    <p class="sub">모델이 예뻐 보여도 조립이 안 되면 소용없습니다. 모든 납품물은 자동 검사를 통과한 뒤에만 나갑니다. 단, 치수 정확도는 받은 도면을 기준으로 합니다.</p>
     <ul class="ck">
-     <li><b>간섭 검사</b> — 부품끼리 겹치는 곳이 없는지 확인합니다</li>
-     <li><b>떠 있는 부품 검사</b> — 어디에도 붙지 않은 부품을 찾아냅니다</li>
-     <li><b>바닥 연결 검사</b> — 장비가 바닥까지 제대로 이어지는지 봅니다</li>
+     <li><b>정적 간섭 검사</b> — 모든 솔리드 쌍의 겹침 부피를 계산합니다 (허용 0.01 mm³, 접촉은 별도 표기)</li>
+     <li><b>조립 연결성 검사</b> — 어디에도 닿지 않은 부품, 바닥까지 이어지지 않는 부품을 찾아냅니다</li>
+     <li><b>동작 범위 간섭</b> — 스트로크 양끝 자세 검사는 요청 시 별도로 진행합니다</li>
      <li><b>검사표 PDF 제공</b> — 무엇을 확인했는지 결과를 그대로 드립니다</li>
     </ul>
    </div>
@@ -414,7 +475,7 @@ summary{min-height:44px;align-items:center}
   <div class="show r">
    <div class="im rv"><img src="work/unit_3d.webp" alt="Z축 그리퍼 유닛 3D 모델" loading="lazy"><div class="lb mono">UNIT · STEP</div></div>
    <div class="rv">
-    <div class="eyebrow mono">04 — DELIVERABLES</div>
+    <div class="eyebrow mono">DELIVERABLES</div>
     <h2>받자마자 쓸 수 있게</h2>
     <p class="sub">원점은 장비 왼쪽·앞·아래, 단위는 mm, 부품 이름은 규격까지. 열었을 때 정리가 되어 있는 데이터를 드립니다.</p>
    </div>
@@ -432,7 +493,7 @@ summary{min-height:44px;align-items:center}
 
 <section id="proc">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">05 — PROCESS</div><h2 class="xl">도면만<br>보내주세요.</h2><p class="sub">나머지는 제가 합니다. 진행 상황은 단계마다 알려 드립니다.</p></div>
+  <div class="head rv"><div class="eyebrow mono">PROCESS</div><h2 class="xl">도면만<br>보내주세요.</h2><p class="sub">나머지는 제가 합니다. 진행 상황은 단계마다 알려 드립니다.</p></div>
   <div class="steps">
    <div class="stp rv"><div class="sn">01</div><h4>자료 보내기</h4><p>도면·스케치·사진과 용도, 납기</p></div>
    <div class="stp rv"><div class="sn">02</div><h4>견적 확정</h4><p>자료·형번 확정 후 영업일 24시간 안에 금액과 일정</p></div>
@@ -445,20 +506,22 @@ summary{min-height:44px;align-items:center}
 
 <section id="price" class="grid-bg">
  <div class="wrap">
-  <div class="head rv" style="text-align:center"><div class="eyebrow mono">06 — PRICING</div><h2>규모에 맞게, 투명하게</h2><p class="sub" style="margin:0 auto">정확한 금액은 자료와 구매품 형번이 확정되면 영업일 기준 24시간 안에 알려 드립니다. 견적은 무료입니다.</p></div>
-  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 유료 작업과 똑같이 STEP과 검사표까지 드립니다.</p><ul><li>회사당 1회, 첫 거래만</li><li>단품 부품 1개 · 도면 1~2장 이내</li><li>어셈블리 · 구매품 · 2D 도면 제외</li><li>매월 선착순 5건</li></ul></div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div>
+  <div class="head rv" style="text-align:center"><div class="eyebrow mono">PRICING</div><h2>오픈 기념가, 약 50% 낮췄습니다</h2><p class="sub" style="margin:0 auto">정확한 금액은 자료와 구매품 형번이 확정되면 영업일 기준 24시간 안에 알려 드립니다. 견적은 무료입니다.</p></div>
+  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono">이번 달 <b>5건</b> 한정</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
+  <div class="pick rv"><span>어떤 플랜인지 모르겠다면</span><b>부품 1개</b> → 단품 · <b>조립된 모듈</b> → 유닛 · <b>장비 한 대</b> → 설비 &nbsp;·&nbsp; 그래도 헷갈리면 도면만 보내 주세요. 맞는 플랜을 골라 견적 드립니다.</div>
+  <div class="launch rv mono"><b>OPEN PRICE</b><span>2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>작업물 포트폴리오 공개에 동의하시면 적용 · 비공개는 정상가</span></div>
   <div class="price">
-   <div class="pc rv"><h3>단품 부품</h3><div class="amt" data-price="part">견적 문의</div><div class="ds">브래킷, 지그, 하우징 등 부품 1개</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
-   <div class="pc hot rv"><h3>유닛 어셈블리</h3><div class="amt" data-price="unit">견적 문의</div><div class="ds">부품 여러 개로 된 모듈·유닛</div><ul><li>어셈블리 3D STEP</li><li>구매품 정품 CAD 적용</li><li>간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
-   <div class="pc rv"><h3>설비 전체</h3><div class="amt" data-price="line">견적 문의</div><div class="ds">장비·라인 단위 대형 작업</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · BOM 요청 시</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
+   <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">견적 문의</div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
+   <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">견적 문의</div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 3만원부터</div><ul><li>어셈블리 3D STEP</li><li>제조사 제공 CAD 적용</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
+   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">견적 문의</div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 20만원 · 일정은 견적 시 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · BOM 요청 시</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
   </div>
-  <p class="note">급한 납기(48시간 이내)는 별도 협의합니다 · 건축 설계는 하지 않습니다</p>
+  <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 급한 납기: 48시간 이내 +30% (단품·유닛만) · 모든 금액은 부가세 별도 · 정확한 금액은 자료와 형번 확인 후 영업일 24시간 안에 알려 드립니다 · 건축 설계는 하지 않습니다</p>
  </div>
 </section>
 
 <section id="faq">
  <div class="wrap">
-  <div class="head rv" style="text-align:center"><div class="eyebrow mono">07 — FAQ</div><h2>자주 묻는 질문</h2></div>
+  <div class="faqg"><div class="head rv" style="text-align:center"><div class="eyebrow mono">FAQ</div><h2>자주 묻는<br>질문</h2></div>
   <div class="faq rv">
    <details><summary>어떤 자료를 보내면 되나요?</summary><p>DWG, DXF, PDF 도면이 가장 좋습니다. 도면이 없으면 손 스케치, 사진, 실측 치수로도 작업할 수 있습니다. 구매품 형번을 알고 계시면 같이 알려 주세요.</p></details>
    <details><summary>납품 파일 형식은 무엇인가요?</summary><p>기본은 STEP(AP214)입니다. CATIA, SolidWorks, Inventor, Siemens NX, Creo, Fusion 360 등 대부분의 CAD에서 바로 열립니다. 출력용 STL이 필요하시면 함께 드립니다.</p></details>
@@ -466,15 +529,15 @@ summary{min-height:44px;align-items:center}
    <details><summary>도면이 외부로 나가지 않나요?</summary><p>받은 도면과 작업물은 의뢰하신 작업에만 씁니다. 허락 없이 포트폴리오나 다른 곳에 절대 쓰지 않으며, 필요하면 비밀유지계약(NDA)도 맺습니다.</p></details>
    <details><summary>수정은 어디까지 무료인가요?</summary><p>제가 도면과 다르게 만든 부분은 횟수 제한 없이 고쳐 드립니다. 치수나 구성이 바뀌는 사양 변경은 단품 1회, 유닛 2회까지 무료이고, 그 이상은 범위를 보고 따로 말씀드립니다.</p></details>
    <details><summary>도면에 없는 부분은 어떻게 하나요?</summary><p>확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 "확인 필요 목록"에 따로 표시해 납품합니다. 위 견본 PDF 2쪽이 그 예시입니다.</p></details>
-   <details><summary>세금계산서 발행이 되나요?</summary><p>네, 발행해 드립니다. 결제는 계좌이체로 진행합니다.</p></details>
+   <details><summary>세금계산서와 결제는 어떻게 하나요?</summary><p>발행 가능 여부와 결제 조건(계좌이체, 선금·잔금 비율)은 견적을 드릴 때 함께 안내드립니다.</p></details>
   </div>
- </div>
+ </div></div>
 </section>
 
 <section id="contact" class="grid-bg">
  <div class="wrap ct">
   <div class="rv">
-   <div class="eyebrow mono">08 — CONTACT</div>
+   <div class="eyebrow mono">CONTACT</div>
    <h2>도면 보내고<br>무료 견적 받기</h2>
    <p class="sub">아래 내용을 남겨 주시면 자료 확인 후 영업일 기준 24시간 안에 금액과 일정을 회신드립니다.</p>
    <div class="cinfo" style="margin-top:30px">
@@ -496,30 +559,34 @@ summary{min-height:44px;align-items:center}
     <label><input type="checkbox" value="제작용 2D 도면(협의)"><span>제작용 2D 도면 (협의)</span></label>
     <label><input type="checkbox" value="STL·렌더"><span>STL·렌더</span></label>
    </div></div>
+   <details class="more" id="more" open><summary>상세 조건 (선택)</summary>
    <div class="fr"><div class="f"><label>희망 납기</label><select name="due"><option>협의 가능</option><option>48시간 이내 (긴급)</option><option>1주 이내</option><option>2주 이내</option><option>한 달 이내</option></select></div><div class="f"><label>자료 형태</label><select name="src"><option>DWG / DXF</option><option>PDF 도면</option><option>스케치·사진</option><option>실물 (실측 필요)</option><option>기타</option></select></div></div>
    <div class="fr"><div class="f"><label>용도</label><select name="use"><option>제작</option><option>설비 배치·검토</option><option>제안·발표</option><option>기타</option></select></div><div class="f"><label>세부 수준</label><select name="lvl"><option>주요 부품까지</option><option>외형만</option><option>볼트까지</option></select></div></div>
-   <div class="fr"><div class="f"><label>치수 기준</label><select name="dim"><option>도면 치수</option><option>실측값</option><option>사진 비율 추정</option></select></div><div class="f"><label>포트폴리오 사용</label><select name="pf"><option>불가</option><option>비공개로만</option><option>허용</option></select></div></div>
+   <div class="fr"><div class="f"><label>치수 기준</label><select name="dim"><option>도면 치수</option><option>실측값</option><option>사진 비율 추정</option></select></div><div class="f"><label>포트폴리오 사용</label><select name="pf"><option>불가 (정상가)</option><option>비공개로만 (정상가)</option><option>허용 (오픈가 적용)</option></select></div></div>
    <div class="f"><label for="f-pn">구매품 형번</label><input id="f-pn" name="pn" placeholder="예) SMC MGPM20-50, THK HSR15 (모르면 비워 두셔도 됩니다)"></div>
+   </details>
    <div class="f"><label>작업 내용</label><textarea name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
-   <button class="btn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
+   <button class="btn" id="qfBtn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
    <p class="fine" id="qfMsg">휴대폰에서는 문자 앱이 열리고 내용이 자동으로 채워집니다. 도면 사진은 문자나 카카오톡(ID: raticeo)으로 함께 보내 주세요.</p>
   </form>
  </div>
 </section>
 
 <footer><div class="wrap"><div>© 2026 NANACAD · 나나토피아 (NANATOPIA)</div><div>도면 한 장이면, 3D가 됩니다.</div></div></footer>
-<a href="#free" class="btn fab">첫 부품 무료</a>
+<a href="#contact" class="btn fab" data-type="무료 샘플">첫 부품 무료 변환</a>
 
 <script>
 const nav=document.getElementById('nav');
 const fab=document.querySelector('.fab');const hideFab=new Set();
-['real','contact'].forEach(id=>{const el=document.getElementById(id);new IntersectionObserver(es=>{es[0].isIntersecting?hideFab.add(id):hideFab.delete(id);upFab()},{threshold:0}).observe(el)});
+['real','contact','free'].forEach(id=>{const el=document.getElementById(id);new IntersectionObserver(es=>{es[0].isIntersecting?hideFab.add(id):hideFab.delete(id);upFab()},{threshold:0}).observe(el)});
 function upFab(){fab.classList.toggle('v',scrollY>innerHeight*.8&&!hideFab.size)}
 addEventListener('scroll',upFab,{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+function qMode(){const free=document.querySelector('#types input[value="무료 샘플"]').checked;document.getElementById('more').open=!free;document.getElementById('qfBtn').textContent=free?'무료 샘플 신청 보내기 →':'견적 요청 보내기 →'}
+document.querySelectorAll('#types input').forEach(c=>c.addEventListener('change',qMode));
 document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{
- document.querySelectorAll('#types input').forEach(c=>c.checked=c.value===a.dataset.type);
+ document.querySelectorAll('#types input').forEach(c=>c.checked=c.value===a.dataset.type);qMode();
 }));
 document.getElementById('qf').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,d=new FormData(f);
@@ -532,7 +599,7 @@ document.getElementById('qf').addEventListener('submit',async e=>{
 
 // ===== settings (대장 확인 후 입력) =====
 const KAKAO_URL = '';            // 카카오톡 채널/오픈채팅 링크가 생기면 여기에
-const PRICES = {part:'', unit:'', line:''}; // 예: '30,000원~'
+const PRICES = {part:'4만원~<small> 오픈가</small><i class="np">2027년 2월부터 8만원~</i>', unit:'19만원~<small> 오픈가</small><i class="np">2027년 2월부터 35만원~</i>', line:'90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i>'}; // 예: '30,000원~'
 const PHONE='01047976699';
 Object.entries(PRICES).forEach(([k,v])=>{if(v){const e=document.querySelector(`[data-price="${k}"]`);if(e)e.innerHTML=v}});
 const kk=document.getElementById('kkBtn');
@@ -540,14 +607,23 @@ if(KAKAO_URL){kk.textContent='카카오톡으로 상담하기';kk.onclick=()=>op
 else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}catch(e){}
  document.getElementById('kkMsg').textContent='ID가 복사됐어요. 카카오톡 → 친구 추가 → ID로 추가에 붙여넣어 주세요.';
  if(/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>location.href='kakaotalk://launch',600)};
+// ===== planetary calculator + lazy video =====
+(function(){const Zs=12,Zp=18,Zr=48,i=1+Zr/Zs,T=0.64,eta=0.97,ds=1.5*Zs;
+ const $=id=>document.getElementById(id),inp=$('cIn');if(!inp)return;
+ const f=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ function up(){const n=+inp.value,nc=n/i;$('cN').textContent=f(n,0);$('oN').textContent=f(nc,0);$('oT').textContent=f(T*i*eta,2);
+  $('oP').textContent=f(Math.abs((n-nc)*Zs/Zp),0);$('oV').textContent=f(Math.PI*ds*n/60000,2)}
+ inp.addEventListener('input',up);up();
+ const v=$('gearv');new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/gear.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v);
+})();
 // ===== samples =====
 const WORKS=[
- {k:'tray',t:'POM 6구 부품 트레이',s:'단품 가공품 · 260×140×20 mm',n:1,step:'nanacad_sample_tray.step',mb:'0.2'},
- {k:'unit',t:'Z축 진공 그리퍼 유닛',s:'유닛 어셈블리 · 부품 19개',n:19,step:'nanacad_sample_unit.step',mb:'1.0'},
- {k:'machine',t:'갠트리 픽앤플레이스 장비',s:'설비 전체 · 부품 66개',n:66,step:'nanacad_sample_machine.step',mb:'6.9'}];
-document.getElementById('works').innerHTML=WORKS.map(w=>`<div class="wk rv"><div class="tabs"><button class="on" data-v="dwg">도면</button><button data-v="3d">3D</button><button data-v="qa">검사</button></div>
+ {k:'tray',t:'POM 6구 부품 트레이',s:'단품 가공품 · 260×140×20 mm · 치수·공차 포함 도면',n:1,step:'nanacad_sample_tray.step',mb:'0.5',tab:'도면'},
+ {k:'unit',t:'Z축 진공 그리퍼 유닛',s:'유닛 어셈블리 · 부품 14종',n:14,step:'nanacad_sample_unit.step',mb:'1.0',tab:'외형도'},
+ {k:'machine',t:'갠트리 픽앤플레이스 장비',s:'설비 전체 · 부품 66종 · 서브어셈블리 5개',n:66,step:'nanacad_sample_machine.step',mb:'8.5',tab:'외형도'}];
+document.getElementById('works').innerHTML=WORKS.map(w=>`<div class="wk rv"><div class="tabs"><button class="on" data-v="dwg">${w.tab}</button><button data-v="3d">3D</button><button data-v="qa">검사</button></div>
 <div class="pane"><img class="on" data-v="dwg" src="work/${w.k}_dwg.webp" alt="${w.t} 도면" loading="lazy"><img data-v="3d" src="work/${w.k}_3d.webp" alt="${w.t} 3D" loading="lazy">
-<div class="qa2" data-v="qa"><p>부품 수<b>${w.n}개</b></p><p>간섭 검사<b>0건 ✓</b></p><p>단위 · 원점<b>mm · 왼쪽 앞 아래</b></p><p>납품 형식<b>STEP</b></p></div></div>
+<div class="qa2" data-v="qa"><p>부품 수<b>${w.n}종</b></p><p>정적 간섭<b>0건 ✓</b></p><p>단위 · 원점<b>mm · 왼쪽 앞 아래</b></p><p>납품 형식<b>STEP</b></p></div></div>
 <div class="meta"><h3>${w.t}</h3><small>${w.s}</small><br><a class="dl2" href="work/${w.step}" download>STEP 받기 · ${w.mb}MB</a></div></div>`).join('');
 document.querySelectorAll('.wk').forEach(c=>c.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  c.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
@@ -598,7 +674,7 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  const sec=document.getElementById('me'),cv=document.getElementById('photo3d'),v=document.getElementById('mev');
  const gl=cv&&cv.getContext('webgl');if(!gl)return;
  const vs='attribute vec2 p;varying vec2 q;void main(){q=p*.5+.5;q.y=1.-q.y;gl_Position=vec4(p,0,1);}';
- const fs='precision mediump float;varying vec2 q;uniform sampler2D I,D;uniform vec2 M,S;uniform float Z;void main(){vec2 uv=((q-.5)*S)/Z+.5;float d=texture2D(D,uv).r;vec2 u=uv;for(int i=0;i<4;i++){d=texture2D(D,u).r;u=uv-M*(d-.45)*.05;}gl_FragColor=vec4(texture2D(I,clamp(u,.001,.999)).rgb,1);}';
+ const fs='precision mediump float;varying vec2 q;uniform sampler2D I,D;uniform vec2 M,S;uniform float Z;void main(){vec2 uv=((q-.5)*S)/Z+.5;float d=texture2D(D,uv).r;vec2 u=uv;for(int i=0;i<4;i++){d=texture2D(D,u).r;u=uv-M*(d-.45)*.018;}gl_FragColor=vec4(texture2D(I,clamp(u,.001,.999)).rgb,1);}';
  const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -621,7 +697,7 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
   if(t-last>1200){tx=(p*2-1)*.9+Math.sin(t/2400)*.15;ty=Math.sin(t/3100)*.25-(p-.5)*.3}
   x+=(tx-x)*.08;y+=(ty-y)*.08;
   if(haveVid&&v.readyState>=2&&(v.requestVideoFrameCallback?vf:v.currentTime!==lt)){vf=false;lt=v.currentTime;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);}
-  const ca=W/H,ia=iw/ih;gl.uniform2f(U('S'),ca>ia?1:ca/ia,ca>ia?ia/ca:1);gl.uniform2f(U('M'),x,y);gl.uniform1f(U('Z'),1.04+p*.06);
+  const ca=W/H,ia=iw/ih;gl.uniform2f(U('S'),ca>ia?1:ca/ia,ca>ia?ia/ca:1);gl.uniform2f(U('M'),x,y);gl.uniform1f(U('Z'),1.03+p*.03);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
  requestAnimationFrame(tick);
 })();
@@ -638,7 +714,7 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  function load(i){return new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{imgs[i]=im;res()};im.onerror=res;im.src=dir+'f'+String(i).padStart(3,'0')+'.webp'})}
  let W=0,H=0,dpr; function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&Math.abs(h-H)<130&&W)return;dpr=Math.min(devicePixelRatio||1,2);W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;draw(true)}
  function geo(im){const iw=im.naturalWidth,ih=im.naturalHeight;let s,ox,oy;
-  if(mob){s=Math.max(W/iw*1.9,(H*.6)/ih);ox=W/2-.67*iw*s;oy=Math.max(56,H*.06)}
+  if(mob){s=W/iw*2.1;ox=W/2-.56*iw*s;oy=Math.max(64,H*.1)}
   else{s=H/ih*.94;ox=W-iw*s*.97;oy=(H-ih*s)/2+H*.03}
   return{s,ox,oy,iw,ih}}
  let cur=0,target=0,intro=0,introStart=0,last=-1,scan=1.05,scanT=.55,mouseX=-1,mouseAt=0,t0=0;const SC=0.0001;
