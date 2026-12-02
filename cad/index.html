@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NANACAD · 도면 한 장이면 3D가 됩니다</title>
-<meta name="description" content="2D 도면을 3D STEP 모델로. 설비·지그·기계 부품 3D 모델링 외주 전문 NANACAD.">
-<meta property="og:title" content="NANACAD · 도면 한 장이면 3D가 됩니다">
-<meta property="og:description" content="2D 도면 → 3D STEP 변환, 설비 어셈블리 모델링, 간섭 자동 검사까지. 견적은 당일, 단품은 다음 영업일에 STEP으로 드립니다.">
+<title>NANACAD · 2D 도면 3D 모델링 외주 | STEP 변환·설비 어셈블리</title>
+<meta name="description" content="2D 도면·스케치를 3D STEP으로 바꿔 드립니다. 단품 4만원부터(오픈가), 다음 영업일 납품, 유닛·설비는 간섭 검사표 제공. 첫 부품 1개는 무료로 변환해 드립니다.">
+<link rel="canonical" href="https://nanarati.github.io/nanatopia-site/cad/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NANACAD">
+<meta property="og:url" content="https://nanarati.github.io/nanatopia-site/cad/">
+<meta property="og:title" content="NANACAD · 2D 도면 3D 모델링 외주">
+<meta property="og:description" content="2D 도면 → 3D STEP 변환, 설비 어셈블리 모델링, 간섭 검사까지. 견적은 당일 회신, 단품은 다음 영업일에 STEP으로 드립니다.">
 <meta property="og:image" content="https://nanarati.github.io/nanatopia-site/cad/work/og.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면·스케치를 3D STEP 모델로 바꾸는 CAD 3D 모델링 외주","url":"https://nanarati.github.io/nanatopia-site/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanarati.github.io/nanatopia-site/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=%EA%B9%80%ED%98%84%EC%9A%B0">
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./viewer/lib/three.module.min.js","three/addons/":"./viewer/lib/addons/"}}</script>
 <style>@font-face{font-family:Pretendard;src:url(hero/pretendard-sub.woff2) format("woff2");font-weight:45 920;font-display:swap}</style>
@@ -20,7 +28,7 @@ body{word-break:keep-all;background:var(--bg);color:var(--tx);font-family:Preten
 a{color:inherit;text-decoration:none}
 .grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.mono.ko,.mono .ko{font-family:Pretendard,system-ui,sans-serif;letter-spacing:0}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.s{background:rgba(6,13,26,.86);backdrop-filter:blur(12px);border-color:var(--line)}
@@ -204,11 +212,12 @@ form{background:var(--card);border:1px solid var(--line);border-radius:14px;padd
 label{display:block;font-size:13px;color:var(--mu);margin:0 0 6px}
 .f{margin-bottom:16px}
 input,select,textarea{width:100%;background:rgba(3,8,18,.7);border:1px solid rgba(120,200,255,.22);color:var(--tx);border-radius:8px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 input:focus,select:focus,textarea:focus{border-color:var(--cy)}
 textarea{min-height:120px;resize:vertical}
 .pill{display:flex;gap:8px;flex-wrap:wrap}
 .pill label{margin:0}
-.pill input{display:none}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}.pill input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
 .pill span{display:inline-block;padding:9px 14px;border:1px solid rgba(120,200,255,.22);border-radius:99px;font-size:14px;color:#c8d6e6;cursor:pointer;transition:all .2s}
 .pill input:checked+span{background:var(--cy);color:#04121f;border-color:var(--cy);font-weight:700}
 .fine{font-size:13px;color:var(--mu);margin-top:14px}
@@ -325,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:900px){.me-scroll{height:200vh}.me-sticky{padding:64px 0 16px}.me .me-media{height:44vh;aspect-ratio:3/4;width:auto;margin:0 auto}.me{gap:16px}.me-txt .ck,.me-txt .sign{display:none}.me-txt h2{font-size:28px;margin-bottom:8px}.me-name{margin:2px 0 8px}.me-txt .sub{font-size:14px}}
 
 /* big type & editorial */
-h2.xl{font-size:clamp(44px,7.2vw,112px);line-height:1.02;letter-spacing:-.04em}
+h2.xl{font-size:clamp(32px,4.2vw,56px);line-height:1.15;letter-spacing:-.03em}
 .band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#050c19;padding:18px 0}
 .band-in{display:flex;gap:40px;width:max-content;animation:band 38s linear infinite;align-items:center}
 .band span{font-size:clamp(44px,9vw,140px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(63,224,255,.55)}
@@ -355,14 +364,14 @@ summary{min-height:44px;align-items:center}
 .nl a{padding:10px 0}
 @media(max-width:900px){.row{grid-template-columns:44px 1fr;gap:6px 14px;padding:24px 0}.row p,.rt{grid-column:2}.rt{text-align:left}
  .steps{grid-template-columns:1fr}.stp{border-right:0;margin:0;padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:92px 1fr;align-items:center}.sn{margin:0;font-size:60px;grid-row:span 2}
- body{padding-bottom:env(safe-area-inset-bottom)}.fab{bottom:calc(14px + env(safe-area-inset-bottom))}#contact{padding-bottom:110px}}
+ body{padding-bottom:env(safe-area-inset-bottom)}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.on{opacity:1;transform:none}
 .kfab{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;background:#fee500;color:#191600;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.kfab:hover{box-shadow:0 10px 30px rgba(254,229,0,.35)}
-@media(max-width:900px){.kfab{bottom:76px;padding:12px}.kfab span{display:none}}
-.tfab{display:none}@media(max-width:900px){.tfab{position:fixed;right:18px;bottom:130px;z-index:61;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1fbf5a;box-shadow:0 8px 24px rgba(0,0,0,.35)}}
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:none;opacity:0;pointer-events:none;transition:opacity .3s}.fab.v{opacity:1;pointer-events:auto}
+.mbar{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
+@media(max-width:900px){.kfab{display:none}.mbar{position:fixed;left:0;right:0;bottom:0;z-index:62;display:grid;grid-template-columns:1fr 1fr 1.2fr;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#07101e;border-top:1px solid rgba(120,200,255,.18)}.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:#e6eef6}.mbar .m1{color:#5ee08a}.mbar .m2{background:#fee500;color:#191600}.mbar .m3{background:var(--cy);color:#04121f}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(max-width:900px){
  .nl{display:none}
  .svc,.price{grid-template-columns:1fr}
@@ -381,7 +390,6 @@ summary{min-height:44px;align-items:center}
  .hero .bg{background-position:72% 30%;background-size:auto 62%;background-color:var(--bg)}
  .hero:before{background:linear-gradient(0deg,var(--bg) 45%,rgba(6,13,26,.55) 70%,rgba(6,13,26,.2) 100%)}
  .fr{grid-template-columns:1fr}
- .fab{display:block}
  .chips{margin-top:34px;gap:12px 18px}
 }
 </style>
@@ -397,143 +405,67 @@ summary{min-height:44px;align-items:center}
   <canvas id="xr"></canvas>
   <div class="shade"></div>
   <div class="hero-txt" id="htxt"><div class="wrap">
-   <div class="tag mono">CAD MODELING OUTSOURCING</div>
+   <div class="tag">CAD 3D 모델링 외주</div>
    <h1>도면 한 장이면,<br><em>3D가 됩니다.</em></h1>
    <p class="lead">2D 도면·스케치·실측 자료를 3D STEP 모델로 바꿔 드립니다. 사진만 있는 부분은 추정 치수로 따로 표시합니다. 설비·지그·기계 부품 모델링 전문입니다.</p>
-   <p class="fast">단품은 <b>다음 영업일</b>, 유닛은 <b>3영업일</b> 안에 STEP으로 드립니다. 늦으면 하루 10%씩 깎아 드립니다.</p>
+   <p class="fast">단품은 <b>다음 영업일</b>, 유닛은 <b>3영업일</b> 안에 STEP으로 드립니다. 제 사정으로 늦어지면 하루 10%씩, 최대 30%까지 깎아 드립니다.</p>
    <div class="cta"><a href="#contact" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
-   <div class="chips mono"><span>견적 당일 회신</span><span>정적 간섭 검사</span><span>STEP AP214</span><span>NDA 가능</span></div>
+   <div class="chips mono ko"><span>견적 당일 회신</span><span>정적 간섭 검사</span><span>STEP AP214</span><span>NDA 가능</span></div>
   </div></div>
-  <div class="cue mono" id="cue"><span></span>SCROLL</div>
+  <div class="cue mono ko" id="cue"><span></span>SCROLL</div>
 </header>
-<section id="real" class="scrolly">
- <div class="stage">
-  <canvas id="cv"></canvas>
-  <div class="shade"></div>
-  <div class="phase1" id="ph1"><div class="wrap">
-   <div class="eyebrow mono">REAL CAD · SCROLL</div>
-   <h2>스크롤하면,<br>진짜 설계가 열립니다.</h2>
-   <p class="sub">제가 실제로 모델링한 장비입니다. 내려 보시면 부품 단위로 분해됩니다.</p>
-  </div></div>
-  <div class="phase2" id="ph2"><div class="wrap">
-   <div class="eyebrow mono">REAL CAD DATA · 66 PARTS</div>
-   <h2>부품 66종,<br>정적 간섭 0건.</h2>
-   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 형상 74개 전 쌍(2,701쌍)의 간섭을 자동으로 검사했습니다. 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
-   <div class="qa mono"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
-  </div></div>
-  <div id="labels"></div>
- </div>
-</section>
-
-
-<section id="me" class="me-scroll"><div class="me-sticky">
- <div class="wrap me">
-  <div class="me-stage">
-   <div class="me-media" id="meCard"><img class="me-po" src="me/poster.webp" alt="설계 엔지니어 김현우"><canvas id="photo3d"></canvas><video id="mev" muted playsinline loop autoplay preload="none" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
-  </div>
-  <div class="me-txt rv">
-   <div class="eyebrow mono">ENGINEER</div>
-   <h2>도면은<br>제가 직접 봅니다.</h2>
-   <div class="me-name"><b>김현우</b><span>NANACAD 설계 엔지니어</span></div>
-   <div class="tools mono"><span class="t1">작업 툴 · CATIA</span><span>납품 호환 · SolidWorks · Inventor · Siemens NX · Creo · Fusion 360 · AutoCAD</span></div>
-   <p class="sub">보내주신 도면은 해석부터 모델링, 검사, 납품까지 제가 처음부터 끝까지 맡습니다. 확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 목록으로 표시해 드립니다.</p>
-   <ul class="ck">
-    <li><b>한 사람이 끝까지</b> — 중간에 담당자가 바뀌지 않습니다</li>
-    <li><b>확인 필요 목록</b> — 추정한 부분은 납품 때 목록으로 따로 드립니다</li>
-    <li><b>도면 비밀 유지</b> — 받은 자료는 의뢰하신 작업에만 씁니다</li>
-   </ul>
-   <svg class="sign" viewBox="0 0 260 90" aria-label="김현우 서명"><text x="6" y="64">김현우</text></svg>
-  </div>
- </div>
-</div></section>
-<section id="mech">
- <div class="wrap mech">
-  <div class="mv rv">
-   <video id="gearv" muted playsinline loop preload="none" poster="mech/poster.webp"></video>
-   <div class="mtag mono">SECTION A–A · 실시간 기어비 그대로 회전</div>
-   <div class="mleg mono"><span><i style="background:#9e4d12"></i>단면 (고정부)</span><span><i style="background:#c9ced6"></i>태양·유성기어</span><span><i style="background:#1d5aa0"></i>캐리어 (출력)</span></div>
-  </div>
-  <div class="mt rv">
-   <div class="eyebrow mono">ENGINEERING · PLANETARY REDUCER</div>
-   <h2>치형까지<br>계산해서 그립니다.</h2>
-   <p class="sub">인벌류트 치형을 직접 계산해 모델링한 1단 유성기어 감속기입니다. 링기어는 하우징에 고정, 태양기어로 입력, 캐리어로 출력합니다. 영상 속 기어도 실제 기어비대로 돌아갑니다.</p>
-   <dl class="spec mono">
-    <dt>모듈 · 압력각</dt><dd>m 1.5 · α 20°</dd>
-    <dt>잇수</dt><dd>Zs 12 · Zp 18 ×3 · Zr 48</dd>
-    <dt>감속비</dt><dd>i = 1 + Zr/Zs = <b>5.0</b></dd>
-    <dt>중심거리</dt><dd>a = m(Zs+Zp)/2 = 22.5 mm</dd>
-    <dt>동축 조건</dt><dd>Zr = Zs + 2Zp → 48 = 12 + 36 <em>OK</em></dd>
-    <dt>조립 조건</dt><dd>(Zs+Zr)/N = 60/3 = 20 <em>정수 OK</em></dd>
-    <dt>베어링</dt><dd>입력 6001 · 출력 6003 · 유성 니들 HK1012</dd>
-   </dl>
-   <div class="calc">
-    <div class="ch mono">200W 서보에 물리면? <small>(앞 장비의 X축 모터 기준)</small></div>
-    <label class="mono">입력 회전수 <b id="cN">3000</b> rpm<input type="range" id="cIn" min="300" max="3000" step="100" value="3000"></label>
-    <div class="cg">
-     <div><small>출력 회전수</small><b id="oN">600</b><u>rpm</u></div>
-     <div><small>출력 토크 (η 0.97)</small><b id="oT">3.10</b><u>N·m</u></div>
-     <div><small>유성기어 자전 (캐리어 기준)</small><b id="oP">1600</b><u>rpm</u></div>
-     <div><small>태양기어 피치원 속도</small><b id="oV">2.83</b><u>m/s</u></div>
-    </div>
-    <p class="fine">입력 토크는 200W급 서보 정격 0.64 N·m 기준입니다. 계산식은 그대로 공개하고, 실제 설계에서는 치면 강도·수명 검토를 따로 합니다.</p>
-   </div>
-   <a class="btn g sm" href="mech/nanacad_planetary_i5.zip" download style="margin-top:18px">감속기 STEP 받기 · ZIP 2.9MB</a>
-  </div>
- </div>
-</section>
-<section id="view3d">
- <div class="wrap">
-  <div class="vhead rv"><div><div class="eyebrow mono">3D VIEWER · 실제 CAD 데이터</div><h2>이미지 말고,<br>직접 돌려 보세요.</h2></div>
-   <p class="sub">위에서 받은 STEP 샘플과 같은 모델입니다. 드래그해서 돌리고, 분해하고, 부품을 눌러 이름을 확인해 보세요. 가지고 계신 STEP·STL 파일도 여기서 바로 열어 볼 수 있습니다.</p></div>
-  <div class="v3 rv" id="v3d">
-   <div class="vtabs mono" id="vTabs"><button data-k="planetary" class="on">유성기어 감속기</button><button data-k="gantry">갠트리 장비</button><button data-k="file">내 파일 열기 ↑</button></div>
-   <canvas id="v3dc"></canvas>
-   <button class="vgate" id="vGate" type="button">눌러서 3D 조작하기</button>
-   <div class="vdrop mono" id="vDrop">여기에 놓으면 이 브라우저 안에서만 열립니다</div>
-   <div class="vinfo" id="vInfo">부품을 누르면 이름이 보입니다</div>
-   <div class="vbar">
-    <label class="mono">분해<input type="range" id="vExp" min="0" max="100" value="0"></label>
-    <label class="mono vchk"><input type="checkbox" id="vSec" checked>단면 보기</label>
-    <button type="button" class="mono" id="vReset">처음 위치</button>
-   </div>
-   <div class="vstat mono" id="vStat">3D 뷰어 준비 중…</div>
-   <input type="file" id="vFile" accept=".step,.stp,.iges,.igs,.stl,.glb" hidden>
-  </div>
-  <p class="fine" id="vMsg">내 파일 열기: STEP·STP·IGES·STL·GLB를 지원합니다. 파일은 서버로 올라가지 않고 이 기기의 브라우저 안에서만 처리됩니다.</p>
- </div>
-</section>
 <section id="svc">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">SERVICES</div><h2 class="xl">필요한 3D,<br>한 곳에서.</h2></div>
+  <div class="head rv"><h2 class="xl">도면 변환부터<br>장비 전체 어셈블리까지 맡습니다</h2></div>
   <div class="rows">
    <div class="row rv"><div class="rn mono">01</div><h3>2D 도면 → 3D 변환</h3><p>DWG·DXF·PDF 도면을 치수 그대로 3D 솔리드로 옮깁니다. 정면·평면·측면을 교차 확인해 빠진 형상까지 찾아냅니다.</p><div class="rt mono">DWG · DXF · PDF → STEP</div></div>
-   <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono">어셈블리 · BOM 요청 시</div></div>
-   <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono">형번 확인</div></div>
-   <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono">스케치 · 사진 · 실측</div></div>
-   <div class="row rv"><div class="rn mono">05</div><h3>제작용 2D 도면</h3><p>3D 모델에서 가공·조립용 2D 도면이 필요하시면 범위와 표기 기준을 먼저 맞춘 뒤 진행합니다.</p><div class="rt mono">별도 협의</div></div>
+   <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono ko">어셈블리 · BOM 요청 시</div></div>
+   <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono ko">형번 확인</div></div>
+   <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono ko">스케치 · 사진 · 실측</div></div>
+   <div class="row rv"><div class="rn mono">05</div><h3>제작용 2D 도면</h3><p>3D 모델에서 가공·조립용 2D 도면이 필요하시면 범위와 표기 기준을 먼저 맞춘 뒤 진행합니다.</p><div class="rt mono ko">별도 협의</div></div>
    <div class="row rv"><div class="rn mono">06</div><h3>3D 프린팅·렌더·뷰어</h3><p>출력용 STL, 제안서용 렌더 이미지, 설치 없이 브라우저로 열어 돌려보는 3D 뷰어 파일(HTML)까지.</p><div class="rt mono">STL · PNG · HTML</div></div>
   </div>
  </div>
 </section>
 
-<section id="work">
- <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">SAMPLE WORK</div><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
-  <div class="works" id="works"></div>
-  <p class="fine">3D 탭 이미지의 가이드·실린더·밸브·패드·센서·풀리는 제조사에서 받은 CAD입니다. 받으시는 샘플 STEP과 아래 3D 뷰어는 제조사 CAD 재배포 조건 때문에 이 부품들을 단순 형상으로 바꿔 두었습니다. 실제 납품 파일에는 제조사 CAD를 넣습니다.</p>
+<section id="real" class="scrolly">
+ <div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="shade"></div>
+  <div class="phase1" id="ph1"><div class="wrap">
+   
+   <h2>스크롤하면,<br>진짜 설계가 열립니다.</h2>
+   <p class="sub">제가 실제로 모델링한 장비입니다. 내려 보시면 부품 단위로 분해됩니다.</p>
+  </div></div>
+  <div class="phase2" id="ph2"><div class="wrap">
+   
+   <h2>부품 66종,<br>정적 간섭 0건.</h2>
+   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 부품끼리 겹치는 곳(간섭)이 있는지 모든 조합을 자동으로 검사했습니다(형상 74개, 2,701쌍). 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
+   <div class="qa mono ko"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
+  </div></div>
+  <div id="labels"></div>
  </div>
 </section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="head rv"><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
+  <div class="works" id="works"></div>
+  <p class="fine">3D 탭 이미지 속 구매품은 제조사 CAD로 조립한 모습입니다. 내려받는 샘플 STEP·검사표 PDF와 아래 3D 뷰어는 제조사 CAD 재배포 조건 때문에 구매품을 단순 형상으로 바꾼 판이라 검사 숫자도 다릅니다(공개판 솔리드 80개·3,160쌍, 이미지판 형상 74개·2,701쌍, 둘 다 간섭 0건). 실제 납품 파일에는 각 제조사 이용 조건이 허용하는 범위에서 제조사 CAD를 넣습니다.</p>
+ </div>
+</section>
+
 <section id="why">
  <div class="wrap">
   <div class="show">
    <div class="im rv"><img src="work/explode.webp" alt="실제 CAD 장비 분해도" loading="lazy"><div class="lb mono">66 COMPONENTS · STATIC CLASH 0</div></div>
    <div class="rv">
-    <div class="eyebrow mono">QUALITY</div>
+    
     <h2>보내기 전에<br>먼저 검사합니다</h2>
     <p class="sub">모델이 예뻐 보여도 조립이 안 되면 소용없습니다. 모든 납품물은 자동 검사를 통과한 뒤에만 나갑니다. 단, 치수 정확도는 받은 도면을 기준으로 합니다.</p>
     <ul class="ck">
      <li><b>정적 간섭 검사</b> — 모든 솔리드 쌍의 겹침 부피를 계산합니다 (허용 0.01 mm³, 접촉은 별도 표기)</li>
-     <li><b>조립 연결성 검사</b> — 어디에도 닿지 않은 부품, 바닥까지 이어지지 않는 부품을 찾아냅니다</li>
+     <li><b>조립 연결성 검사</b> — 어디에도 체결되지 않고 떠 있는 부품을 찾아냅니다</li>
      <li><b>동작 범위 간섭</b> — 스트로크 양끝 자세 검사는 요청 시 별도로 진행합니다</li>
      <li><b>검사표 PDF 제공</b> — 무엇을 확인했는지 결과를 그대로 드립니다</li>
     </ul>
@@ -547,9 +479,9 @@ summary{min-height:44px;align-items:center}
   <div class="show r">
    <div class="im rv"><img src="work/unit_3d.webp" alt="Z축 그리퍼 유닛 3D 모델" loading="lazy"><div class="lb mono">UNIT · STEP</div></div>
    <div class="rv">
-    <div class="eyebrow mono">DELIVERABLES</div>
+    
     <h2>받자마자 쓸 수 있게</h2>
-    <p class="sub">원점은 장비 왼쪽·앞·아래, 단위는 mm, 부품 이름은 규격까지. 열었을 때 정리가 되어 있는 데이터를 드립니다.</p>
+    <p class="sub">원점·좌표계·부품 이름 규칙은 귀사 기준에 맞춥니다. 따로 정한 게 없으면 원점은 장비 왼쪽·앞·아래, 단위는 mm, 부품 이름은 규격까지 적습니다. 열었을 때 정리가 되어 있는 데이터를 드립니다.</p>
    </div>
   </div>
   <div class="dlv" style="margin-top:56px">
@@ -559,41 +491,62 @@ summary{min-height:44px;align-items:center}
    <div class="dl rv"><div class="ext mono">.HTML</div><small>3D 뷰어 파일</small></div>
    <div class="dl rv"><div class="ext mono">.PDF</div><small>확인 필요 목록</small></div>
   </div>
-  <div class="zip rv"><div class="zh mono">NANACAD_납품.zip</div><div class="zr"><span class="mono">01_model/</span><b>품명_rev.step</b><span class="mono">02_preview/</span><b>정면·등각 미리보기 PNG</b><span class="mono">03_report/</span><b>검사표.pdf · 확인필요목록.pdf</b><span class="mono">04_viewer/</span><b>3D_viewer.html — 설치 없이 열림</b><span>요청 시</span><b>BOM.xlsx · STL</b></div><div class="zl"><a class="btn g sm" href="work/nanacad_sample_QA.pdf" target="_blank" rel="noopener">검사표 · 확인 필요 목록 견본 PDF</a><a class="btn g sm" href="work/nanacad_sample_machine.step" download>장비 STEP 견본</a></div></div>
+  <div class="zip rv"><div class="zh mono ko">NANACAD_납품.zip</div><div class="zr"><span class="mono">01_model/</span><b>품명_rev.step</b><span class="mono">02_preview/</span><b>정면·등각 미리보기 PNG</b><span class="mono">03_report/</span><b>검사표.pdf · 확인필요목록.pdf</b><span class="mono">04_viewer/</span><b>3D_viewer.html — 설치 없이 열림</b><span>요청 시</span><b>BOM.xlsx · STL</b></div><div class="zl"><a class="btn g sm" href="work/nanacad_sample_QA.pdf" target="_blank" rel="noopener">검사표 · 확인 필요 목록 견본 PDF</a><a class="btn g sm" href="work/nanacad_sample_machine.step" download>장비 STEP 견본</a></div></div>
  </div>
 </section>
 
 <section id="proc">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">PROCESS</div><h2 class="xl">도면만<br>보내주세요.</h2><p class="sub">나머지는 제가 합니다. 진행 상황은 단계마다 알려 드립니다.</p></div>
+  <div class="head rv"><h2 class="xl">도면을 보내 주시면<br>이렇게 진행합니다</h2><p class="sub">나머지는 제가 합니다. 진행 상황은 단계마다 알려 드립니다.</p></div>
   <div class="steps">
    <div class="stp rv"><div class="sn">01</div><h4>자료 보내기</h4><p>도면·스케치·사진과 용도, 납기</p></div>
-   <div class="stp rv"><div class="sn">02</div><h4>견적 확정</h4><p>당일 회신 (17시 이후 접수는 다음 날 오전 11시까지)</p></div>
+   <div class="stp rv"><div class="sn">02</div><h4>견적 확정</h4><p>당일 회신 (17시 이후 접수는 다음 영업일 오전 11시까지)</p></div>
    <div class="stp rv"><div class="sn">03</div><h4>모델링</h4><p>도면 해석과 3D 작업</p></div>
-   <div class="stp rv"><div class="sn">04</div><h4>자동 검사</h4><p>간섭 0건이 될 때까지</p></div>
+   <div class="stp rv"><div class="sn">04</div><h4>자동 검사</h4><p>간섭이 있으면 고치고, 압입처럼 일부러 겹친 곳은 목록에 적어 드립니다</p></div>
    <div class="stp rv"><div class="sn">05</div><h4>납품·수정</h4><p>도면 기준 오류는 횟수 없이 수정, 사양 변경은 플랜별 횟수</p></div>
   </div>
  </div>
 </section>
 
+<section id="me" class="me-scroll"><div class="me-sticky">
+ <div class="wrap me">
+  <div class="me-stage">
+   <div class="me-media" id="meCard"><img class="me-po" src="me/poster.webp" alt="설계 엔지니어 김현우"><canvas id="photo3d"></canvas><video id="mev" muted playsinline loop autoplay preload="none" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
+  </div>
+  <div class="me-txt rv">
+   
+   <h2>도면은<br>제가 직접 봅니다.</h2>
+   <div class="me-name"><b>김현우</b><span>NANACAD 설계 엔지니어</span></div>
+   <div class="tools mono ko"><span class="t1">작업 툴 · CATIA</span><span>납품은 STEP(AP214/AP242) · SolidWorks · Inventor · NX · Creo · Fusion 360에서 열립니다</span></div>
+   <p class="sub">보내주신 도면은 해석부터 모델링, 검사, 납품까지 제가 처음부터 끝까지 맡습니다. 확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 목록으로 표시해 드립니다.</p>
+   <ul class="ck">
+    <li><b>한 사람이 끝까지</b> — 중간에 담당자가 바뀌지 않습니다</li>
+    <li><b>확인 필요 목록</b> — 추정한 부분은 납품 때 목록으로 따로 드립니다</li>
+    <li><b>도면 비밀 유지</b> — 받은 자료는 의뢰하신 작업에만 씁니다</li>
+   </ul>
+   <svg class="sign" viewBox="0 0 260 90" aria-label="김현우 서명"><text x="6" y="64">김현우</text></svg>
+  </div>
+ </div>
+</div></section>
+
 <section id="price" class="grid-bg">
  <div class="wrap">
-  <div class="head rv" style="text-align:center"><div class="eyebrow mono">PRICING</div><h2>오픈 기념가, 약 50% 낮췄습니다</h2><p class="sub" style="margin:0 auto">정확한 금액과 일정은 자료를 보고 당일 회신합니다 (17시 이후 접수는 다음 날 오전). 견적은 무료입니다.</p></div>
-  <div class="free rv" id="free"><div><div class="eyebrow mono">FIRST PART · FREE</div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 반영 · BOM · 대체 검토 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono">무료 샘플은 매월 <b>5건</b>까지</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
+  <div class="head rv" style="text-align:center"><h2>2027년 1월까지 오픈가로 받습니다</h2><p class="sub" style="margin:0 auto">정확한 금액과 일정은 자료를 보고 당일 회신합니다 (17시 이후 접수는 다음 영업일 오전 11시까지). 견적은 무료입니다.</p></div>
+  <div class="free rv" id="free"><div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 반영 · BOM · 대체 검토 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono ko">무료 샘플은 매월 <b>5건</b>까지</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
   <div class="pick rv"><span>어떤 플랜인지 모르겠다면</span><b>부품 1개</b> → 단품 · <b>조립된 모듈</b> → 유닛 · <b>장비 한 대</b> → 설비 &nbsp;·&nbsp; 그래도 헷갈리면 도면만 보내 주세요. 맞는 플랜을 골라 견적 드립니다.</div>
-  <div class="launch rv mono"><b>OPEN PRICE</b><span>오픈가 · 2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>작업물 포트폴리오 공개에 동의하시면 적용 · 비공개는 정상가</span></div>
+  <div class="launch rv mono ko"><b>OPEN PRICE</b><span>오픈가 · 2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>포트폴리오 공개에 동의하시면 적용 · 공개는 업종·부품 종류 수준이고, 형상 이미지는 확인받은 뒤에만 씁니다 · 비공개는 정상가</span></div>
   <div class="price">
-   <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">견적 문의</div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
-   <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">견적 문의</div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 3만원부터</div><ul><li>어셈블리 3D STEP</li><li>제조사 제공 CAD 적용</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
-   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">견적 문의</div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 20만원 · 일정은 견적 시 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · BOM 요청 시</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
+   <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">4만원~<small> 오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
+   <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">19만원~<small> 오픈가</small><i class="np">2027년 2월부터 35만원~</i></div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 정상가 3만원 (오픈가는 같은 비율로 낮아집니다)</div><ul><li>어셈블리 3D STEP</li><li>구매품 5종까지 제조사 CAD 반영</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
+   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i></div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 정상가 20만원 (오픈가는 같은 비율로 낮아집니다) · 일정은 견적 때 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · 구매품 제조사 CAD 반영</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
   </div>
-  <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 긴급(+30%): 단품 당일 · 유닛 24시간, 하루 1건 선착순 · 모든 금액은 부가세 별도 · 정확한 금액은 자료와 형번 확인 후 당일 회신합니다 · 건축 설계는 하지 않습니다</p>
+  <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 긴급(+30%): 단품 당일 · 유닛 24시간, 하루 1건 · 단품은 12시 전 접수와 자료 완비, 유닛은 가공품 10개 이하일 때만 · 부가세 포함 여부는 견적서에 함께 적어 드립니다 · 정확한 금액은 자료와 형번 확인 후 당일 회신합니다 · 건축 설계는 하지 않습니다</p>
   <div class="cmpw rv"><table class="cmp">
    <thead><tr><th></th><th>단품 부품</th><th>유닛 어셈블리</th><th>설비 전체</th></tr></thead>
    <tbody>
     <tr><td>오픈가</td><td><b>4만원~</b></td><td><b>19만원~</b></td><td><b>90만원~</b></td></tr>
     <tr><td>2027년 2월부터</td><td>8만원~</td><td>35만원~</td><td>150만원~</td></tr>
-    <tr><td>납기 (영업일)</td><td><b>1일</b></td><td><b>3일</b> · 10개 추가마다 +1일</td><td>7~10일부터 · 견적 때 확정</td></tr>
+    <tr><td>납기 (영업일)</td><td><b>1일</b></td><td><b>3일</b> · 가공품 10개를 넘으면 10개 단위로 +1일</td><td>7~10일부터 · 견적 때 확정</td></tr>
     <tr><td>도면 기준 오류 수정</td><td>무제한</td><td>무제한</td><td>무제한</td></tr>
     <tr><td>사양 변경 무료</td><td>1회</td><td>2회</td><td>협의</td></tr>
     <tr><td>STEP · 미리보기 PNG</td><td>●</td><td>●</td><td>●</td></tr>
@@ -601,23 +554,23 @@ summary{min-height:44px;align-items:center}
     <tr><td>정적 간섭 검사표 PDF</td><td>—</td><td>●</td><td>●</td></tr>
     <tr><td>3D 뷰어 파일 (HTML)</td><td>—</td><td>●</td><td>●</td></tr>
     <tr><td>BOM (부품표)</td><td>—</td><td>요청 시</td><td>요청 시</td></tr>
-    <tr><td>납기 지연 시</td><td colspan="3">하루당 10% 할인, 최대 30% (제 사정으로 늦어진 경우 · 형번 확정 대기, 제조사 CAD 미제공, 제조사 사이트 장애는 제외)</td></tr>
+    <tr><td>납기 지연 시</td><td colspan="3">하루당 10% 할인, 최대 30% (제 사정으로 늦어진 경우만 · 치수·형번 확인 답변을 기다린 기간과 사양 변경은 제외)</td></tr>
     <tr><td>긴급 (+30%, 하루 1건)</td><td>당일 납품</td><td>24시간</td><td>—</td></tr>
    </tbody></table></div>
 
   <div class="addon" id="parts">
-   <div class="head rv"><div class="eyebrow mono">PURCHASED PARTS · MISUMI · SMC · FESTO · THK</div><h2>구매품이 들어가는 일도 맡기세요</h2><p class="sub" style="margin:0 auto">모델링에 구매품 정리까지 묶어서 해 드립니다. 부품 구매와 발주는 고객님 계정에서 직접 하시고, 저는 설계 데이터만 만듭니다.</p></div>
+   <div class="head rv"><h2>구매품이 들어가는 일도 맡기세요</h2><p class="sub" style="margin:0 auto">모델링에 구매품 정리까지 묶어서 해 드립니다. 부품 구매와 발주는 고객님 계정에서 직접 하시고, 저는 설계 데이터만 만듭니다.</p></div>
    <div class="price">
-    <div class="pc rv"><div class="when">형번은 정했는데 <b>3D에 박스로만</b> 들어가 있을 때</div><h3>구매품 CAD 반영 + 발주용 BOM</h3><p class="who">LM 가이드, 실린더, 센서, 풀리 같은 구매품을 제조사에서 공개한 CAD로 바꿔 실제 장착 위치에 조립합니다. 구매품과 가공품을 나눈 BOM 엑셀을 같이 드립니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">형번 10종까지 · 1종 추가마다 5천원 · 1~2영업일<br>유닛·설비 작업에 붙이면 +3만원~ / +10만원~</div><ul><li>제조사 CAD 조립 · 볼트 체결면 확인</li><li>간섭 검사</li><li>BOM 엑셀 (메이커 · 형번 · 수량)</li><li>SMC · CKD · Festo 공압 부품 포함</li></ul><a href="#contact" class="btn g" data-type="구매품 CAD·BOM">견적 받기</a></div>
-    <div class="pc hot rv"><div class="when"><b>2D 도면만</b> 있어서 meviy를 못 쓰고 계실 때</div><h3>meviy 견적용 3D 변환</h3><p class="who">미스미 meviy는 3D를 올리면 가공품 견적과 납기가 바로 나오는 서비스입니다. 2D 도면을 meviy가 읽기 좋은 STEP으로 만들어 드립니다.</p><div class="amt">4만원~<small>오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">판금 · 절삭 플레이트 · 선반 가공품 1개 · 1영업일<br>판금 전개 확인 +1~2만원 · 같은 장비 5개 이상 묶음가</div><ul><li>탭 · 관통홀 구분 모델링</li><li>재질 · 표면처리 · 공차 입력 메모</li><li>견적과 주문은 고객님 계정에서 직접</li></ul><a href="#contact" class="btn" data-type="meviy용 3D 변환">견적 받기</a></div>
+    <div class="pc rv"><div class="when">형번은 정했는데 <b>3D에 박스로만</b> 들어가 있을 때</div><h3>구매품 CAD 반영 + 발주용 BOM</h3><p class="who">LM 가이드, 실린더, 센서, 풀리 같은 구매품을 제조사에서 공개한 CAD로 바꿔 실제 장착 위치에 조립합니다. 구매품과 가공품을 나눈 BOM 엑셀을 같이 드립니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">형번 10종까지 · 1종 추가마다 5천원 · 1~2영업일<br>유닛·설비 작업에는 구매품 CAD 반영이 들어 있고, 발주용 BOM 엑셀만 +3만원~ / +10만원~</div><ul><li>제조사 CAD 조립 · 볼트 체결면 확인</li><li>간섭 검사</li><li>BOM 엑셀 (메이커 · 형번 · 수량)</li><li>SMC · CKD · Festo 공압 부품 포함</li></ul><a href="#contact" class="btn g" data-type="구매품 CAD·BOM">견적 받기</a></div>
+    <div class="pc hot rv"><div class="when"><b>2D 도면만</b> 있어서 meviy를 못 쓰고 계실 때</div><h3>meviy 견적용 3D 변환</h3><p class="who">미스미 meviy는 3D를 올리면 대부분의 가공품 견적과 납기가 바로 나오는 서비스입니다. 2D 도면을 meviy가 읽기 좋은 STEP으로 만들어 드립니다.</p><div class="amt">4만원~<small>오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">판금 · 절삭 플레이트 · 선반 가공품 1개 · 1영업일<br>판금 전개 확인 +1~2만원 · 같은 장비 5개 이상 묶음가</div><ul><li>탭 · 관통홀 구분 모델링</li><li>재질 · 표면처리 · 공차 입력 메모</li><li>견적과 주문은 고객님 계정에서 직접</li></ul><a href="#contact" class="btn" data-type="meviy용 3D 변환">견적 받기</a></div>
     <div class="pc rv"><div class="when">쓰던 부품이 <b>단종됐거나 납기가 너무 길</b> 때</div><h3>단종품 대체 + 브래킷 수정</h3><p class="who">기존 형번을 기준으로 대체 후보 2~3개를 스트로크, 취부 피치, 포트 위치로 비교해 드립니다. 고르신 부품에 맞춰 브래킷과 어댑터 플레이트를 새로 모델링합니다.</p><div class="amt">9만원~<small>오픈가</small><i class="np">2027년 2월부터 18만원~</i></div><div class="ds">대체 1건 + 브래킷 1~2개 · 2~3영업일<br>유닛 단위 교체는 유닛 어셈블리 가격으로</div><ul><li>대체 후보 비교표 (검토안)</li><li>선택하신 부품 CAD 반영</li><li>어댑터 · 브래킷 3D STEP</li><li>간섭 검사</li></ul><a href="#contact" class="btn g" data-type="단종품 대체">견적 받기</a></div>
    </div>
-   <div class="rule rv"><b>미리 알려 드립니다.</b> 부품 구매나 발주 대행은 하지 않습니다. 형번은 고객님이 정하신 것 또는 제가 드린 검토안 중 고객님이 확정하신 것으로 진행하며, 최종 사양과 적합성 판단은 고객님 몫입니다. 제조사 CAD는 납품 어셈블리 안에서만 쓰고 따로 배포하지 않습니다. 원하시면 고객님 계정으로 받은 원본 CAD를 주셔도 됩니다.</div>
+   <div class="rule rv"><b>미리 알려 드립니다.</b> 부품 구매나 발주 대행은 하지 않습니다. 형번은 고객님이 정하신 것 또는 제가 드린 검토안 중 고객님이 확정하신 것으로 진행하며, 최종 사양과 적합성 판단은 고객님 몫입니다. 제조사 CAD는 각 제조사 이용 조건이 허용하는 범위에서 납품 어셈블리 안에서만 쓰고, 따로 배포하지 않습니다. 원하시면 고객님 계정으로 받은 원본 CAD를 주셔도 됩니다.</div>
   </div>
 
   <div class="calc2 rv" id="est">
    <div class="ce-l">
-    <div class="eyebrow mono">QUICK ESTIMATE</div>
+    
     <h3>대략 얼마인지 먼저 계산해 보세요</h3>
     <div class="seg" id="eP"><button type="button" data-p="part" class="on">단품 부품</button><button type="button" data-p="unit">유닛 어셈블리</button><button type="button" data-p="line">설비 전체</button></div>
     <div class="eg" data-for="part"><label>도면 장수 <b id="eSv">2</b>장<input type="range" id="eS" min="1" max="8" value="2"></label>
@@ -629,21 +582,78 @@ summary{min-height:44px;align-items:center}
     <div class="ck2"><label><input type="checkbox" id="eU"> 긴급: 단품 당일 · 유닛 24시간 (+30%)</label><label><input type="checkbox" id="eO" checked> 포트폴리오 공개 동의 (오픈가 적용)</label></div>
    </div>
    <div class="ce-r">
-    <small class="mono">예상 견적 (VAT 별도)</small>
+    <small class="mono ko">예상 견적 (VAT 별도)</small>
     <div class="big" id="eOut">4 ~ 5만원</div>
-    <div class="sm" id="eNote">정상가 기준 8 ~ 10만원 · 보통 1~2일</div>
-    <a class="btn g sm" href="work/nanacad_intro.pdf" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:16px">사내 결재용 1장 소개서 PDF</a>
+    <div class="sm" id="eNote">정상가 기준 8 ~ 10만원 · 1영업일</div>
     <button type="button" class="btn" id="eGo" style="width:100%;justify-content:center;margin-top:18px">이 조건으로 견적 요청 →</button>
     <p class="fine">계산 결과는 참고용입니다. 도면과 구매품 형번을 확인한 뒤 확정 금액과 납기를 당일 회신합니다.</p>
-    <div class="exs"><b class="mono">계산 예시</b><span>브래킷 1개 · 도면 2장 · 단순 → 오픈가 약 4~5만원</span><span>그리퍼 유닛 · 가공품 8개 + 구매품 4종 → 약 19~24만원</span><span>픽앤플레이스 장비 · 부품 70종 → 약 114~143만원</span></div>
+    <div class="exs"><b class="mono ko">계산 예시</b><span>브래킷 1개 · 도면 2장 · 단순 → 오픈가 약 4~5만원</span><span>그리퍼 유닛 · 가공품 8개 + 구매품 4종 → 약 19~24만원</span><span>픽앤플레이스 장비 · 부품 70종 → 약 114~143만원</span></div>
    </div>
   </div>
  </div>
 </section>
 
+<section id="mech">
+ <div class="wrap mech">
+  <div class="mv rv">
+   <video id="gearv" muted playsinline loop preload="none" poster="mech/poster.webp"></video>
+   <div class="mtag mono ko">SECTION A–A · 실시간 기어비 그대로 회전</div>
+   <div class="mleg mono ko"><span><i style="background:#9e4d12"></i>단면 (고정부)</span><span><i style="background:#c9ced6"></i>태양·유성기어</span><span><i style="background:#1d5aa0"></i>캐리어 (출력)</span></div>
+  </div>
+  <div class="mt rv">
+   
+   <h2>치형까지<br>계산해서 그립니다.</h2>
+   <p class="sub">인벌류트 치형을 직접 계산해 모델링한 1단 유성기어 감속기입니다. 링기어는 하우징에 고정, 태양기어로 입력, 캐리어로 출력합니다. 영상 속 기어도 실제 기어비대로 돌아갑니다.</p>
+   <dl class="spec mono ko">
+    <dt>모듈 · 압력각</dt><dd>m 1.5 · α 20°</dd>
+    <dt>잇수</dt><dd>Zs 12 · Zp 18 ×3 · Zr 48 <small>(태양기어 12잇수는 표준 치형이면 언더컷이 생기는 잇수라, 제작 시 +0.3 전위를 줍니다)</small></dd>
+    <dt>감속비</dt><dd>i = 1 + Zr/Zs = <b>5.0</b></dd>
+    <dt>중심거리</dt><dd>a = m(Zs+Zp)/2 = 22.5 mm</dd>
+    <dt>동축 조건</dt><dd>Zr = Zs + 2Zp → 48 = 12 + 36 <em>OK</em></dd>
+    <dt>조립 조건</dt><dd>(Zs+Zr)/N = 60/3 = 20 <em>정수 OK</em></dd>
+    <dt>베어링</dt><dd>입력 6001 · 출력 6003 · 유성 니들 HK1012</dd>
+   </dl>
+   <div class="calc">
+    <div class="ch mono ko">200W 서보에 물리면? <small>(앞 장비의 X축 모터 기준)</small></div>
+    <label class="mono ko">입력 회전수 <b id="cN">3000</b> rpm<input type="range" id="cIn" min="300" max="3000" step="100" value="3000"></label>
+    <div class="cg">
+     <div><small>출력 회전수</small><b id="oN">600</b><u>rpm</u></div>
+     <div><small>출력 토크 (η 0.97)</small><b id="oT">3.10</b><u>N·m</u></div>
+     <div><small>유성기어 자전 (캐리어 기준)</small><b id="oP">1600</b><u>rpm</u></div>
+     <div><small>태양기어 피치원 속도</small><b id="oV">2.83</b><u>m/s</u></div>
+    </div>
+    <p class="fine">입력 토크는 200W급 서보 정격 0.64 N·m 기준이고, 모터 축은 커플링으로 φ12 입력축에 잇는다고 봤습니다. 계산식은 그대로 공개하고, 실제 설계에서는 치면 강도·수명 검토를 따로 합니다.</p>
+   </div>
+   <a class="btn g sm" href="mech/nanacad_planetary_i5.zip" download style="margin-top:18px">감속기 STEP 받기 · ZIP 2.9MB</a>
+  </div>
+ </div>
+</section>
+
+<section id="view3d">
+ <div class="wrap">
+  <div class="vhead rv"><div><h2>이미지 말고,<br>직접 돌려 보세요.</h2></div>
+   <p class="sub">위에서 받은 STEP 샘플과 같은 모델입니다. 드래그해서 돌리고, 분해하고, 부품을 눌러 이름을 확인해 보세요. 가지고 계신 STEP·STL 파일도 여기서 바로 열어 볼 수 있습니다.</p></div>
+  <div class="v3 rv" id="v3d">
+   <div class="vtabs mono ko" id="vTabs"><button data-k="planetary" class="on">유성기어 감속기</button><button data-k="gantry">갠트리 장비</button><button data-k="file">내 파일 열기 ↑</button></div>
+   <canvas id="v3dc"></canvas>
+   <button class="vgate" id="vGate" type="button">눌러서 3D 조작하기</button>
+   <div class="vdrop mono ko" id="vDrop">여기에 놓으면 이 브라우저 안에서만 열립니다</div>
+   <div class="vinfo" id="vInfo">부품을 누르면 이름이 보입니다</div>
+   <div class="vbar">
+    <label class="mono ko">분해<input type="range" id="vExp" min="0" max="100" value="0"></label>
+    <label class="mono ko vchk"><input type="checkbox" id="vSec" checked>단면 보기</label>
+    <button type="button" class="mono ko" id="vReset">처음 위치</button>
+   </div>
+   <div class="vstat mono ko" id="vStat">3D 뷰어 준비 중…</div>
+   <input type="file" id="vFile" accept=".step,.stp,.iges,.igs,.stl,.glb" hidden>
+  </div>
+  <p class="fine" id="vMsg">내 파일 열기: STEP·STP·IGES·STL·GLB를 지원합니다. 파일은 서버로 올라가지 않고 이 기기의 브라우저 안에서만 처리됩니다.</p>
+ </div>
+</section>
+
 <section id="secure">
  <div class="wrap">
-  <div class="head rv"><div class="eyebrow mono">SECURITY · 도면 보안</div><h2>도면은 맡기신 일에만 씁니다</h2></div>
+  <div class="head rv"><h2>도면은 맡기신 일에만 씁니다</h2></div>
   <div class="secg">
    <div class="sc rv"><b class="mono">NDA</b><h4>비밀유지계약 먼저</h4><p>요청하시면 작업 전에 NDA를 맺습니다. 귀사 양식으로도 가능합니다.</p></div>
    <div class="sc rv"><b class="mono">DELETE</b><h4>납품 후 자료 삭제</h4><p>받은 도면과 작업 파일은 납품 확정 후 30일 보관한 뒤 삭제합니다. 요청하시면 바로 지웁니다.</p></div>
@@ -653,9 +663,10 @@ summary{min-height:44px;align-items:center}
   <p class="fine rv" style="margin-top:18px">받지 않는 작업: 금형 설계 · 구조해석(FEA) · PCB 설계 · 건축·토목 설계</p>
  </div>
 </section>
+
 <section id="faq">
  <div class="wrap">
-  <div class="faqg"><div class="head rv" style="text-align:center"><div class="eyebrow mono">FAQ</div><h2>자주 묻는<br>질문</h2></div>
+  <div class="faqg"><div class="head rv" style="text-align:center"><h2>자주 묻는<br>질문</h2></div>
   <div class="faq rv">
    <details><summary>어떤 자료를 보내면 되나요?</summary><p>DWG, DXF, PDF 도면이 가장 좋습니다. 도면이 없으면 손 스케치, 사진, 실측 치수로도 작업할 수 있습니다. 구매품 형번을 알고 계시면 같이 알려 주세요.</p></details>
    <details><summary>납품 파일 형식은 무엇인가요?</summary><p>기본은 STEP(AP214)입니다. CATIA, SolidWorks, Inventor, Siemens NX, Creo, Fusion 360 등 대부분의 CAD에서 바로 열립니다. 출력용 STL이 필요하시면 함께 드립니다.</p></details>
@@ -666,7 +677,7 @@ summary{min-height:44px;align-items:center}
    <details><summary>도면이 외부로 나가지 않나요?</summary><p>받은 도면과 작업물은 의뢰하신 작업에만 씁니다. 허락 없이 포트폴리오나 다른 곳에 쓰지 않고, 필요하면 비밀유지계약(NDA)도 맺습니다.</p></details>
    <details><summary>수정은 어디까지 무료인가요?</summary><p>제가 도면과 다르게 만든 부분은 횟수 제한 없이 고쳐 드립니다. 치수나 구성이 바뀌는 사양 변경은 단품 1회, 유닛 2회까지 무료이고, 그 이상은 범위를 보고 따로 말씀드립니다.</p></details>
    <details><summary>도면에 없는 부분은 어떻게 하나요?</summary><p>확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 "확인 필요 목록"에 따로 표시해 납품합니다. 위 견본 PDF 2쪽이 그 예시입니다.</p></details>
-   <details><summary>세금계산서와 결제는 어떻게 하나요?</summary><p>발행 가능 여부와 결제 조건(계좌이체, 선금·잔금 비율)은 견적을 드릴 때 함께 안내드립니다.</p></details>
+   <details><summary>세금계산서와 결제는 어떻게 하나요?</summary><p>결제는 계좌이체입니다. 증빙 방식과 부가세 포함 여부, 선금·잔금 비율은 견적서에 함께 적어 드립니다.</p></details>
   </div>
  </div></div>
 </section>
@@ -674,14 +685,14 @@ summary{min-height:44px;align-items:center}
 <section id="contact" class="grid-bg">
  <div class="wrap ct">
   <div class="rv">
-   <div class="eyebrow mono">CONTACT</div>
+   
    <h2>도면 보내고<br>무료 견적 받기</h2>
-   <p class="sub">아래 내용을 남겨 주시면 자료를 보고 당일 금액과 납기를 회신드립니다. 17시 이후 접수는 다음 날 오전 11시까지 회신합니다.</p>
+   <p class="sub">아래 내용을 남겨 주시면 자료를 보고 당일 금액과 납기를 회신드립니다. 17시 이후 접수는 다음 영업일 오전 11시까지 회신합니다.</p>
    <div class="cinfo" style="margin-top:30px">
     <div><small>전화 · 문자</small><a class="tel" href="tel:01047976699"><b>010-4797-6699</b></a><small style="display:block;margin-top:4px">평일 9~18시 · 통화가 어려우면 문자로 남겨 주세요</small></div>
-    <div><small>카카오톡</small><button type="button" id="kkBtn" class="btn kakao sm" style="margin-top:8px">카카오톡으로 상담하기</button><small id="kkMsg" style="display:block;margin-top:6px;color:var(--cy)"></small></div>
+    <div><small>카카오톡</small><button type="button" id="kkBtn" class="btn kakao sm" style="margin-top:8px">카카오톡으로 상담하기</button></div>
     <div><small>소개서</small><a href="work/nanacad_intro.pdf" target="_blank" rel="noopener"><b>서비스 소개서 1장 (PDF) ↓</b></a></div>
-    <div><small>응답 시간</small><b>당일 회신 (17시 이후 접수는 다음 날 오전)</b></div>
+    <div><small>응답 시간</small><b>당일 회신 (17시 이후 접수는 다음 영업일 오전 11시까지)</b></div>
     <div><small>운영</small><b>NANACAD · 설계 엔지니어 김현우</b></div>
    </div>
   </div>
@@ -700,35 +711,31 @@ summary{min-height:44px;align-items:center}
     <label><input type="checkbox" value="제작용 2D 도면(협의)"><span>제작용 2D 도면 (협의)</span></label>
     <label><input type="checkbox" value="STL·렌더"><span>STL·렌더</span></label>
    </div></div>
-   <details class="more" id="more" open><summary>상세 조건 (선택)</summary>
-   <div class="fr"><div class="f"><label>희망 납기</label><select name="due"><option>협의 가능</option><option>긴급 (단품 당일 · 유닛 24시간)</option><option>1주 이내</option><option>2주 이내</option><option>한 달 이내</option></select></div><div class="f"><label>자료 형태</label><select name="src"><option>DWG / DXF</option><option>PDF 도면</option><option>스케치·사진</option><option>실물 (실측 필요)</option><option>기타</option></select></div></div>
-   <div class="fr"><div class="f"><label>용도</label><select name="use"><option>제작</option><option>설비 배치·검토</option><option>제안·발표</option><option>기타</option></select></div><div class="f"><label>세부 수준</label><select name="lvl"><option>주요 부품까지</option><option>외형만</option><option>볼트까지</option></select></div></div>
-   <div class="fr"><div class="f"><label>치수 기준</label><select name="dim"><option>도면 치수</option><option>실측값</option><option>사진 비율 추정</option></select></div><div class="f"><label>포트폴리오 사용</label><select name="pf"><option>불가 (정상가)</option><option>비공개로만 (정상가)</option><option>허용 (오픈가 적용)</option></select></div></div>
+   <details class="more" id="more"><summary>상세 조건 (선택)</summary>
+   <div class="fr"><div class="f"><label for="f-due">희망 납기</label><select id="f-due" name="due"><option>협의 가능</option><option>긴급 (단품 당일 · 유닛 24시간)</option><option>1주 이내</option><option>2주 이내</option><option>한 달 이내</option></select></div><div class="f"><label for="f-src">자료 형태</label><select id="f-src" name="src"><option>DWG / DXF</option><option>PDF 도면</option><option>스케치·사진</option><option>실물 (실측 필요)</option><option>기타</option></select></div></div>
+   <div class="fr"><div class="f"><label for="f-use">용도</label><select id="f-use" name="use"><option>제작</option><option>설비 배치·검토</option><option>제안·발표</option><option>기타</option></select></div><div class="f"><label for="f-lvl">세부 수준</label><select id="f-lvl" name="lvl"><option>주요 부품까지</option><option>외형만</option><option>볼트까지</option></select></div></div>
+   <div class="fr"><div class="f"><label for="f-dim">치수 기준</label><select id="f-dim" name="dim"><option>도면 치수</option><option>실측값</option><option>사진 비율 추정</option></select></div><div class="f"><label for="f-pf">포트폴리오 사용</label><select id="f-pf" name="pf"><option>공개 안 함 (정상가)</option><option>공개 허용 (오픈가 적용)</option></select></div></div>
    <div class="f"><label for="f-pn">구매품 형번</label><input id="f-pn" name="pn" placeholder="예) SMC MGPM20-50, THK HSR15 (모르면 비워 두셔도 됩니다)"></div>
    </details>
-   <div class="f"><label>작업 내용</label><textarea name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
-   <label class="agree"><input type="checkbox" id="qfAgree" required> 개인정보(성함·연락처) 수집·이용에 동의합니다 <small>견적 회신과 작업 진행에만 쓰고, 거래가 없으면 6개월 안에 삭제합니다.</small></label>
+   <div class="f"><label for="f-msg">작업 내용</label><textarea id="f-msg" name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
+   <label class="agree"><input type="checkbox" id="qfAgree" required><span>개인정보 수집·이용에 동의합니다 (필수)<small>수집 항목: 성함·연락처(필수), 회사명·이메일(선택) · 목적: 견적 회신과 작업 진행 · 보관: 거래가 없으면 6개월 안에 삭제합니다. 동의하지 않으셔도 되지만, 그 경우 견적 회신을 드릴 수 없습니다.</small></span></label>
    <button class="btn" id="qfBtn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
    <p class="fine" id="qfMsg">휴대폰에서는 문자 앱이 열리고 내용이 자동으로 채워집니다. 도면 사진은 문자나 카카오톡 채널(NANACAD)로 함께 보내 주세요.</p>
   </form>
  </div>
 </section>
 
+
 <footer><div class="wrap"><div>© 2026 NANACAD · 나나토피아 (NANATOPIA)</div><div>도면 한 장이면, 3D가 됩니다.</div></div><div class="wrap tm">MISUMI, meviy, Festo, SMC, THK, OMRON 등은 각 회사의 상표입니다. NANACAD는 해당 회사와 제휴 관계가 없습니다.</div></footer>
-<a href="#contact" class="btn fab" data-type="무료 샘플">첫 부품 무료 변환</a>
-<a href="tel:01047976699" class="tfab" aria-label="전화 걸기 (평일 9~18시)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+<div class="mbar" role="navigation" aria-label="빠른 연락"><a href="tel:01047976699" class="m1"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>전화</a><a href="https://pf.kakao.com/_QaaeX/chat" class="m2" target="_blank" rel="noopener">카톡 상담</a><a href="#contact" class="m3" data-type="무료 샘플">첫 부품 무료</a></div>
 <a href="https://pf.kakao.com/_QaaeX/chat" class="kfab" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span>카톡 상담</span></a>
 
 <script>
 const nav=document.getElementById('nav');
-const fab=document.querySelector('.fab');const hideFab=new Set();
-['real','contact','free'].forEach(id=>{const el=document.getElementById(id);new IntersectionObserver(es=>{es[0].isIntersecting?hideFab.add(id):hideFab.delete(id);upFab()},{threshold:0}).observe(el)});
-function upFab(){fab.classList.toggle('v',scrollY>innerHeight*.8&&!hideFab.size)}
-addEventListener('scroll',upFab,{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
-function qMode(){const free=document.querySelector('#types input[value="무료 샘플"]').checked;document.getElementById('more').open=!free;document.getElementById('qfBtn').textContent=free?'무료 샘플 신청 보내기 →':'견적 요청 보내기 →'}
-document.querySelectorAll('#types input').forEach(c=>c.addEventListener('change',qMode));
+function qMode(){const free=document.querySelector('#types input[value="무료 샘플"]').checked;if(free)document.getElementById('more').open=false;const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);document.getElementById('qfBtn').textContent=(free?'무료 샘플 신청':'견적 요청')+(mob?' 문자로 보내기 →':' 내용 복사하기 →')}
+document.querySelectorAll('#types input').forEach(c=>c.addEventListener('change',qMode));qMode();
 document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{
  document.querySelectorAll('#types input').forEach(c=>c.checked=c.value===a.dataset.type);qMode();
 }));
@@ -737,20 +744,15 @@ document.getElementById('qf').addEventListener('submit',async e=>{
  const t=[...document.querySelectorAll('#types input:checked')].map(c=>c.value).join(', ')||'-';
  const body=`[NANACAD 견적 요청]\n성함: ${d.get('name')}\n회사: ${d.get('company')||'-'}\n연락처: ${d.get('phone')}\n이메일: ${d.get('email')||'-'}\n작업: ${t}\n납기: ${d.get('due')}\n자료: ${d.get('src')}\n용도: ${d.get('use')}\n세부 수준: ${d.get('lvl')}\n치수 기준: ${d.get('dim')}\n구매품 형번: ${d.get('pn')||'-'}\n포트폴리오 사용: ${d.get('pf')}\n내용: ${d.get('msg')||'-'}`;
  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){location.href=`sms:${PHONE}${/iPhone|iPad/i.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;return}
- try{await navigator.clipboard.writeText(body)}catch(x){}
- document.getElementById('qfMsg').innerHTML='요청 내용이 복사됐어요. <b>010-4797-6699</b>로 문자 또는 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널</a>에 붙여넣어 보내 주세요.';
+ let ok=true;try{await navigator.clipboard.writeText(body)}catch(x){ok=false}
+ const qm=document.getElementById('qfMsg');
+ if(ok)qm.innerHTML='요청 내용이 복사됐습니다. <b>010-4797-6699</b>로 문자를 보내시거나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널</a>에 붙여넣어 보내 주세요.';
+ else{qm.innerHTML='자동 복사가 되지 않았습니다. 아래 내용을 복사해 <b>010-4797-6699</b> 문자나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 보내 주세요.';const ta=document.createElement('textarea');ta.value=body;ta.readOnly=true;ta.rows=8;ta.style.cssText='width:100%;margin-top:10px';qm.after(ta);ta.select()}
 });
 
-// ===== settings (대장 확인 후 입력) =====
-const KAKAO_URL = 'https://pf.kakao.com/_QaaeX/chat';
-const PRICES = {part:'4만원~<small> 오픈가</small><i class="np">2027년 2월부터 8만원~</i>', unit:'19만원~<small> 오픈가</small><i class="np">2027년 2월부터 35만원~</i>', line:'90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i>'}; // 예: '30,000원~'
+const KAKAO_URL='https://pf.kakao.com/_QaaeX/chat';
 const PHONE='01047976699';
-Object.entries(PRICES).forEach(([k,v])=>{if(v){const e=document.querySelector(`[data-price="${k}"]`);if(e)e.innerHTML=v}});
-const kk=document.getElementById('kkBtn');
-if(KAKAO_URL){kk.textContent='카카오톡으로 상담하기';kk.onclick=()=>open(KAKAO_URL,'_blank')}
-else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}catch(e){}
- document.getElementById('kkMsg').textContent='ID가 복사됐어요. 카카오톡 → 친구 추가 → ID로 추가에 붙여넣어 주세요.';
- if(/Android|iPhone|iPad/i.test(navigator.userAgent))setTimeout(()=>location.href='kakaotalk://launch',600)};
+document.getElementById('kkBtn').onclick=()=>open(KAKAO_URL,'_blank');
 // ===== planetary calculator + lazy video =====
 (function(){const Zs=12,Zp=18,Zr=48,i=1+Zr/Zs,T=0.64,eta=0.97,ds=1.5*Zs;
  const $=id=>document.getElementById(id),inp=$('cIn');if(!inp)return;
@@ -762,7 +764,9 @@ else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}cat
 })();
 // ===== lazy 3D viewer =====
 (function(){const s=document.getElementById('view3d');if(!s)return;let go=false;
- new IntersectionObserver(es=>{if(es[0].isIntersecting&&!go){go=true;import('./viewer/app.js').catch(()=>{document.getElementById('vStat').textContent='이 브라우저에서는 3D 뷰어를 열 수 없습니다.'})}},{rootMargin:'400px'}).observe(s);})();
+ const load=()=>{if(go)return;go=true;import('./viewer/app.js').catch(()=>{document.getElementById('vStat').textContent='이 브라우저에서는 3D 뷰어를 열 수 없습니다.'})};
+ if(matchMedia('(max-width:900px)').matches){const g=document.getElementById('vGate');g.textContent='눌러서 3D 불러오기 (약 1.6MB)';document.getElementById('vStat').textContent='데이터를 아끼려고 누르실 때 불러옵니다.';g.addEventListener('click',()=>{window.__v3dTap=true;g.textContent='불러오는 중…';load()},{once:true});return}
+ new IntersectionObserver(es=>{if(es[0].isIntersecting)load()},{rootMargin:'400px'}).observe(s);})();
 // ===== quick estimate =====
 (function(){const $=id=>document.getElementById(id);if(!$('est'))return;let P='part';
  const R={part:.5,unit:19/35,line:.6},W={part:'납기 1영업일',unit:'납기 3영업일',line:'납기 7~10영업일부터 · 견적 때 확정'};
@@ -771,7 +775,7 @@ else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}cat
   if(P==='part')n=8+Math.max(0,$('eS').value-2)*2+ +$('eD').value;
   else if(P==='unit')n=35+Math.max(0,$('eM').value-10)*3+Math.max(0,$('eB').value-5)*1;
   else n=150+Math.ceil(Math.max(0,$('eN').value-50)/10)*20;
-  n*=+$('eSrc').value; if($('eU').checked&&P!=='line')n*=1.3;
+  n*=+$('eSrc').value; const UOK=P==='part'||(P==='unit'&&$('eM').value<=10); if($('eU').checked&&UOK)n*=1.3;
   const o=$('eO').checked,v=o?n*R[P]:n,lo=r5(v),hi=r5(v*1.25);
   $('eOut').textContent=`${lo} ~ ${hi}만원`;const U=$('eU').checked;let w=W[P];if(P==='unit'){const x=Math.ceil(Math.max(0,$('eM').value-10)/10);w=`납기 ${3+x}영업일`}if(U&&P==='part')w='당일 납품 (12시 전 접수·자료 완비)';if(U&&P==='unit')w=$('eM').value>10?'긴급은 가공품 10개 이하만 가능':'24시간 납품 (형번·제조사 CAD 확정)';$('eNote').textContent=(o?`정상가 기준 ${r5(n)} ~ ${r5(n*1.25)}만원 · `:'정상가 · ')+w+(P==='line'&&U?' · 설비는 긴급 없음':'');
   ['eS','eM','eB','eN'].forEach(k=>$(k+'v').textContent=$(k).value);return{lo,hi,o}}
@@ -779,8 +783,8 @@ else kk.onclick=async()=>{try{await navigator.clipboard.writeText('raticeo')}cat
  document.querySelectorAll('#est input,#est select').forEach(e=>e.addEventListener('input',calc));calc();
  $('eGo').onclick=()=>{const c=calc(),name={part:'단품 부품',unit:'유닛 어셈블리',line:'설비 전체'}[P];
   document.querySelectorAll('#types input').forEach(x=>x.checked=x.value===name);if(typeof qMode==='function')qMode();
-  const pf=document.querySelector('select[name=pf]');if(pf)pf.selectedIndex=c.o?2:0;
-  if($('eU').checked){const d=document.querySelector('select[name=due]');if(d)d.selectedIndex=1}
+  const pf=document.querySelector('select[name=pf]');if(pf)pf.selectedIndex=c.o?1:0;
+  if($('eU').checked&&(P==='part'||(P==='unit'&&$('eM').value<=10))){const d=document.querySelector('select[name=due]');if(d)d.selectedIndex=1}
   if($('eSrc').value!=='1'){const s=document.querySelector('select[name=src]');if(s)s.selectedIndex=2}
   const m=document.querySelector('textarea[name=msg]');const det=P==='part'?`도면 ${$('eS').value}장, 난이도 ${$('eD').selectedOptions[0].text.split(' ')[0]}`:P==='unit'?`가공품 ${$('eM').value}개, 구매품 ${$('eB').value}종`:`부품 약 ${$('eN').value}종`;
   m.value=`[사이트 계산기] ${name} · ${det} · 예상 ${c.lo}~${c.hi}만원${c.o?' (오픈가)':''}\n`+m.value.replace(/^\[사이트 계산기\].*\n/,'');

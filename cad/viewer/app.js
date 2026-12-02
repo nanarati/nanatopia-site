@@ -66,7 +66,7 @@ async function loadModel(k) {
     const m = {}; j.forEach(p => m[p.n] = p); cache[k] = { scene: g.scene, meta: m };
   }
   setRoot(cache[k].scene, cache[k].meta, true);
-  ui.stat.textContent = k === 'planetary' ? '유성기어 감속기 · 부품 22개 · STEP 샘플과 같은 모델' : '갠트리 픽앤플레이스 · 솔리드 80개 · STEP 샘플과 같은 모델';
+  ui.stat.textContent = k === 'planetary' ? '유성기어 감속기 · 부품 22개 · STEP 샘플과 같은 모델' : '갠트리 픽앤플레이스 · 부품 66종 · 구매품은 단순 형상으로 바꾼 STEP 샘플과 같은 모델';
 }
 
 // ---------- picking ----------
@@ -104,7 +104,7 @@ async function openFile(f) {
     if (ext === 'stl') { const g = new STLLoader().parse(buf); g.computeVertexNormals(); obj.add(new THREE.Mesh(g, mat())); }
     else if (ext === 'glb' || ext === 'gltf') { obj = (await gl.parseAsync(buf, '')).scene; zUp = false; }
     else if (['step', 'stp', 'iges', 'igs'].includes(ext)) {
-      ui.msg.textContent = 'STEP 해석 엔진을 불러오는 중… (처음 한 번 약 2MB)';
+      ui.msg.textContent = 'STEP 해석 엔진을 불러오는 중… (처음 한 번 약 3~8MB, 와이파이를 권합니다)';
       const o = await getOcct(); const d = new Uint8Array(buf);
       const res = ext.startsWith('i') ? o.ReadIgesFile(d, null) : o.ReadStepFile(d, null);
       if (!res.success) throw new Error('read');
@@ -133,7 +133,8 @@ ui.tabs.forEach(b => b.addEventListener('click', () => b.dataset.k === 'file' ? 
 ui.exp.addEventListener('input', () => { applyExplode(); ctl.autoRotate = false; });
 ui.sec.addEventListener('change', applySection);
 ui.reset.addEventListener('click', () => { ui.exp.value = 0; applyExplode(); root && frame(root); });
-ui.gate.addEventListener('click', () => { ctl.enabled = true; ui.gate.hidden = true; cv.style.touchAction = 'none'; });
+const unlock = () => { ctl.enabled = true; ui.gate.hidden = true; cv.style.touchAction = 'none'; };
+if (window.__v3dTap) unlock(); else ui.gate.addEventListener('click', unlock);
 
 function size() { const w = box.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
