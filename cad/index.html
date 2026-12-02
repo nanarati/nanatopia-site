@@ -2,20 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==="nanarati.github.io")location.replace("https://nanatopia-site.pages.dev"+location.pathname.replace(/^\/nanatopia-site/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NANACAD · 2D 도면 3D 모델링 외주 | STEP 변환·설비 어셈블리</title>
 <meta name="description" content="2D 도면·스케치를 3D STEP으로 바꿔 드립니다. 단품 4만원부터(오픈가), 다음 영업일 납품, 유닛·설비는 간섭 검사표 제공. 첫 부품 1개는 무료로 변환해 드립니다.">
-<link rel="canonical" href="https://nanarati.github.io/nanatopia-site/cad/">
+<link rel="canonical" href="https://nanatopia-site.pages.dev/cad/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NANACAD">
-<meta property="og:url" content="https://nanarati.github.io/nanatopia-site/cad/">
+<meta property="og:url" content="https://nanatopia-site.pages.dev/cad/">
 <meta property="og:title" content="NANACAD · 2D 도면 3D 모델링 외주">
 <meta property="og:description" content="2D 도면 → 3D STEP 변환, 설비 어셈블리 모델링, 간섭 검사까지. 견적은 당일 회신, 단품은 다음 영업일에 STEP으로 드립니다.">
-<meta property="og:image" content="https://nanarati.github.io/nanatopia-site/cad/work/og.jpg">
+<meta property="og:image" content="https://nanatopia-site.pages.dev/cad/work/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면·스케치를 3D STEP 모델로 바꾸는 CAD 3D 모델링 외주","url":"https://nanarati.github.io/nanatopia-site/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanarati.github.io/nanatopia-site/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면·스케치를 3D STEP 모델로 바꾸는 CAD 3D 모델링 외주","url":"https://nanatopia-site.pages.dev/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanatopia-site.pages.dev/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=%EA%B9%80%ED%98%84%EC%9A%B0">
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./viewer/lib/three.module.min.js","three/addons/":"./viewer/lib/addons/"}}</script>
@@ -370,6 +371,7 @@ summary{min-height:44px;align-items:center}
 .rv.on{opacity:1;transform:none}
 .kfab{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;background:#fee500;color:#191600;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.kfab:hover{box-shadow:0 10px 30px rgba(254,229,0,.35)}
 .mbar{display:none}
+.pcguide{margin-top:10px;text-align:center}@media(max-width:900px){.pcguide{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
 @media(max-width:900px){.kfab{display:none}.mbar{position:fixed;left:0;right:0;bottom:0;z-index:62;display:grid;grid-template-columns:1fr 1fr 1.2fr;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#07101e;border-top:1px solid rgba(120,200,255,.18)}.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:#e6eef6}.mbar .m1{color:#5ee08a}.mbar .m2{background:#fee500;color:#191600}.mbar .m3{background:var(--cy);color:#04121f}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(max-width:900px){
@@ -397,7 +399,7 @@ summary{min-height:44px;align-items:center}
 <body>
 <nav id="nav" class="s"><div class="wrap">
  <a href="#top" class="logo"><i></i><span>NANA<b>CAD</b></span></a>
- <div class="nl"><a href="#svc">서비스</a><a href="#why">품질 관리</a><a href="#proc">작업 과정</a><a href="#price">가격</a><a href="#parts">구매품</a><a href="#faq">FAQ</a></div>
+ <div class="nl"><a href="#svc">서비스</a><a href="#work">작업 샘플</a><a href="#why">품질 관리</a><a href="#proc">작업 과정</a><a href="#price">가격</a><a href="#parts">구매품</a><a href="#faq">FAQ</a></div>
  <a href="#contact" class="btn sm" data-type="무료 샘플">첫 부품 무료</a>
 </div></nav>
 
@@ -440,7 +442,7 @@ summary{min-height:44px;align-items:center}
   <div class="phase2" id="ph2"><div class="wrap">
    
    <h2>부품 66종,<br>정적 간섭 0건.</h2>
-   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 부품끼리 겹치는 곳(간섭)이 있는지 모든 조합을 자동으로 검사했습니다(형상 74개, 2,701쌍). 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
+   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 부품끼리 겹치는 곳(간섭)이 있는지 모든 조합을 자동으로 검사했습니다. 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
    <div class="qa mono ko"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
   </div></div>
   <div id="labels"></div>
@@ -451,7 +453,7 @@ summary{min-height:44px;align-items:center}
  <div class="wrap">
   <div class="head rv"><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
   <div class="works" id="works"></div>
-  <p class="fine">3D 탭 이미지 속 구매품은 제조사 CAD로 조립한 모습입니다. 내려받는 샘플 STEP·검사표 PDF와 아래 3D 뷰어는 제조사 CAD 재배포 조건 때문에 구매품을 단순 형상으로 바꾼 판이라 검사 숫자도 다릅니다(공개판 솔리드 80개·3,160쌍, 이미지판 형상 74개·2,701쌍, 둘 다 간섭 0건). 실제 납품 파일에는 각 제조사 이용 조건이 허용하는 범위에서 제조사 CAD를 넣습니다.</p>
+  <p class="fine">이미지 속 구매품은 제조사 CAD로 조립한 모습입니다. 내려받는 STEP·검사표·3D 뷰어는 제조사 CAD 재배포 조건 때문에 구매품을 단순 형상으로 바꾼 공개판이라 검사 숫자가 조금 다르고, 둘 다 간섭은 0건입니다.</p>
  </div>
 </section>
 
@@ -517,7 +519,7 @@ summary{min-height:44px;align-items:center}
    
    <h2>도면은<br>제가 직접 봅니다.</h2>
    <div class="me-name"><b>김현우</b><span>NANACAD 설계 엔지니어</span></div>
-   <div class="tools mono ko"><span class="t1">작업 툴 · CATIA</span><span>납품은 STEP(AP214/AP242) · SolidWorks · Inventor · NX · Creo · Fusion 360에서 열립니다</span></div>
+   <div class="tools mono ko"><span>STEP(AP214/AP242)으로 납품 · CATIA · SolidWorks · Inventor · NX · Creo · Fusion 360에서 열립니다</span></div>
    <p class="sub">보내주신 도면은 해석부터 모델링, 검사, 납품까지 제가 처음부터 끝까지 맡습니다. 확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 목록으로 표시해 드립니다.</p>
    <ul class="ck">
     <li><b>한 사람이 끝까지</b> — 중간에 담당자가 바뀌지 않습니다</li>
@@ -720,6 +722,7 @@ summary{min-height:44px;align-items:center}
    <div class="f"><label for="f-msg">작업 내용</label><textarea id="f-msg" name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
    <label class="agree"><input type="checkbox" id="qfAgree" required><span>개인정보 수집·이용에 동의합니다 (필수)<small>수집 항목: 성함·연락처(필수), 회사명·이메일(선택) · 목적: 견적 회신과 작업 진행 · 보관: 거래가 없으면 6개월 안에 삭제합니다. 동의하지 않으셔도 되지만, 그 경우 견적 회신을 드릴 수 없습니다.</small></span></label>
    <button class="btn" id="qfBtn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
+   <p class="fine pcguide">PC에서는 요청 내용이 복사됩니다. 복사한 내용을 <b>010-4797-6699</b> 문자나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널 상담</a>에 붙여 넣어 보내 주세요.</p>
    <p class="fine" id="qfMsg">휴대폰에서는 문자 앱이 열리고 내용이 자동으로 채워집니다. 도면 사진은 문자나 카카오톡 채널(NANACAD)로 함께 보내 주세요.</p>
   </form>
  </div>
@@ -764,7 +767,7 @@ document.getElementById('kkBtn').onclick=()=>open(KAKAO_URL,'_blank');
 })();
 // ===== lazy 3D viewer =====
 (function(){const s=document.getElementById('view3d');if(!s)return;let go=false;
- const load=()=>{if(go)return;go=true;import('./viewer/app.js').catch(()=>{document.getElementById('vStat').textContent='이 브라우저에서는 3D 뷰어를 열 수 없습니다.'})};
+ const load=()=>{if(go)return;go=true;import('./viewer/app.js').catch(()=>{const b=document.getElementById('v3d');b.querySelectorAll('canvas,.vgate,.vbar,.vtabs,.vinfo,.vdrop').forEach(e=>e.style.display='none');const im=new Image();im.src='work/machine_3d.webp';im.alt='갠트리 장비 렌더 이미지';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';b.prepend(im);document.getElementById('vStat').textContent='이 PC에서는 3D 뷰어를 열 수 없어 렌더 이미지로 대신 보여 드립니다. 위 샘플의 STEP 파일을 받아 쓰시는 CAD에서 열어 보실 수 있습니다.'})};
  if(matchMedia('(max-width:900px)').matches){const g=document.getElementById('vGate');g.textContent='눌러서 3D 불러오기 (약 1.6MB)';document.getElementById('vStat').textContent='데이터를 아끼려고 누르실 때 불러옵니다.';g.addEventListener('click',()=>{window.__v3dTap=true;g.textContent='불러오는 중…';load()},{once:true});return}
  new IntersectionObserver(es=>{if(es[0].isIntersecting)load()},{rootMargin:'400px'}).observe(s);})();
 // ===== quick estimate =====
@@ -816,7 +819,7 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
  function geo(){const iw=A.naturalWidth,ih=A.naturalHeight;let s,ox,oy;
   if(mob){s=Math.max(W/iw*1.55,(H*.6)/ih);ox=W/2-.64*iw*s;oy=Math.max(40,H*.05)}
-  else{s=Math.max(W/iw,H/ih)*1.12;ox=W-iw*s*.95;oy=(H-ih*s)/2+H*.02}
+  else{s=Math.max(W/iw,H/ih)*1.08;ox=W-iw*s*.87;oy=(H-ih*s)/2+H*.02}
   return{s,ox,oy,w:iw*s,h:ih*s}}
  function tick(t){requestAnimationFrame(tick);if(!vis)return;
   const g=geo(),k=Math.min(1,(t-start)/1600);
