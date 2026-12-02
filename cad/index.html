@@ -424,7 +424,7 @@ summary{min-height:44px;align-items:center}
    <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono ko">어셈블리 · BOM 요청 시</div></div>
    <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono ko">형번 확인</div></div>
    <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono ko">스케치 · 사진 · 실측</div></div>
-   <div class="row rv"><div class="rn mono">05</div><h3>제작용 2D 도면</h3><p>3D 모델에서 가공·조립용 2D 도면이 필요하시면 범위와 표기 기준을 먼저 맞춘 뒤 진행합니다.</p><div class="rt mono ko">별도 협의</div></div>
+   <div class="row rv"><div class="rn mono">05</div><h3>3D → 가공용 부품도</h3><p>받은 STEP이나 제가 만든 3D로 가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다. 품번당 오픈가 2만원부터입니다.</p><div class="rt mono">STEP → PDF · DWG · DXF</div></div>
    <div class="row rv"><div class="rn mono">06</div><h3>3D 프린팅·렌더·뷰어</h3><p>출력용 STL, 제안서용 렌더 이미지, 설치 없이 브라우저로 열어 돌려보는 3D 뷰어 파일(HTML)까지.</p><div class="rt mono">STL · PNG · HTML</div></div>
   </div>
  </div>
@@ -540,7 +540,7 @@ summary{min-height:44px;align-items:center}
   <div class="price">
    <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">4만원~<small> 오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
    <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">19만원~<small> 오픈가</small><i class="np">2027년 2월부터 35만원~</i></div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 정상가 3만원 (오픈가는 같은 비율로 낮아집니다)</div><ul><li>어셈블리 3D STEP</li><li>구매품 5종까지 제조사 CAD 반영</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
-   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i></div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 정상가 20만원 (오픈가는 같은 비율로 낮아집니다) · 일정은 견적 때 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · 구매품 제조사 CAD 반영</li><li>전체 자동 검사</li><li>제작용 2D 도면 별도 협의</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
+   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i></div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 정상가 20만원 (오픈가는 같은 비율로 낮아집니다) · 일정은 견적 때 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · 구매품 제조사 CAD 반영</li><li>전체 자동 검사</li><li>가공용 부품도 품번당 +1만원~</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
   </div>
   <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 긴급(+30%): 단품 당일 · 유닛 24시간, 하루 1건 · 단품은 12시 전 접수와 자료 완비, 유닛은 가공품 10개 이하일 때만 · 부가세 포함 여부는 견적서에 함께 적어 드립니다 · 정확한 금액은 자료와 형번 확인 후 당일 회신합니다 · 건축 설계는 하지 않습니다</p>
   <div class="cmpw rv"><table class="cmp">
@@ -568,6 +568,16 @@ summary{min-height:44px;align-items:center}
     <div class="pc rv"><div class="when">쓰던 부품이 <b>단종됐거나 납기가 너무 길</b> 때</div><h3>단종품 대체 + 브래킷 수정</h3><p class="who">기존 형번을 기준으로 대체 후보 2~3개를 스트로크, 취부 피치, 포트 위치로 비교해 드립니다. 고르신 부품에 맞춰 브래킷과 어댑터 플레이트를 새로 모델링합니다.</p><div class="amt">9만원~<small>오픈가</small><i class="np">2027년 2월부터 18만원~</i></div><div class="ds">대체 1건 + 브래킷 1~2개 · 2~3영업일<br>유닛 단위 교체는 유닛 어셈블리 가격으로</div><ul><li>대체 후보 비교표 (검토안)</li><li>선택하신 부품 CAD 반영</li><li>어댑터 · 브래킷 3D STEP</li><li>간섭 검사</li></ul><a href="#contact" class="btn g" data-type="단종품 대체">견적 받기</a></div>
    </div>
    <div class="rule rv"><b>미리 알려 드립니다.</b> 부품 구매나 발주 대행은 하지 않습니다. 형번은 고객님이 정하신 것 또는 제가 드린 검토안 중 고객님이 확정하신 것으로 진행하며, 최종 사양과 적합성 판단은 고객님 몫입니다. 제조사 CAD는 각 제조사 이용 조건이 허용하는 범위에서 납품 어셈블리 안에서만 쓰고, 따로 배포하지 않습니다. 원하시면 고객님 계정으로 받은 원본 CAD를 주셔도 됩니다.</div>
+  </div>
+
+  <div class="addon" id="dwg">
+   <div class="head rv"><h2>3D는 있는데 가공업체에 넘길 도면이 없을 때</h2><p class="sub" style="margin:0 auto">받은 STEP으로 가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다. 품번 1개, A3 1장 기준입니다.</p></div>
+   <div class="price">
+    <div class="pc rv"><div class="when">각형·구멍 위주의 <b>단순한 부품</b></div><h3>부품도 · 단순</h3><p class="who">플레이트, 블록, 스페이서처럼 외형과 구멍 위치가 주된 부품입니다.</p><div class="amt">2만원<small>오픈가</small><i class="np">2027년 2월부터 4만원</i></div><div class="ds">품번 1개 · A3 1장<br>1~5품번 1~2영업일 · 10품번 3영업일</div><ul><li>3면도 · 가공 치수</li><li>탭 · 관통홀 표기</li><li>일반공차 (KS B ISO 2768-m 등)</li><li>재질 · 표면처리 · 열처리 기입</li></ul><a href="#contact" class="btn g" data-type="가공용 부품도">견적 받기</a></div>
+    <div class="pc hot rv"><div class="when">포켓·단차가 있어 <b>단면이 필요한</b> 부품</div><h3>부품도 · 보통</h3><p class="who">포켓, 카운터보어, 단차가 있어 단면도 1~2개로 보여 줘야 하는 부품입니다.</p><div class="amt">3만원<small>오픈가</small><i class="np">2027년 2월부터 6만원</i></div><div class="ds">품번 1개 · A3 1장 · 단면 1~2개<br>3D를 같이 맡기시면 품번당 1만원~</div><ul><li>보조 · 단면도 포함</li><li>검토용 PDF 먼저 확인</li><li>확정 후 DWG · DXF 납품</li><li>고객 표제란 양식 적용</li></ul><a href="#contact" class="btn" data-type="가공용 부품도">견적 받기</a></div>
+    <div class="pc rv"><div class="when">시트 2장 이상, <b>홀 패턴이 많은</b> 부품</div><h3>부품도 · 복잡</h3><p class="who">하우징, 베이스 플레이트처럼 면이 많고 구멍 패턴이 많은 부품입니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">시트 2장 이상 · 견적 때 확정<br>같은 장비 10품번 이상은 묶음가 · 10품번마다 +1영업일</div><ul><li>상세도 · 단면도 여러 개</li><li>기능 치수 · 기준면 확인</li><li>검토용 PDF → DWG · DXF</li><li>설계 오류 의심 부분 표시</li></ul><a href="#contact" class="btn g" data-type="가공용 부품도">견적 받기</a></div>
+   </div>
+   <div class="rule rv"><b>미리 알려 드립니다.</b> 도면은 받은 3D 형상 그대로 그립니다. 설계 오류로 보이는 부분은 표시해서 알려 드리지만 임의로 고치지 않으며, 최종 사양과 공차 판단은 고객님 몫입니다. 끼워맞춤 공차, 기하공차(GD&amp;T), 용접도, 조립도·BOM, 판금 전개도는 별도 협의입니다. 3D는 STEP · IGES · Parasolid로 보내 주시고, 재질 · 표면처리 · 수량을 같이 알려 주세요.</div>
   </div>
 
   <div class="calc2 rv" id="est">
@@ -710,7 +720,7 @@ summary{min-height:44px;align-items:center}
     <label><input type="checkbox" value="구매품 CAD·BOM"><span>구매품 CAD·BOM</span></label>
     <label><input type="checkbox" value="meviy용 3D 변환"><span>meviy용 3D 변환</span></label>
     <label><input type="checkbox" value="단종품 대체"><span>단종품 대체</span></label>
-    <label><input type="checkbox" value="제작용 2D 도면(협의)"><span>제작용 2D 도면 (협의)</span></label>
+    <label><input type="checkbox" value="가공용 부품도"><span>가공용 부품도</span></label>
     <label><input type="checkbox" value="STL·렌더"><span>STL·렌더</span></label>
    </div></div>
    <details class="more" id="more"><summary>상세 조건 (선택)</summary>
