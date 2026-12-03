@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <script>if(location.hostname==="nanarati.github.io")location.replace("https://nanatopia-site.pages.dev"+location.pathname.replace(/^\/nanatopia-site/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NANACAD · 2D 도면 3D 모델링 외주 | STEP 변환·설비 어셈블리</title>
-<meta name="description" content="2D 도면·스케치를 3D STEP으로 바꿔 드립니다. 단품 4만원부터(오픈가), 다음 영업일 납품, 유닛·설비는 간섭 검사표 제공. 첫 부품 1개는 무료로 변환해 드립니다.">
-<link rel="canonical" href="https://nanatopia-site.pages.dev/cad/">
-<link rel="icon" type="image/png" href="favicon.png">
+<title>NANACAD · 2D↔3D CAD 외주 | 도면→STEP 모델링 · 3D→제작 도면</title>
+<meta name="description" content="2D 도면은 3D STEP 모델로, 3D 모델은 2D 제작 도면(DWG·PDF)으로 바꿔 드립니다. 단품 4만원부터(오픈가), 다음 영업일 납품, 유닛·설비는 간섭 검사표 제공. 첫 부품 1개는 무료로 변환해 드립니다.">
+<link rel="canonical" href="https://nanacad.com/cad/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NANACAD">
-<meta property="og:url" content="https://nanatopia-site.pages.dev/cad/">
-<meta property="og:title" content="NANACAD · 2D 도면 3D 모델링 외주">
-<meta property="og:description" content="2D 도면 → 3D STEP 변환, 설비 어셈블리 모델링, 간섭 검사까지. 견적은 당일 회신, 단품은 다음 영업일에 STEP으로 드립니다.">
-<meta property="og:image" content="https://nanatopia-site.pages.dev/cad/work/og.jpg">
+<meta property="og:url" content="https://nanacad.com/cad/">
+<meta property="og:title" content="NANACAD · 2D↔3D CAD 외주">
+<meta property="og:description" content="2D 도면 → 3D STEP, 3D 모델 → 2D 제작 도면(DWG·PDF), 설비 어셈블리와 간섭 검사까지. 견적은 당일 회신, 단품은 다음 영업일에 STEP으로 드립니다.">
+<meta property="og:image" content="https://nanacad.com/cad/work/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면·스케치를 3D STEP 모델로 바꾸는 CAD 3D 모델링 외주","url":"https://nanatopia-site.pages.dev/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanatopia-site.pages.dev/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면을 3D STEP 모델로, 3D 모델을 2D 제작 도면(DWG·PDF)으로 바꾸는 CAD 외주","url":"https://nanacad.com/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanacad.com/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=%EA%B9%80%ED%98%84%EC%9A%B0">
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./viewer/lib/three.module.min.js","three/addons/":"./viewer/lib/addons/"}}</script>
@@ -35,8 +36,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,bor
 nav.s{background:rgba(6,13,26,.86);backdrop-filter:blur(12px);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:800;font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.logo i{width:22px;height:22px;border:2px solid var(--cy);display:inline-block;position:relative;transform:rotate(45deg)}
-.logo i:after{content:"";position:absolute;inset:4px;background:var(--cy)}
+.logo img{height:26px;width:auto;display:block}
 .logo b{color:var(--cy)}
 .nl{display:flex;gap:28px;font-size:15px;color:var(--mu)}
 .nl a:hover{color:var(--tx)}
@@ -398,7 +398,7 @@ summary{min-height:44px;align-items:center}
 </head>
 <body>
 <nav id="nav" class="s"><div class="wrap">
- <a href="#top" class="logo"><i></i><span>NANA<b>CAD</b></span></a>
+ <a href="#top" class="logo"><img src="logo/nanacad-wordmark.svg" alt="NANACAD" width="166" height="26"></a>
  <div class="nl"><a href="#svc">서비스</a><a href="#work">작업 샘플</a><a href="#why">품질 관리</a><a href="#proc">작업 과정</a><a href="#price">가격</a><a href="#parts">구매품</a><a href="#faq">FAQ</a><a href="studio/">STEP 열기</a></div>
  <a href="#contact" class="btn sm" data-type="무료 샘플">첫 부품 무료</a>
 </div></nav>
@@ -407,12 +407,12 @@ summary{min-height:44px;align-items:center}
   <canvas id="xr"></canvas>
   <div class="shade"></div>
   <div class="hero-txt" id="htxt"><div class="wrap">
-   <div class="tag">CAD 3D 모델링 외주</div>
+   <div class="tag">2D ↔ 3D CAD 외주</div>
    <h1>도면 한 장이면,<br><em>3D가 됩니다.</em></h1>
-   <p class="lead">2D 도면·스케치·실측 자료를 3D STEP 모델로 바꿔 드립니다. 사진만 있는 부분은 추정 치수로 따로 표시합니다. 설비·지그·기계 부품 모델링 전문입니다.</p>
+   <p class="lead">2D 도면·스케치·실측 자료는 3D STEP 모델로, 3D 모델은 가공용 2D 제작 도면(DWG·PDF)으로 바꿔 드립니다. 사진만 있는 부분은 추정 치수로 따로 표시합니다. 설비·지그·기계 부품 모델링 전문입니다.</p>
    <p class="fast">단품은 <b>다음 영업일</b>, 유닛은 <b>3영업일</b> 안에 STEP으로 드립니다. 제 사정으로 늦어지면 하루 10%씩, 최대 30%까지 깎아 드립니다.</p>
    <div class="cta"><a href="#contact" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
-   <div class="chips mono ko"><span>견적 당일 회신</span><span>정적 간섭 검사</span><span>STEP AP214</span><span>NDA 가능</span></div>
+   <div class="chips mono ko"><span>견적 당일 회신</span><span>정적 간섭 검사</span><span>STEP · DWG · PDF</span><span>NDA 가능</span></div>
   </div></div>
   <div class="cue mono ko" id="cue"><span></span>SCROLL</div>
 </header>
