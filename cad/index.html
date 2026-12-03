@@ -179,7 +179,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .pr h4{font-size:17px;margin-bottom:6px}
 .pr p{font-size:14px;color:var(--mu)}
 /* price */
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(min-width:901px){.price.p2{grid-template-columns:repeat(2,1fr)}}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 28px;display:flex;flex-direction:column}
 .pc.hot{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 20px 60px rgba(63,224,255,.12);position:relative}
 .pc.hot:before{content:"직접 비교해 보세요";display:none;position:absolute;top:-12px;left:28px;background:var(--cy);color:#04121f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
@@ -425,7 +425,7 @@ summary{min-height:44px;align-items:center}
    <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono ko">형번 확인</div></div>
    <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono ko">스케치 · 사진 · 실측</div></div>
    <div class="row rv"><div class="rn mono">05</div><h3>3D → 가공용 부품도</h3><p>받은 STEP이나 제가 만든 3D로 가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다. 품번당 오픈가 2만원부터입니다.</p><div class="rt mono">STEP → PDF · DWG · DXF</div></div>
-   <div class="row rv"><div class="rn mono">06</div><h3>3D 프린팅·렌더·뷰어</h3><p>출력용 STL, 제안서용 렌더 이미지, 설치 없이 브라우저로 열어 돌려보는 3D 뷰어 파일(HTML)까지.</p><div class="rt mono">STL · PNG · HTML</div></div>
+   <div class="row rv"><div class="rn mono">06</div><h3>렌더 · 영상 · 프레임 · 출원 도면</h3><p>제품 렌더링, 분해·작동 영상, 알루미늄 프로파일 프레임 도면, 특허·디자인 출원용 6면도까지 3D에서 이어서 만듭니다. 출력용 STL은 +1만원입니다.</p><div class="rt mono ko">렌더 5만원~ · 영상 15만원~</div></div>
   </div>
  </div>
 </section>
@@ -580,6 +580,17 @@ summary{min-height:44px;align-items:center}
    <div class="rule rv"><b>미리 알려 드립니다.</b> 도면은 받은 3D 형상 그대로 그립니다. 설계 오류로 보이는 부분은 표시해서 알려 드리지만 임의로 고치지 않으며, 최종 사양과 공차 판단은 고객님 몫입니다. 끼워맞춤 공차, 기하공차(GD&amp;T), 용접도, 조립도·BOM, 판금 전개도는 별도 협의입니다. 3D는 STEP · IGES · Parasolid로 보내 주시고, 재질 · 표면처리 · 수량을 같이 알려 주세요.</div>
   </div>
 
+  <div class="addon" id="extra">
+   <div class="head rv"><h2>3D가 있으면 이런 것도 만들어 드립니다</h2><p class="sub" style="margin:0 auto">제가 만든 3D나 고객님이 가진 STEP을 그대로 써서, 프레임 도면 · 영업용 영상 · 제품 이미지 · 출원용 도면까지 이어서 맡기실 수 있습니다.</p></div>
+   <div class="price p2">
+    <div class="pc rv"><div class="when">설비 프레임을 <b>알루미늄 프로파일</b>로 짤 때</div><h3>프로파일 프레임 도면 + 절단 리스트</h3><p class="who">프로파일 프레임을 3D로 조립하고, 가공처에 바로 넘길 절단 · 탭 리스트와 체결 부품 BOM을 엑셀로 정리합니다.</p><div class="amt">12만원~<small>오픈가</small><i class="np">2027년 2월부터 20만원~</i></div><div class="ds">부재 30개 이하 프레임 1식 · 3영업일<br>부재 10개 추가마다 정상가 5만원</div><ul><li>프레임 3D STEP · 조립도 PDF</li><li>절단 길이 · 탭 위치 리스트 (엑셀)</li><li>브래킷 · 볼트 · 너트 BOM</li><li>강도 · 처짐 검토는 포함하지 않습니다</li></ul><a href="#contact" class="btn g" data-type="프로파일 프레임">견적 받기</a></div>
+    <div class="pc hot rv"><div class="when">전시회나 영업 자료에 <b>내부 구조를 보여 주고</b> 싶을 때</div><h3>3D 분해 · 작동 영상</h3><p class="who">고객님 STEP으로 부품이 분해되고 다시 조립되는 장면, 실린더와 축이 움직이는 장면을 영상으로 만듭니다.</p><div class="amt">15만원~<small>오픈가</small><i class="np">2027년 2월부터 30만원~</i></div><div class="ds">30초 · 1080p 1편 · 5영업일<br>콘티 확인 후 제작 · 길이 추가 견적</div><ul><li>콘티 (장면 구성) 먼저 확인</li><li>분해 · 조립 · 작동 애니메이션</li><li>MP4 납품 · 수정 2회</li><li>자막 · 배경음은 협의</li></ul><a href="#contact" class="btn " data-type="분해·작동 영상">견적 받기</a></div>
+    <div class="pc rv"><div class="when">샘플 없이 <b>제품 이미지</b>가 먼저 필요할 때</div><h3>제품 렌더링</h3><p class="who">3D 데이터로 실사에 가까운 제품 이미지를 만듭니다. 카탈로그, 제안서, 상세페이지에 쓰실 수 있습니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">3컷 · 흰 배경 · 4K · 2영업일<br>1컷 추가 1.5만원 · 배경 합성은 협의</div><ul><li>재질 · 색상 지정 반영</li><li>각도 3컷</li><li>PNG 고해상도 납품</li><li>수정 2회</li></ul><a href="#contact" class="btn g" data-type="제품 렌더링">견적 받기</a></div>
+    <div class="pc rv"><div class="when">특허 · 디자인 출원에 <b>도면이 필요할</b> 때</div><h3>출원용 도면 (6면도 + 사시도)</h3><p class="who">3D에서 정면 · 배면 · 좌우 · 평면 · 저면도와 사시도를 흑백 선도로 뽑아 드립니다.</p><div class="amt">7만원~<small>오픈가</small><i class="np">2027년 2월부터 12만원~</i></div><div class="ds">3D 1건 기준 · 3영업일<br>3D가 없으면 모델링 비용 별도</div><ul><li>6면도 + 사시도</li><li>흑백 선도 PNG · PDF</li><li>출원 서식 크기 맞춤</li><li>출원서 · 청구항 작성은 하지 않습니다</li></ul><a href="#contact" class="btn g" data-type="출원용 도면">견적 받기</a></div>
+   </div>
+   <div class="rule rv"><b>미리 알려 드립니다.</b> 프레임은 고객님이 정한 사양대로 그리며 강도 계산은 하지 않습니다. 출원 여부와 권리 범위 판단은 변리사 몫이고, 저는 도면 작성까지만 합니다. 3D 프린팅용 STL은 모든 작업에 +1만원으로 함께 드립니다.</div>
+  </div>
+
   <div class="calc2 rv" id="est">
    <div class="ce-l">
     
@@ -721,7 +732,11 @@ summary{min-height:44px;align-items:center}
     <label><input type="checkbox" value="meviy용 3D 변환"><span>meviy용 3D 변환</span></label>
     <label><input type="checkbox" value="단종품 대체"><span>단종품 대체</span></label>
     <label><input type="checkbox" value="가공용 부품도"><span>가공용 부품도</span></label>
-    <label><input type="checkbox" value="STL·렌더"><span>STL·렌더</span></label>
+    <label><input type="checkbox" value="프로파일 프레임"><span>프로파일 프레임</span></label>
+    <label><input type="checkbox" value="분해·작동 영상"><span>분해·작동 영상</span></label>
+    <label><input type="checkbox" value="제품 렌더링"><span>제품 렌더링</span></label>
+    <label><input type="checkbox" value="출원용 도면"><span>출원용 도면</span></label>
+    <label><input type="checkbox" value="STL 변환"><span>STL 변환</span></label>
    </div></div>
    <details class="more" id="more"><summary>상세 조건 (선택)</summary>
    <div class="fr"><div class="f"><label for="f-due">희망 납기</label><select id="f-due" name="due"><option>협의 가능</option><option>긴급 (단품 당일 · 유닛 24시간)</option><option>1주 이내</option><option>2주 이내</option><option>한 달 이내</option></select></div><div class="f"><label for="f-src">자료 형태</label><select id="f-src" name="src"><option>DWG / DXF</option><option>PDF 도면</option><option>스케치·사진</option><option>실물 (실측 필요)</option><option>기타</option></select></div></div>
