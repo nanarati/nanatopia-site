@@ -179,7 +179,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing
 .pr h4{font-size:17px;margin-bottom:6px}
 .pr p{font-size:14px;color:var(--mu)}
 /* price */
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(min-width:901px){.price.p2{grid-template-columns:repeat(2,1fr)}}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.xs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.xs figure{margin:0}.xs img,.xs video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1424}.xs .xv{grid-column:1/-1;width:100%;max-width:820px;justify-self:center}.xs .xv video{aspect-ratio:16/9}.xs img{height:auto!important;aspect-ratio:4/3}.xs figcaption{font-size:13px;color:var(--mu,#8a97ab);margin-top:6px}.xsn{grid-column:1/-1;font-size:13px;color:var(--mu,#8a97ab);margin:4px 0 0}@media(max-width:900px){.xs{grid-template-columns:1fr}}@media(min-width:901px){.price.p2{grid-template-columns:repeat(2,1fr)}}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 28px;display:flex;flex-direction:column}
 .pc.hot{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 20px 60px rgba(63,224,255,.12);position:relative}
 .pc.hot:before{content:"직접 비교해 보세요";display:none;position:absolute;top:-12px;left:28px;background:var(--cy);color:#04121f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
@@ -589,6 +589,13 @@ summary{min-height:44px;align-items:center}
     <div class="pc rv"><div class="when">특허 · 디자인 출원에 <b>도면이 필요할</b> 때</div><h3>출원용 도면 (6면도 + 사시도)</h3><p class="who">3D에서 정면 · 배면 · 좌우 · 평면 · 저면도와 사시도를 흑백 선도로 뽑아 드립니다.</p><div class="amt">7만원~<small>오픈가</small><i class="np">2027년 2월부터 12만원~</i></div><div class="ds">3D 1건 기준 · 3영업일<br>3D가 없으면 모델링 비용 별도</div><ul><li>6면도 + 사시도</li><li>흑백 선도 PNG · PDF</li><li>출원 서식 크기 맞춤</li><li>출원서 · 청구항 작성은 하지 않습니다</li></ul><a href="#contact" class="btn g" data-type="출원용 도면">견적 받기</a></div>
    </div>
    <div class="rule rv"><b>미리 알려 드립니다.</b> 프레임은 고객님이 정한 사양대로 그리며 강도 계산은 하지 않습니다. 출원 여부와 권리 범위 판단은 변리사 몫이고, 저는 도면 작성까지만 합니다. 3D 프린팅용 STL은 모든 작업에 +1만원으로 함께 드립니다.</div>
+   <div class="xs rv">
+    <figure class="xv"><video id="xvid" muted loop playsinline preload="none" poster="mech/explode_poster.webp" aria-label="갠트리 장비 분해·조립 영상 샘플"></video><figcaption>분해 · 조립 영상 샘플 (14초)</figcaption></figure>
+    <figure><img src="work/render_unit1.webp" alt="흡착 그리퍼 유닛 제품 렌더링 1" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 1</figcaption></figure>
+    <figure><img src="work/render_unit2.webp" alt="흡착 그리퍼 유닛 제품 렌더링 2" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 2</figcaption></figure>
+    <figure><img src="work/render_machine.webp" alt="갠트리 장비 제품 렌더링" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 3</figcaption></figure>
+    <p class="xsn">위 샘플은 이 사이트의 갠트리 장비 3D 모델로 만든 예시입니다. 실제 의뢰는 고객님 3D로 같은 방식으로 작업합니다.</p>
+   </div>
   </div>
 
   <div class="calc2 rv" id="est">
@@ -790,6 +797,7 @@ document.getElementById('kkBtn').onclick=()=>open(KAKAO_URL,'_blank');
  inp.addEventListener('input',up);up();
  const v=$('gearv');new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/gear.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v);
 })();
+(function(){const v=document.getElementById('xvid');if(!v)return;new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/explode_sample.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v)})();
 // ===== lazy 3D viewer =====
 (function(){const s=document.getElementById('view3d');if(!s)return;let go=false;
  const load=()=>{if(go)return;go=true;import('./viewer/app.js').catch(()=>{const b=document.getElementById('v3d');b.querySelectorAll('canvas,.vgate,.vbar,.vtabs,.vinfo,.vdrop').forEach(e=>e.style.display='none');const im=new Image();im.src='work/machine_3d.webp';im.alt='갠트리 장비 렌더 이미지';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';b.prepend(im);document.getElementById('vStat').textContent='이 PC에서는 3D 뷰어를 열 수 없어 렌더 이미지로 대신 보여 드립니다. 위 샘플의 STEP 파일을 받아 쓰시는 CAD에서 열어 보실 수 있습니다.'})};
