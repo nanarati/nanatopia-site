@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -20,827 +20,590 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NANACAD","description":"2D 도면을 3D STEP 모델로, 3D 모델을 2D 제작 도면(DWG·PDF)으로 바꾸는 CAD 외주","url":"https://nanacad.com/cad/","telephone":"+82-10-4797-6699","areaServed":"KR","image":"https://nanacad.com/cad/work/og.jpg","priceRange":"₩40,000~"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=%EA%B9%80%ED%98%84%EC%9A%B0">
 <link rel="preload" href="hero/pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
-<script type="importmap">{"imports":{"three":"./viewer/lib/three.module.min.js","three/addons/":"./viewer/lib/addons/"}}</script>
-<style>@font-face{font-family:Pretendard;src:url(hero/pretendard-sub.woff2) format("woff2");font-weight:45 920;font-display:swap}</style>
 <style>
-:root{--am:#ffb547;--bg:#060d1a;--bg2:#0a1528;--line:rgba(120,200,255,.14);--cy:#3fe0ff;--cy2:#1aa7d6;--tx:#e8f1fb;--mu:#8ea3bd;--card:rgba(14,28,52,.72)}
+@font-face{font-family:Pretendard;src:url(hero/pretendard-sub.woff2) format("woff2");font-weight:45 920;font-display:swap}
+:root{--bg:#0B1530;--sf:#101C3D;--ln:#22325A;--ln2:#3A4C7A;--tx:#E6ECF5;--tx2:#A9B6CC;--tx3:#6F7F9C;--ac:#38D6F5;--kk:#FEE500;
+ --mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace;--w:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{word-break:keep-all;background:var(--bg);color:var(--tx);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.mono.ko,.mono .ko{font-family:Pretendard,system-ui,sans-serif;letter-spacing:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.7 Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:44px}
+h3{font-size:22px}
+.lead{font-size:19px;color:var(--tx2);max-width:640px}
+.sub{color:var(--tx2);max-width:640px;margin-top:16px}
+.fine{font-size:15px;color:var(--tx2)}
+.ac{color:var(--ac)}
+section{padding:120px 0;border-top:1px solid var(--ln);position:relative}
+
+/* section header: number + label + ruler ticks */
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:28px;font:500 13px/1 var(--mono);color:var(--tx3);letter-spacing:.08em}
+.sh b{color:var(--ac);font-weight:500}
+.sh::after{content:"";flex:1;height:9px;background:repeating-linear-gradient(90deg,var(--ln2) 0 1px,transparent 1px 10px) bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--ln2) 0 1px,transparent 1px 50px) bottom/100% 9px no-repeat;opacity:.8}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid var(--ln2);color:var(--tx);background:transparent;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--tx2)}
+.btn.kk{background:var(--kk);color:#191600;border-color:var(--kk)}
+.btn.kk:hover{background:#ffeb3b}
+.btn.ac{background:var(--ac);color:#04121c;border-color:var(--ac)}
+.btn svg{width:20px;height:20px}
+.tl{color:var(--ac);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(56,214,245,.35)}
+.tl:hover{border-color:var(--ac)}
+
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.s{background:rgba(6,13,26,.86);backdrop-filter:blur(12px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.logo img{height:26px;width:auto;display:block}
-.logo b{color:var(--cy)}
-.nl{display:flex;gap:28px;font-size:15px;color:var(--mu)}
-.nl a:hover{color:var(--tx)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--cy);color:#04121f;font-weight:700;padding:12px 22px;border-radius:6px;font-size:15px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(63,224,255,.35)}
-.btn.g{background:transparent;color:var(--tx);border:1px solid rgba(255,255,255,.25)}
-.btn.g:hover{border-color:var(--cy);box-shadow:none}
-.btn.sm{padding:9px 16px;font-size:14px}
+#nav{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;background:rgba(11,21,48,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+#nav .wrap{display:flex;align-items:center;gap:28px;width:100%}
+.logo img{height:24px;width:auto}
+#nav nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+#nav nav a{text-decoration:none;color:var(--tx2)}
+#nav nav a:hover{color:var(--tx)}
+#nav .btn{height:40px;padding:0 16px;font-size:15px}
+
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-@keyframes zoom{to{transform:scale(1)}}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,13,26,.96) 0%,rgba(6,13,26,.78) 38%,rgba(6,13,26,.1) 70%),linear-gradient(0deg,var(--bg) 0%,transparent 25%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:80px}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cy);border:1px solid rgba(63,224,255,.35);padding:6px 12px;border-radius:99px;margin-bottom:26px;background:rgba(63,224,255,.06)}
-.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:bl 1.6s infinite}
-@keyframes bl{50%{opacity:.3}}
-h1{font-size:clamp(40px,6.4vw,82px);line-height:1.12;font-weight:800;letter-spacing:-.03em;max-width:720px}
-h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--cy),#9ff3ff);-webkit-background-clip:text;background-clip:text}
-.lead{font-size:clamp(17px,1.6vw,20px);color:#b9c9dc;max-width:560px;margin:24px 0 38px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.fast{font-size:clamp(15px,1.5vw,18px);color:#dbe4ee;margin:-22px 0 28px;max-width:560px}
-@media(max-width:900px){.fast{margin:-10px 0 18px;font-size:14px}}.fast b{color:var(--am)}
-.chips{display:flex;gap:22px;flex-wrap:wrap;margin-top:54px;font-size:14px;color:var(--mu)}
-.chips span{display:flex;align-items:center;gap:8px}
-.chips span:before{content:"/";color:#4d6079;font-weight:400}.chips span:first-child:before{content:none}
-/* stats */
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.st{padding:34px 10px;text-align:center;border-right:1px solid var(--line)}
-.st:last-child{border-right:0}
-.st b{display:block;font-size:clamp(24px,3vw,36px);font-weight:800;color:var(--cy)}
-.st small{color:var(--mu);font-size:14px}
-/* sections */
-section{padding:120px 0;position:relative}
-.eyebrow{font-size:12px;color:#8a9bb0;margin-bottom:14px;letter-spacing:.14em}
-h2{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.025em;margin-bottom:18px}
-.sub{color:var(--mu);font-size:17px;max-width:620px}
-.head{margin-bottom:56px}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.card:hover{border-color:rgba(63,224,255,.5);transform:translateY(-4px)}
-.card .no{font-size:12px;color:var(--cy);margin-bottom:22px}
-.card h3{font-size:21px;margin-bottom:10px;letter-spacing:-.01em}
-.card p{color:var(--mu);font-size:15px}
-.card .fmt{margin-top:18px;display:flex;gap:6px;flex-wrap:wrap}
-.card .fmt span{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:#a9c3dc}
-.card:after{content:"";position:absolute;right:-1px;top:-1px;width:26px;height:26px;border-top:2px solid var(--cy);border-right:2px solid var(--cy);border-radius:0 12px 0 0;opacity:0;transition:opacity .3s}
-.card:hover:after{opacity:1}
-/* showcase */
-.show{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.show.r{grid-template-columns:1fr 1.1fr}
-.show.r .im{order:2}
-.im{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.im img{width:100%;display:block}
-.im .lb{position:absolute;left:14px;top:14px;font-size:11px;background:rgba(6,13,26,.8);border:1px solid var(--line);padding:4px 9px;border-radius:4px;color:var(--cy)}
-.ck{list-style:none;margin-top:26px}
-.ck li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;color:#c8d6e6}
-.ck li:before{content:"";position:absolute;left:4px;top:21px;width:14px;height:8px;border-left:2px solid #8a9bb0;border-bottom:2px solid #8a9bb0;transform:rotate(-45deg)}
-.ck li b{color:var(--tx)}
-/* mechanism showcase */
-#mech{background:radial-gradient(70% 60% at 30% 50%,rgba(158,77,18,.10),transparent 70%),#03070f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mech{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-.mv{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#000}
-.mv video{width:100%;height:100%;object-fit:cover;display:block}
-.mtag{position:absolute;left:14px;top:14px;font-size:11px;color:#c9d4e0;background:rgba(0,0,0,.55);padding:5px 9px;border-left:2px solid var(--am)}
-.mleg{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#aab6c4}
-.mleg i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
-.spec{display:grid;grid-template-columns:max-content 1fr;font-size:13px;border-top:1px solid rgba(255,255,255,.12);margin:26px 0}
-.spec dt,.spec dd{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.spec dt{color:#8a9bb0;padding-right:22px}
-.spec dd{color:#dbe4ee;letter-spacing:.02em}.spec dd b{color:var(--tx);font-size:15px}.spec em{font-style:normal;color:var(--am);margin-left:8px;font-size:11px}
-.calc{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:18px 18px 14px;background:rgba(255,255,255,.02)}
-.calc .ch{font-size:13px;color:var(--tx);margin-bottom:12px}.calc .ch small{color:#8a9bb0;letter-spacing:0}
-.calc label{font-size:12px;color:#8a9bb0}.calc label b{color:var(--tx)}
-.calc input[type=range]{width:100%;padding:0;margin:10px 0 14px;accent-color:var(--am);background:none;border:0}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
-.cg small{display:block;font-size:11px;color:#8a9bb0}.cg b{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cg u{text-decoration:none;color:#8a9bb0;font-size:12px;margin-left:4px}
-@media(max-width:900px){.mech{grid-template-columns:1fr;gap:28px}.cg b{font-size:20px}}
-/* 3D viewer */
-#view3d{border-bottom:1px solid var(--line)}
-.vhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:28px}
-.v3{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;background:#05090f}
-#v3dc{display:block;width:100%;height:min(68vh,620px);touch-action:none;cursor:grab}
-.vtabs{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
-.vtabs button{font-size:12px;padding:7px 11px;background:rgba(4,10,22,.75);color:#aab6c4;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer;font-family:inherit;letter-spacing:.04em}
-.vtabs button.on{color:#04121f;background:var(--cy);border-color:var(--cy);font-weight:700}
-.vbar{position:absolute;left:12px;right:12px;bottom:40px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:2;font-size:12px;color:#aab6c4}
-.vbar label{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:#aab6c4}
-.vbar input[type=range]{width:160px;padding:0;border:0;background:none;accent-color:var(--am)}
-.vbar .vchk input{width:auto;accent-color:var(--am)}
-.vbar button{font-size:12px;padding:6px 10px;background:rgba(4,10,22,.75);color:#aab6c4;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer;font-family:inherit}
-.vinfo{position:absolute;right:12px;top:12px;z-index:2;max-width:46%;text-align:right;font-size:12px;color:#8a9bb0;background:rgba(4,10,22,.7);padding:7px 10px;border-radius:4px}
-.vinfo b{display:block;color:var(--tx);font-size:14px}.vinfo small{font-family:ui-monospace,monospace;font-size:10px;color:#6f8399}
-.vstat{position:absolute;left:12px;bottom:12px;font-size:11px;color:#6f8399;z-index:2}
-.vdrop{position:absolute;inset:0;display:grid;place-items:center;background:rgba(63,224,255,.12);border:2px dashed var(--cy);color:var(--tx);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
-.vdrop.on{opacity:1}
-.vgate{display:none}
-@media(max-width:900px){.vhead{grid-template-columns:1fr;gap:10px}#v3dc{height:62vh;touch-action:pan-y}.vinfo{top:auto;bottom:78px;right:12px;max-width:70%}.vbar{bottom:34px;gap:10px}.vbar input[type=range]{width:110px}
- .vgate{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(4,10,22,.82);color:var(--tx);border:1px solid var(--cy);padding:12px 18px;border-radius:4px;font-family:inherit;font-size:14px}}
-/* comparison + estimate + security */
-.cmpw{overflow-x:auto;margin-top:34px}
-.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
-.cmp th,.cmp td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}
-.cmp th{font-size:13px;color:var(--tx);font-weight:700;border-bottom:1px solid rgba(255,255,255,.2)}
-.cmp td:first-child,.cmp th:first-child{text-align:left;color:#8a9bb0;font-size:13px}
-.cmp td b{color:var(--am)}
-.calc2{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;margin-top:40px;border:1px solid rgba(255,181,71,.35);border-radius:6px;padding:28px;background:rgba(255,181,71,.03)}
-.calc2 h3{font-size:22px;margin:4px 0 16px}
-.calc2 label{display:block;font-size:13px;color:#aab6c4;margin:0 0 14px}.calc2 label b{color:var(--tx)}
-.calc2 input[type=range]{display:block;width:100%;padding:0;margin-top:8px;border:0;background:none;accent-color:var(--am)}
-.calc2 select{margin-top:6px}
-.seg{display:flex;gap:0;margin-bottom:18px;border:1px solid rgba(255,255,255,.16);border-radius:4px;overflow:hidden}
-.seg button{flex:1;padding:10px 6px;background:none;color:#aab6c4;border:0;font-family:inherit;font-size:14px;cursor:pointer}
-.seg button.on{background:var(--am);color:#1a1206;font-weight:700}
-.ck2 label,.ckd{display:flex;gap:8px;align-items:center;margin:0 0 8px}.ck2 input,.ckd input{width:auto;accent-color:var(--am)}
-.ce-r{border-left:1px solid rgba(255,255,255,.1);padding-left:30px}
-.ce-r .big{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.ce-r .sm{font-size:13px;color:#8a9bb0}
-.exs{margin-top:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#9fb0c4;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.exs b{font-size:11px;color:#8a9bb0}
-.secg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.sc{border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:20px}.sc b{font-size:11px;color:var(--am);letter-spacing:.14em}.sc h4{font-size:17px;margin:8px 0 6px}.sc p{font-size:14px;color:#9fb0c4}
-.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#c8d6e6;margin:4px 0 14px}.agree input{width:auto;margin-top:3px}.agree small{display:block;color:#8a9bb0;font-size:12px}
-@media(max-width:900px){.calc2{grid-template-columns:1fr;padding:18px}.ce-r{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}.secg{grid-template-columns:1fr 1fr}}
-/* deliverables */
-.zip{margin-top:22px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03)}.zip .zh{font-size:13px;color:#7fe3ff;margin-bottom:8px}.zip .zr{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;font-size:14px}.zip .zr span{color:#7f8fa3}.zip .zr b{font-weight:500;color:#dbe4ee}.zip .zl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.free{display:flex;gap:28px;align-items:center;justify-content:space-between;border:1px solid rgba(64,224,255,.45);background:linear-gradient(120deg,rgba(64,224,255,.10),rgba(64,224,255,.02));border-radius:18px;padding:26px 30px;margin:0 0 28px}.free h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}.free p{color:#aebbc9;margin:0 0 12px}.free ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#cfd9e4}.free li:before{content:"✓ ";color:var(--cy)}.free .btn{flex:none}
-@media(max-width:760px){.free{flex-direction:column;align-items:stretch;padding:20px}.free .btn{justify-content:center}}
-.free .tb{display:grid;grid-template-columns:max-content 1fr;border:1px solid rgba(255,255,255,.14);border-radius:4px;font-size:12.5px;margin-top:6px;max-width:560px}.free .tb dt,.free .tb dd{padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.1)}.free .tb dt{color:#8a9bb0;border-right:1px solid rgba(255,255,255,.1)}.free .tb dd{color:#dbe4ee;letter-spacing:0;font-family:Pretendard,sans-serif}.free .tb dt:nth-last-child(2),.free .tb dd:last-child{border-bottom:0}.free .fr-r{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:none}.free .slot{font-size:13px;color:var(--am);text-align:center;border:1px solid rgba(255,181,71,.4);border-radius:4px;padding:7px 10px}.free .slot b{color:var(--am)}
-.more summary{font-size:14px;color:var(--mu);font-weight:500;margin-bottom:12px}.more{border:0;padding:0 0 4px}
-.dlv{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:10px}
-.dl{border:1px dashed rgba(63,224,255,.35);border-radius:10px;padding:22px 16px;text-align:center;background:rgba(63,224,255,.03)}
-.dl .ext{font-size:20px;font-weight:800;color:var(--cy)}
-.dl small{display:block;color:var(--mu);font-size:13px;margin-top:6px}
-/* process */
-.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-.proc:before{content:"";position:absolute;left:10%;right:10%;top:27px;height:1px;background:linear-gradient(90deg,var(--cy),rgba(63,224,255,.15))}
-.pr{text-align:center;padding:0 12px;position:relative}
-.pr .dot{width:56px;height:56px;border-radius:50%;border:1px solid var(--cy);background:var(--bg);display:grid;place-items:center;margin:0 auto 20px;font-weight:800;color:var(--cy);position:relative;z-index:1}
-.pr h4{font-size:17px;margin-bottom:6px}
-.pr p{font-size:14px;color:var(--mu)}
+#top{padding:0;border:0;min-height:min(860px,100vh);display:flex;align-items:center;background:#000817;overflow:hidden}
+#xr{position:absolute;inset:0;width:100%;height:100%}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.sheet{position:absolute;inset:80px 20px 20px;border:1px solid rgba(58,76,122,.55);pointer-events:none;z-index:1}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-1px;height:9px;background:repeating-linear-gradient(90deg,var(--ln2) 0 1px,transparent 1px 20px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--ln2) 0 1px,transparent 1px 100px) top/100% 9px no-repeat}
+.tb{position:absolute;right:-1px;bottom:-1px;display:grid;grid-template-columns:auto auto auto;border:1px solid rgba(58,76,122,.8);font:500 11px/1 var(--mono);color:var(--tx3);background:rgba(0,8,23,.7)}
+.tb span{padding:9px 12px;border-left:1px solid rgba(58,76,122,.8)}
+.tb span:first-child{border:0;color:var(--tx2)}
+.hero{position:relative;z-index:2;padding-top:120px;padding-bottom:100px;width:100%}
+.tag{display:inline-block;font:500 14px/1 var(--mono);color:var(--ac);letter-spacing:.1em;margin-bottom:24px}
+.hero h1{font-size:64px;max-width:620px}
+.hero h1 span{color:var(--ac);display:block}
+.hero .lead{margin-top:24px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.trust{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;font-size:15px;color:var(--tx2);border-top:1px solid var(--ln);padding-top:18px;max-width:560px}
+.trust li{list-style:none;padding-right:18px;margin-right:18px;border-right:1px solid var(--ln)}
+.trust li:last-child{border:0}
+
+/* services: flow + line table */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:0;margin:48px 0 56px}
+.node{border:1px solid var(--ln2);border-radius:4px;padding:18px 18px 16px;background:var(--sf)}
+.node small{display:block;font:500 12px/1 var(--mono);color:var(--tx3);letter-spacing:.08em;margin-bottom:10px}
+.node b{font-size:19px;display:block}
+.node i{font-style:normal;font:500 13px/1.4 var(--mono);color:var(--tx2)}
+.node.hl{border-color:var(--ac)}
+.arw{width:44px;height:1px;background:var(--ln2);position:relative}
+.arw::after{content:"";position:absolute;right:0;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--ln2);border-right:0}
+.back{grid-column:3/6;margin-top:12px;font:500 13px/1 var(--mono);color:var(--tx2);text-align:center;border:1px dashed var(--ln2);border-top:0;height:22px;position:relative}
+.back span{position:relative;top:14px;background:var(--bg);padding:0 10px}
+.rows{border-top:1px solid var(--ln2)}
+.row{display:grid;grid-template-columns:64px 1.1fr 2fr 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.row .n{font:500 14px var(--mono);color:var(--ac)}
+.row h3{font-size:20px}
+.row p{color:var(--tx2);font-size:16px}
+.row .io{font:500 13px/1.5 var(--mono);color:var(--tx3);text-align:right}
+
+/* samples */
+.smp{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--ln2);border-radius:4px;overflow:hidden;margin-top:48px}
+.sl{border-right:1px solid var(--ln2)}
+.sl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx2);padding:22px 22px;cursor:pointer;font-family:inherit;position:relative}
+.sl button b{display:block;font-size:18px;color:var(--tx);margin-bottom:4px}
+.sl button small{font:500 13px/1.4 var(--mono)}
+.sl button.on{background:var(--sf)}
+.sl button.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ac)}
+.sl .dl{padding:20px 22px;font-size:15px;color:var(--tx2)}
+.sl .dl a{display:block;margin-top:8px}
+.sv{position:relative;background:#050d20}
+.vt{display:flex;border-bottom:1px solid var(--ln)}
+.vt button{background:none;border:0;color:var(--tx3);font:500 14px var(--mono);padding:14px 20px;cursor:pointer;border-right:1px solid var(--ln)}
+.vt button.on{color:var(--tx);background:var(--sf)}
+.pane{aspect-ratio:16/10;position:relative}
+.pane>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.pane>.on{opacity:1}
+.qa{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:0;padding:40px}
+.qa p{border-bottom:1px solid var(--ln);padding:18px 0;color:var(--tx2);font-size:16px}
+.qa p b{display:block;font-size:28px;color:var(--tx);font-weight:700}
+.qa p b.ok{color:var(--ac)}
+.cap{font-size:15px;color:var(--tx2);margin-top:16px}
+
+/* delivery */
+.dv{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px;align-items:start}
+.tree{font:400 15px/2 var(--mono);color:var(--tx2);border:1px solid var(--ln2);border-radius:4px;padding:26px 28px;background:var(--sf)}
+.tree b{color:var(--tx);font-weight:600}
+.tree em{font-style:normal;color:var(--tx3)}
+.chk{list-style:none}
+.chk li{padding:18px 0 18px 36px;border-bottom:1px solid var(--ln);position:relative}
+.chk li:first-child{border-top:1px solid var(--ln)}
+.chk li::before{content:"";position:absolute;left:4px;top:26px;width:12px;height:7px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
+.chk b{display:block;font-size:18px}
+.chk span{color:var(--tx2);font-size:16px}
+
+/* process: ruler timeline */
+.ruler{position:relative;margin:56px 0 12px;height:120px}
+.ruler .ax{position:absolute;left:0;right:0;top:72px;height:12px;border-top:1px solid var(--ln2);
+ background:repeating-linear-gradient(90deg,var(--ln2) 0 1px,transparent 1px calc(100%/10)) top/calc(100% + 1px) 12px no-repeat}
+.ruler .d{position:absolute;top:92px;white-space:nowrap;font:500 12px var(--mono);color:var(--tx3);transform:translateX(-50%)}
+.mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.mk b{display:block;font-size:16px}
+.mk small{font:500 12px var(--mono);color:var(--tx2)}
+.mk::after{content:"";position:absolute;left:50%;top:67px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ac)}
+.mk.first::after{left:0}
+.mk.bar::after{width:auto;left:0;right:0;margin:0;height:3px;top:70px;border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ln2)}
+.st{padding:24px 20px 0 0;border-right:1px solid var(--ln);margin-right:20px}
+.st:last-child{border:0;margin:0}
+.st .n{font:500 13px var(--mono);color:var(--ac)}
+.st h3{font-size:19px;margin:10px 0 8px}
+.st p{font-size:15px;color:var(--tx2)}
+
 /* price */
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.xs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.xs figure{margin:0}.xs img,.xs video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#0b1424}.xs .xv{grid-column:1/-1;width:100%;max-width:820px;justify-self:center}.xs .xv video{aspect-ratio:16/9}.xs img{height:auto!important;aspect-ratio:4/3}.xs figcaption{font-size:13px;color:var(--mu,#8a97ab);margin-top:6px}.xsn{grid-column:1/-1;font-size:13px;color:var(--mu,#8a97ab);margin:4px 0 0}@media(max-width:900px){.xs{grid-template-columns:1fr}}@media(min-width:901px){.price.p2{grid-template-columns:repeat(2,1fr)}}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 28px;display:flex;flex-direction:column}
-.pc.hot{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 20px 60px rgba(63,224,255,.12);position:relative}
-.pc.hot:before{content:"직접 비교해 보세요";display:none;position:absolute;top:-12px;left:28px;background:var(--cy);color:#04121f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
-.pc h3{font-size:20px}
-.pc .amt{font-size:30px;font-weight:800;margin:14px 0 4px}
-.pc .amt small{font-size:13px;color:var(--am);font-weight:600;margin-left:4px}.pc .amt .np{display:block;font-style:normal;font-size:13px;color:var(--mu);font-weight:500;margin-top:4px}
-.pc .pimg{width:calc(100% + 56px);margin:-34px -28px 16px;height:150px;object-fit:cover;border-radius:14px 14px 0 0;display:block;opacity:.92}
-.pc .when{font-size:13px;color:var(--am);margin-bottom:6px}.pc .when b{color:var(--am)}.pc .ex{font-size:13px;color:#9fb0c4;margin:6px 0 2px;line-height:1.5}
-.pick{text-align:center;font-size:14px;color:#c8d6e6;margin:0 0 14px;line-height:1.8}.pick span{display:block;font-size:12px;color:#8a9bb0;letter-spacing:.1em}.pick b{color:var(--tx)}
-.launch{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center;border:1px solid rgba(255,181,71,.45);border-radius:4px;padding:12px 16px;margin:0 0 22px;font-size:12.5px;color:#cfd9e4}.launch b{color:var(--am);letter-spacing:.16em}.launch span{letter-spacing:0;font-family:Pretendard,sans-serif}
-.pc .ds{color:var(--mu);font-size:14px;margin-bottom:20px}
-.pc ul{list-style:none;flex:1;margin-bottom:26px}
-.pc li{font-size:15px;padding:7px 0 7px 22px;position:relative;color:#c8d6e6}
-.pc li:before{content:"—";position:absolute;left:0;color:var(--cy)}
-footer .tm{display:block;font-size:12px;color:var(--mu);margin-top:8px;opacity:.8}
-.note{color:var(--mu);font-size:14px;margin-top:22px;text-align:center}
-.addon{margin:56px 0 8px}.addon .head{text-align:center;margin-bottom:22px}.addon .pc{padding:28px 26px}.addon .pc .amt{font-size:26px}.addon .who{font-size:13px;color:#9fb0c4;margin:6px 0 0;line-height:1.55}.addon .pc .ds{margin-bottom:14px}.addon .pc ul{margin-bottom:20px}.addon .pc li{font-size:14px}.addon .rule{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:18px;font-size:13.5px;color:#aebbc9;line-height:1.7}.addon .rule b{color:#dbe4ee}
+.seg{display:inline-flex;border:1px solid var(--ln2);border-radius:6px;padding:4px;margin:40px 0 32px}
+.seg button{background:none;border:0;color:var(--tx2);font:600 16px Pretendard,sans-serif;padding:12px 26px;border-radius:4px;cursor:pointer}
+.seg button.on{background:var(--tx);color:var(--bg)}
+table{width:100%;border-collapse:collapse}
+.pt th,.pt td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--ln);vertical-align:top;font-size:16px}
+.pt thead th{border-bottom:1px solid var(--ln2);padding-top:0;vertical-align:bottom}
+.pt thead th h3{font-size:22px;margin-bottom:6px}
+.pt thead th span{display:block;font-size:14px;font-weight:400;color:var(--tx2);line-height:1.5}
+.pt tbody th{font-weight:500;color:var(--tx2);width:22%;font-size:15px}
+.pt td{color:var(--tx)}
+.pt .pr{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pt .pr small{font-size:16px;font-weight:500}
+.pt .np{display:block;font-size:14px;color:var(--tx3);margin-top:6px}
+.pt .rec{position:relative}
+.pt thead .rec{border-top:2px solid var(--ac)}
+.pt thead .rec em{font-style:normal;font:600 12px var(--mono);color:var(--ac);letter-spacing:.08em;display:block;margin-bottom:8px}
+.pt thead th:not(.rec){border-top:2px solid transparent}
+.pt .dim{color:var(--tx3)}
+.pnote{font-size:15px;color:var(--tx2);margin-top:18px}
+.pnote li{list-style:none;padding-left:14px;position:relative;margin-top:4px}
+.pnote li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:1px;background:var(--tx3)}
+.free{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--ac);border-radius:4px;padding:28px 32px;margin-top:48px}
+.free h3{font-size:22px}
+.free p{color:var(--tx2);font-size:15px;margin-top:6px}
+.et{margin-top:64px}
+.et h3{margin-bottom:18px}
+.ot td,.ot th{padding:15px 0;border-bottom:1px solid var(--ln);font-size:16px;text-align:left;vertical-align:baseline}
+.ot thead th{font:500 13px var(--mono);color:var(--tx3);border-bottom:1px solid var(--ln2);padding-top:0}
+.ot td:nth-child(2){white-space:nowrap;font-weight:600;padding:15px 24px}
+.ot td:nth-child(3){color:var(--tx2);font-size:15px}
+.ot small{color:var(--tx3);font-size:14px;font-weight:400}
+.pilot{display:flex;gap:14px;align-items:baseline;margin-bottom:28px;font-size:16px;color:var(--tx2)}
+.pilot b{font:600 12px var(--mono);color:var(--bg);background:var(--ac);padding:5px 8px;border-radius:3px;letter-spacing:.06em}
+.cr{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--ln2)}
+.cr div{padding:16px 16px 16px 0;border-bottom:1px solid var(--ln);font-size:15px;color:var(--tx2)}
+.cr div b{color:var(--tx);font:600 15px var(--mono);margin-left:6px}
+
+/* security + engineer */
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ln2)}
+.sec div{padding:28px 24px 28px 0;border-right:1px solid var(--ln);margin-right:24px}
+.sec div:last-child{border:0;margin:0}
+.sec small{font:500 12px var(--mono);color:var(--ac);letter-spacing:.1em}
+.sec h3{font-size:19px;margin:10px 0 8px}
+.sec p{font-size:15px;color:var(--tx2)}
+.eng{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:56px;padding:36px;background:var(--sf);border:1px solid var(--ln);border-radius:4px}
+.eng .id{font:500 13px/1.8 var(--mono);color:var(--tx3);border-right:1px solid var(--ln2);padding-right:40px}
+.eng .id b{display:block;font:700 22px Pretendard,sans-serif;color:var(--tx);letter-spacing:-.01em}
+.eng p{color:var(--tx2)}
+.eng p b{color:var(--tx)}
+
 /* faq */
-.faqg{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}.faqg .head{text-align:left!important;margin:0;position:sticky;top:100px}@media(max-width:900px){.faqg{grid-template-columns:1fr;gap:20px}.faqg .head{position:static}}
-.faq{max-width:none}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.fq{display:grid;grid-template-columns:1fr 2fr;gap:64px}
+details{border-bottom:1px solid var(--ln)}
+details:first-child{border-top:1px solid var(--ln2)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--cy);font-size:24px;line-height:1;transition:transform .3s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--mu);margin-top:12px;font-size:16px}
+summary::after{content:"";position:absolute;right:6px;top:30px;width:10px;height:10px;border-right:1.5px solid var(--tx2);border-bottom:1.5px solid var(--tx2);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:34px}
+details p{color:var(--tx2);padding:0 40px 24px 0;font-size:16px}
+
 /* contact */
-.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
-form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:13px;color:var(--mu);margin:0 0 6px}
-.f{margin-bottom:16px}
-input,select,textarea{width:100%;background:rgba(3,8,18,.7);border:1px solid rgba(120,200,255,.22);color:var(--tx);border-radius:8px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-input:focus,select:focus,textarea:focus{border-color:var(--cy)}
-textarea{min-height:120px;resize:vertical}
-.pill{display:flex;gap:8px;flex-wrap:wrap}
-.pill label{margin:0}
-.pill input{position:absolute;opacity:0;width:1px;height:1px}.pill input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
-.pill span{display:inline-block;padding:9px 14px;border:1px solid rgba(120,200,255,.22);border-radius:99px;font-size:14px;color:#c8d6e6;cursor:pointer;transition:all .2s}
-.pill input:checked+span{background:var(--cy);color:#04121f;border-color:var(--cy);font-weight:700}
-.fine{font-size:13px;color:var(--mu);margin-top:14px}
-.cinfo div{padding:18px 0;border-bottom:1px solid var(--line)}
-.cinfo small{display:block;color:var(--mu);font-size:13px}
-.cinfo b{font-size:18px}.cinfo .tel b{color:var(--cy)}
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mu);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* scrolly hero */
-.scrolly{height:290vh;position:relative;background:#040a16}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#040a16}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,22,.92) 0%,rgba(4,10,22,.55) 34%,rgba(4,10,22,0) 58%)}
-.hero-txt,.phase2{position:absolute;inset:0;display:flex;align-items:center;padding-top:64px;pointer-events:none}
-.hero-txt .wrap,.phase2 .wrap{width:100%}
-.hero-txt a{pointer-events:auto}
-.phase2{opacity:0}
-.phase2 h2{font-size:clamp(32px,4.4vw,58px)}.phase2 .sub,.hero-txt .lead{max-width:470px}
-.qa{display:inline-flex;flex-direction:column;gap:4px;margin-top:26px;border:1px solid rgba(63,224,255,.45);background:rgba(63,224,255,.07);padding:14px 18px;border-radius:8px}
-.qa b{font-size:11px;color:var(--mu);font-weight:500}.qa span{color:#7dffb0;font-size:17px;font-weight:700}
-#labels{position:absolute;inset:0;pointer-events:none}
-.lab{position:absolute;left:0;top:0;opacity:0;transition:opacity .4s}
-.lab i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px rgba(63,224,255,.2),0 0 14px var(--cy)}
-.lab u{position:absolute;left:0;top:0;height:1px;width:46px;background:linear-gradient(90deg,var(--cy),rgba(63,224,255,.3));text-decoration:none}
-.lab div{position:absolute;left:52px;top:-17px;white-space:nowrap;background:rgba(6,14,30,.82);border:1px solid rgba(63,224,255,.35);backdrop-filter:blur(6px);padding:6px 11px;border-radius:6px;font-size:13px;line-height:1.35}
-.lab div small{display:block;color:var(--mu);font-size:11px}
-.lab.l u{left:-46px;background:linear-gradient(270deg,var(--cy),rgba(63,224,255,.3))}
-.lab.l div{left:auto;right:52px}
-.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
-.cue span{width:1px;height:34px;background:linear-gradient(var(--cy),transparent);animation:cue 1.8s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-/* work samples */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.wk .tabs{display:flex;border-bottom:1px solid var(--line)}
-.wk .tabs button{flex:1;background:none;border:0;color:var(--mu);font:600 14px Pretendard,sans-serif;padding:12px 0;cursor:pointer;border-bottom:2px solid transparent}
-.wk .tabs button.on{color:var(--cy);border-bottom-color:var(--cy)}
-.wk .pane{aspect-ratio:16/10;background:#06142b;position:relative;overflow:hidden}
-.wk .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
-.wk .pane img.on{opacity:1}
-.wk .pane .qa2{position:absolute;inset:0;padding:22px;opacity:0;transition:opacity .35s;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px}
-.wk .pane .qa2.on{opacity:1}
-.qa2 p{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;color:#c8d6e6}
-.qa2 p b{color:#7dffb0}
-.wk .meta{padding:20px 22px 24px}
-.wk h3{font-size:19px;margin-bottom:4px}
-.wk .meta small{color:var(--mu);font-size:13px}
-.wk .dl2{display:inline-flex;margin-top:14px;font-size:13px;color:var(--cy);border:1px solid rgba(63,224,255,.35);padding:7px 12px;border-radius:6px}
-.kakao{background:#fee500;color:#191600}
-.kakao:hover{box-shadow:0 10px 30px rgba(254,229,0,.3)}
-@media(max-width:900px){
- .works{grid-template-columns:1fr}
- .shade{background:linear-gradient(0deg,rgba(4,10,22,.97) 30%,rgba(4,10,22,.6) 48%,rgba(4,10,22,0) 66%)}
- .hero-txt,.phase2{align-items:flex-end;padding:0 0 48px}
- .hero-txt .lead{font-size:15px;margin:14px 0 22px}
- .hero-txt .chips{display:none}
- .hero-txt .tag{margin-bottom:14px}
- .lab div{font-size:11px;padding:4px 8px}.lab div small{display:none}
- .lab u{width:26px}.lab div{left:30px;top:-13px}.lab.l u{left:-26px}.lab.l div{right:30px}
- .cue{display:none}
-}
-
-.xhero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#040a16}
-#xr{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.xhero .hero-txt{pointer-events:none}
-.phase1{position:absolute;inset:0;display:flex;align-items:center;padding-top:64px;pointer-events:none}
-.phase1 .wrap{width:100%}.phase1 h2{font-size:clamp(30px,3.6vw,52px)}.phase1 .sub{max-width:470px}
-@media(max-width:900px){.phase1{align-items:flex-end;padding:0 0 48px}}
-.xhero .shade{background:linear-gradient(90deg,rgba(4,10,22,.94) 0%,rgba(4,10,22,.8) 30%,rgba(4,10,22,.35) 48%,rgba(4,10,22,0) 62%)}
-@media(max-width:900px){.xhero .shade{background:linear-gradient(0deg,rgba(4,10,22,.97) 34%,rgba(4,10,22,.6) 50%,rgba(4,10,22,0) 66%)}}
-.btn,.wk .tabs button,.dl2{min-height:44px}
-
-/* engineer */
-.me{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-.me-media{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#0a1528}
-.me-media canvas,.me-media .me-po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.me-media video{opacity:0}
-.me-media .lb{position:absolute;left:14px;top:14px;font-size:11px;background:rgba(6,13,26,.8);border:1px solid var(--line);padding:4px 9px;border-radius:4px;color:var(--cy)}
-.me-name{display:flex;align-items:baseline;gap:12px;margin:6px 0 18px}
-.me-name b{font-size:26px}.me-name span{color:var(--cy);font-size:15px}
-.sign{width:200px;margin-top:22px}
-.sign text{font-family:"Nanum Pen Script",cursive;font-size:64px;fill:none;stroke:#e8f1fb;stroke-width:1.2;stroke-dasharray:900;stroke-dashoffset:900}
-.me-txt.on .sign text{animation:sign 2.6s .5s ease forwards}
-@keyframes sign{70%{stroke-dashoffset:0;fill:rgba(232,241,251,0)}100%{stroke-dashoffset:0;fill:#e8f1fb}}
-.reply{display:flex;align-items:center;gap:12px;margin-top:18px}
-.reply img{width:52px;height:52px;border-radius:50%;border:2px solid var(--cy);object-fit:cover}
-.reply span{font-size:14px;color:#c8d6e6}
-@media(max-width:900px){.me{grid-template-columns:1fr;gap:28px}.me-media{aspect-ratio:4/5}}
-
-.me-media{transform-style:preserve-3d;will-change:transform}
-.me-media .ly{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 30%}
-.me-media .bg{filter:blur(1.5px) brightness(.85)}
-.me-media .glow{mix-blend-mode:screen;animation:flick 3.2s infinite}
-@keyframes flick{0%,100%{opacity:.55}45%{opacity:.9}50%{opacity:.4}55%{opacity:.85}}
-.me-media .sweep{position:absolute;top:-40%;left:0;width:35%;height:180%;background:linear-gradient(90deg,transparent,rgba(63,224,255,.22),rgba(190,250,255,.35),rgba(63,224,255,.22),transparent);mix-blend-mode:screen;transform:translateX(-160%) rotate(16deg);animation:swp 6.5s ease-in-out infinite;pointer-events:none}
-@keyframes swp{0%{transform:translateX(-160%) rotate(16deg)}55%,100%{transform:translateX(380%) rotate(16deg)}}
-.me-media:after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(63,224,255,.25),inset 0 -80px 120px rgba(4,10,22,.55);pointer-events:none}
-
-.me-stage{position:relative}
-.me-media canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.unit3d{position:absolute;right:-13%;top:18%;width:60%;aspect-ratio:1;z-index:3;cursor:grab}
-.unit3d:before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(63,224,255,.22),transparent);filter:blur(10px);pointer-events:none}
-.unit3d canvas{width:100%;height:100%;display:block;touch-action:none}
-.unit3d:active{cursor:grabbing}
-.u-cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:10px;color:var(--cy);background:rgba(6,14,30,.75);border:1px solid rgba(63,224,255,.35);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.u-qa{position:absolute;left:50%;top:4%;transform:translateX(-50%);font-size:11px;color:#7dffb0;background:rgba(6,14,30,.8);border:1px solid rgba(125,255,176,.4);padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .4s;white-space:nowrap}
-.u-qa.on{opacity:1}
-@media(max-width:900px){.unit3d{right:-6%;top:6%;width:66%}}
-
-.me-scroll{height:230vh;padding:0}
-.me-sticky{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:90px 0 40px}
-.me-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
-@media(max-width:900px){.me-scroll{height:200vh}.me-sticky{padding:64px 0 16px}.me .me-media{height:44vh;aspect-ratio:3/4;width:auto;margin:0 auto}.me{gap:16px}.me-txt .ck,.me-txt .sign{display:none}.me-txt h2{font-size:28px;margin-bottom:8px}.me-name{margin:2px 0 8px}.me-txt .sub{font-size:14px}}
-
-/* big type & editorial */
-h2.xl{font-size:clamp(32px,4.2vw,56px);line-height:1.15;letter-spacing:-.03em}
-.band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#050c19;padding:18px 0}
-.band-in{display:flex;gap:40px;width:max-content;animation:band 38s linear infinite;align-items:center}
-.band span{font-size:clamp(44px,9vw,140px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(63,224,255,.55)}
-.band span:nth-child(4n+1){color:var(--tx);-webkit-text-stroke:0}
-.band i{font-style:normal;color:var(--cy);font-size:clamp(20px,3vw,40px)}
-@keyframes band{to{transform:translateX(-50%)}}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:110px 1.1fr 1.4fr 200px;gap:28px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);position:relative;transition:background .3s}
-.row:before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--cy);transition:width .6s ease}
-.row:hover:before{width:100%}
-.row:hover{background:linear-gradient(90deg,rgba(63,224,255,.05),transparent 60%)}
-.rn{font-size:15px;color:var(--cy)}
-.row h3{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;line-height:1.2}
-.row p{color:#a9bcd2;font-size:16px}
-.rt{font-size:12px;color:var(--mu);text-align:right}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin-top:20px}
-.stp{padding:28px 22px 10px 0;border-right:1px solid var(--line);margin-right:22px}
-.stp:last-child{border-right:0;margin-right:0}
-.sn{font-size:clamp(56px,6vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--cy);margin-bottom:18px}
-.stp h4{font-size:19px;margin-bottom:6px}.stp p{color:var(--mu);font-size:14px}
-.tools{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mu);margin:-6px 0 18px}
-.tools .t1{color:var(--cy)}
-.sub{color:#a3b6cc}
-.hero-txt .chips span{background:rgba(4,10,22,.72);padding:6px 10px;border-radius:6px;backdrop-filter:blur(4px)}
-.btn.g{background:rgba(4,10,22,.6);border-color:rgba(255,255,255,.4)}
-summary{min-height:44px;align-items:center}
-.nl a{padding:10px 0}
-@media(max-width:900px){.row{grid-template-columns:44px 1fr;gap:6px 14px;padding:24px 0}.row p,.rt{grid-column:2}.rt{text-align:left}
- .steps{grid-template-columns:1fr}.stp{border-right:0;margin:0;padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:92px 1fr;align-items:center}.sn{margin:0;font-size:60px;grid-row:span 2}
- body{padding-bottom:env(safe-area-inset-bottom)}}
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
-.rv.on{opacity:1;transform:none}
-.kfab{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;background:#fee500;color:#191600;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.kfab:hover{box-shadow:0 10px 30px rgba(254,229,0,.35)}
+#contact{padding-bottom:80px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.big{display:flex;flex-direction:column;gap:12px}
+.big .btn{height:72px;font-size:19px;justify-content:center}
+.ci{margin-top:20px;font-size:15px;color:var(--tx2)}
+.ci div{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding:12px 0}
+.ci b{color:var(--tx);font-weight:600}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--tx2)}
+form .full{grid-column:1/-1}
+input,select,textarea{background:var(--sf);border:1px solid var(--ln2);border-radius:4px;color:var(--tx);font:16px Pretendard,sans-serif;padding:13px 14px;width:100%}
+textarea{resize:vertical;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:transparent}
+.agree{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:14px}
+.agree input{width:18px;height:18px;margin-top:3px;flex:none}
+form .btn{justify-content:center}
+#qfMsg{font-size:15px;color:var(--tx2)}
+footer{border-top:1px solid var(--ln);padding:40px 0 120px;font-size:14px;color:var(--tx3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .mbar{display:none}
-.pcguide{margin-top:10px;text-align:center}@media(max-width:900px){.pcguide{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
-@media(max-width:900px){.kfab{display:none}.mbar{position:fixed;left:0;right:0;bottom:0;z-index:62;display:grid;grid-template-columns:1fr 1fr 1.2fr;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#07101e;border-top:1px solid rgba(120,200,255,.18)}.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:#e6eef6}.mbar .m1{color:#5ee08a}.mbar .m2{background:#fee500;color:#191600}.mbar .m3{background:var(--cy);color:#04121f}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
-@media(max-width:900px){
- .nl{display:none}
- .svc,.price{grid-template-columns:1fr}
- .show,.show.r,.ct{grid-template-columns:1fr;gap:32px}
- .show.r .im{order:0}
- .dlv{grid-template-columns:repeat(2,1fr)}
- .zip .zr{font-size:13px;gap:6px 12px}.zip{padding:14px}
- .proc{grid-template-columns:1fr;gap:26px}
- .proc:before{left:27px;right:auto;top:10px;bottom:10px;width:1px;height:auto}
- .pr{display:grid;grid-template-columns:56px 1fr;gap:16px;text-align:left;padding:0}
- .pr .dot{margin:0}
- .stats .wrap{grid-template-columns:repeat(2,1fr)}
- .st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}
- section{padding:84px 0}
- .hero{min-height:92vh;align-items:flex-end;padding-bottom:60px}
- .hero .bg{background-position:72% 30%;background-size:auto 62%;background-color:var(--bg)}
- .hero:before{background:linear-gradient(0deg,var(--bg) 45%,rgba(6,13,26,.55) 70%,rgba(6,13,26,.2) 100%)}
- .fr{grid-template-columns:1fr}
- .chips{margin-top:34px;gap:12px 18px}
+
+@media (max-width:900px){
+ h2{font-size:30px}
+ section{padding:72px 0}
+ .wrap{padding:0 20px}
+ #nav nav{display:none}
+ #nav .btn{margin-left:auto}
+ #top{min-height:auto;align-items:flex-start}
+ .sheet{inset:72px 10px 10px}.tb{display:none}
+ .hero{padding-top:440px;padding-bottom:64px}
+ .hero h1{font-size:40px}
+ .lead{font-size:17px}
+ .trust{font-size:14px}.trust li{padding-right:12px;margin-right:12px;margin-bottom:6px}
+ .flow{grid-template-columns:1fr;gap:0}
+ .arw{width:1px;height:24px;margin-left:24px}
+ .arw::after{right:auto;top:auto;bottom:0;left:-4px;border:4.5px solid transparent;border-top:7px solid var(--ln2);border-bottom:0}
+ .back{display:none}
+ .row{grid-template-columns:40px 1fr;gap:4px 12px}
+ .row p,.row .io{grid-column:2}.row .io{text-align:left}
+ .smp{grid-template-columns:1fr}
+ .sl{border-right:0;border-bottom:1px solid var(--ln2);display:grid;grid-template-columns:repeat(3,1fr)}
+ .sl button{padding:14px 12px;border-right:1px solid var(--ln);border-bottom:0}
+ .sl button b{font-size:15px}.sl button small{display:none}
+ .sl .dl{display:none}
+ .qa{padding:20px}.qa p b{font-size:22px}
+ .dv{grid-template-columns:1fr;gap:32px}
+ .tree{font-size:13px;padding:20px}
+ .ruler{height:auto;margin-top:32px}
+ .ruler .ax,.ruler .d{display:none}
+ .mk{position:static;transform:none;text-align:left;display:flex;gap:12px;align-items:baseline;padding:10px 0 10px 18px;border-left:2px solid var(--ac)}
+ .mk::after{display:none}
+ .steps{grid-template-columns:1fr;border:0}
+ .st{border-right:0;margin:0;padding:18px 0;border-bottom:1px solid var(--ln)}
+ .seg{display:flex}.seg button{flex:1;padding:12px 8px}
+ .pt thead{display:none}
+ .pt,.pt tbody,.pt tr,.pt td,.pt th{display:block;width:100%!important}
+ .pt tbody tr{display:none}
+ .mob-plans{display:block!important}
+ .free{grid-template-columns:1fr}
+ .ot td:nth-child(3){display:none}
+ .ot td:nth-child(2){padding:15px 0 15px 12px;text-align:right}
+ .cr{grid-template-columns:1fr 1fr}
+ .sec{grid-template-columns:1fr}
+ .sec div{border-right:0;margin:0;border-bottom:1px solid var(--ln);padding:22px 0}
+ .eng{grid-template-columns:1fr;gap:16px;padding:24px}
+ .eng .id{border:0;padding:0}
+ .fq,.ct{grid-template-columns:1fr;gap:28px}
+ form{grid-template-columns:1fr}
+ .mbar{display:grid;grid-template-columns:1fr 2fr;position:fixed;inset:auto 0 0;z-index:60;background:var(--bg);border-top:1px solid var(--ln2);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+ .mbar .btn{height:50px;justify-content:center;font-size:16px}
 }
+.mob-plans{display:none}
+.mp{border:1px solid var(--ln2);border-radius:4px;padding:22px;margin-bottom:14px}
+.mp.rec{border-color:var(--ac)}
+.mp em{font-style:normal;font:600 12px var(--mono);color:var(--ac);letter-spacing:.08em}
+.mp h3{margin:4px 0 2px}
+.mp .pr{font-size:30px;font-weight:700;margin:10px 0 4px}
+.mp .pr small{font-size:15px;font-weight:500}
+.mp .np{font-size:14px;color:var(--tx3)}
+.mp dl{margin-top:14px;font-size:15px}
+.mp dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--ln)}
+.mp dt{color:var(--tx2)}
+.mp dd{text-align:right}
 </style>
 </head>
 <body>
-<nav id="nav" class="s"><div class="wrap">
+
+<header id="nav"><div class="wrap">
  <a href="#top" class="logo"><img src="logo/nanacad-wordmark.svg" alt="NANACAD" width="166" height="26"></a>
- <div class="nl"><a href="#svc">서비스</a><a href="#work">작업 샘플</a><a href="#why">품질 관리</a><a href="#proc">작업 과정</a><a href="#price">가격</a><a href="#parts">구매품</a><a href="#faq">FAQ</a><a href="studio/">STEP 열기</a></div>
- <a href="#contact" class="btn sm" data-type="무료 샘플">첫 부품 무료</a>
-</div></nav>
+ <nav><a href="#svc">서비스</a><a href="#sample">샘플</a><a href="#proc">진행 과정</a><a href="#price">가격</a><a href="#faq">FAQ</a><a href="studio/">STEP 열기</a></nav>
+ <a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카톡 상담</a>
+</div></header>
 
-<header class="xhero" id="top">
-  <canvas id="xr"></canvas>
-  <div class="shade"></div>
-  <div class="hero-txt" id="htxt"><div class="wrap">
-   <div class="tag">2D ↔ 3D CAD 외주</div>
-   <h1>도면 한 장이면,<br><em>3D가 됩니다.</em></h1>
-   <p class="lead">2D 도면·스케치·실측 자료는 3D STEP 모델로, 3D 모델은 가공용 2D 제작 도면(DWG·PDF)으로 바꿔 드립니다. 사진만 있는 부분은 추정 치수로 따로 표시합니다. 설비·지그·기계 부품 모델링 전문입니다.</p>
-   <p class="fast">단품은 <b>다음 영업일</b>, 유닛은 <b>3영업일</b> 안에 STEP으로 드립니다. 제 사정으로 늦어지면 하루 10%씩, 최대 30%까지 깎아 드립니다.</p>
-   <div class="cta"><a href="#contact" class="btn" data-type="무료 샘플">첫 부품 1개, 무료로 3D 변환 →</a><a href="#work" class="btn g">작업 샘플 보기</a></div>
-   <div class="chips mono ko"><span>견적 당일 회신</span><span>정적 간섭 검사</span><span>STEP · DWG · PDF</span><span>NDA 가능</span></div>
-  </div></div>
-  <div class="cue mono ko" id="cue"><span></span>SCROLL</div>
-</header>
-<section id="svc">
- <div class="wrap">
-  <div class="head rv"><h2 class="xl">도면 변환부터<br>장비 전체 어셈블리까지 맡습니다</h2></div>
-  <div class="rows">
-   <div class="row rv"><div class="rn mono">01</div><h3>2D 도면 → 3D 변환</h3><p>DWG·DXF·PDF 도면을 치수 그대로 3D 솔리드로 옮깁니다. 정면·평면·측면을 교차 확인해 빠진 형상까지 찾아냅니다.</p><div class="rt mono">DWG · DXF · PDF → STEP</div></div>
-   <div class="row rv"><div class="rn mono">02</div><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 장비 전체를 조립 단위로 모델링하고 부품 구조를 정리해 드립니다. 부품표(BOM)는 요청 시 함께 드립니다.</p><div class="rt mono ko">어셈블리 · BOM 요청 시</div></div>
-   <div class="row rv"><div class="rn mono">03</div><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI·OMRON 등 구매품은 형번을 확인해 제조사에서 받은 CAD 데이터로 넣고, 장착 위치와 간섭까지 맞춥니다.</p><div class="rt mono ko">형번 확인</div></div>
-   <div class="row rv"><div class="rn mono">04</div><h3>부품 모델링·역설계</h3><p>스케치, 사진, 실측 치수만 있어도 됩니다. 지그, 브래킷, 하우징 같은 가공 부품을 만듭니다.</p><div class="rt mono ko">스케치 · 사진 · 실측</div></div>
-   <div class="row rv"><div class="rn mono">05</div><h3>3D → 가공용 부품도</h3><p>받은 STEP이나 제가 만든 3D로 가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다. 품번당 오픈가 2만원부터입니다.</p><div class="rt mono">STEP → PDF · DWG · DXF</div></div>
-   <div class="row rv"><div class="rn mono">06</div><h3>렌더 · 영상 · 프레임 · 출원 도면</h3><p>제품 렌더링, 분해·작동 영상, 알루미늄 프로파일 프레임 도면, 특허·디자인 출원용 6면도까지 3D에서 이어서 만듭니다. 출력용 STL은 +1만원입니다.</p><div class="rt mono ko">렌더 5만원~ · 영상 15만원~</div></div>
+<!-- 1. HERO -->
+<section id="top">
+ <canvas id="xr" aria-hidden="true"></canvas>
+ <div class="sheet" aria-hidden="true"><div class="tb"><span>NANACAD</span><span>2D ↔ 3D</span><span>UNIT mm · STEP AP214</span></div></div>
+ <div class="wrap hero">
+  <span class="tag">2D ↔ 3D CAD 외주</span>
+  <h1>도면 한 장이면,<span>3D가 됩니다.</span></h1>
+  <p class="lead">2D 도면은 3D STEP 모델로, 3D 모델은 가공용 2D 도면으로 바꿔 드립니다. 설비·지그·기계 부품 모델링을 맡습니다.</p>
+  <div class="cta">
+   <a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡으로 도면 보내기</a>
+   <a class="btn" href="#price">가격 보기</a>
   </div>
+  <ul class="trust"><li>견적 당일 회신</li><li>첫 부품 무료</li><li>간섭 검사 후 납품</li><li>NDA 가능</li></ul>
  </div>
 </section>
 
-<section id="real" class="scrolly">
- <div class="stage">
-  <canvas id="cv"></canvas>
-  <div class="shade"></div>
-  <div class="phase1" id="ph1"><div class="wrap">
-   
-   <h2>스크롤하면,<br>진짜 설계가 열립니다.</h2>
-   <p class="sub">제가 실제로 모델링한 장비입니다. 내려 보시면 부품 단위로 분해됩니다.</p>
-  </div></div>
-  <div class="phase2" id="ph2"><div class="wrap">
-   
-   <h2>부품 66종,<br>정적 간섭 0건.</h2>
-   <p class="sub">지금 보시는 장비는 실제로 모델링한 CAD 데이터입니다. 서보·벨트 구동부와 원점·리밋 센서까지 넣었고, 부품끼리 겹치는 곳(간섭)이 있는지 모든 조합을 자동으로 검사했습니다. 가이드·실린더·밸브·진공 패드·센서·풀리는 THK·SMC·OMRON·MISUMI에서 받은 제조사 CAD입니다.</p>
-   <div class="qa mono ko"><b>INTERFERENCE CHECK</b><span>66 COMPONENTS · STATIC CLASH 0 ✓</span></div>
-  </div></div>
-  <div id="labels"></div>
+<!-- 2. SERVICES -->
+<section id="svc"><div class="wrap">
+ <div class="sh"><b>01</b>SERVICE</div>
+ <h2>도면 변환부터<br>장비 전체 어셈블리까지.</h2>
+ <div class="flow" aria-label="작업 흐름">
+  <div class="node"><small>INPUT</small><b>2D 도면</b><i>DWG · DXF · PDF · 스케치</i></div><div class="arw"></div>
+  <div class="node hl"><small>MODEL</small><b>3D 모델</b><i>STEP · 어셈블리</i></div><div class="arw"></div>
+  <div class="node"><small>CHECK</small><b>자동 검사</b><i>간섭 · 연결 · 확인 목록</i></div><div class="arw"></div>
+  <div class="node"><small>OUTPUT</small><b>납품</b><i>STEP · DWG · PDF</i></div>
+  <div class="back"><span>3D만 있으면 → 가공용 2D 부품도</span></div>
  </div>
-</section>
-
-<section id="work">
- <div class="wrap">
-  <div class="head rv"><h2>도면 → 3D → 검사,<br>납품물 그대로 보여드립니다</h2><p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다. STEP 파일을 받아 직접 열어 보셔도 됩니다.</p></div>
-  <div class="works" id="works"></div>
-  <p class="fine">이미지 속 구매품은 제조사 CAD로 조립한 모습입니다. 내려받는 STEP·검사표·3D 뷰어는 제조사 CAD 재배포 조건 때문에 구매품을 단순 형상으로 바꾼 공개판이라 검사 숫자가 조금 다르고, 둘 다 간섭은 0건입니다.</p>
- </div>
-</section>
-
-<section id="why">
- <div class="wrap">
-  <div class="show">
-   <div class="im rv"><img src="work/explode.webp" alt="실제 CAD 장비 분해도" loading="lazy"><div class="lb mono">66 COMPONENTS · STATIC CLASH 0</div></div>
-   <div class="rv">
-    
-    <h2>보내기 전에<br>먼저 검사합니다</h2>
-    <p class="sub">모델이 예뻐 보여도 조립이 안 되면 소용없습니다. 모든 납품물은 자동 검사를 통과한 뒤에만 나갑니다. 단, 치수 정확도는 받은 도면을 기준으로 합니다.</p>
-    <ul class="ck">
-     <li><b>정적 간섭 검사</b> — 모든 솔리드 쌍의 겹침 부피를 계산합니다 (허용 0.01 mm³, 접촉은 별도 표기)</li>
-     <li><b>조립 연결성 검사</b> — 어디에도 체결되지 않고 떠 있는 부품을 찾아냅니다</li>
-     <li><b>동작 범위 간섭</b> — 스트로크 양끝 자세 검사는 요청 시 별도로 진행합니다</li>
-     <li><b>검사표 PDF 제공</b> — 무엇을 확인했는지 결과를 그대로 드립니다</li>
-    </ul>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="grid-bg" style="padding-top:40px">
- <div class="wrap">
-  <div class="show r">
-   <div class="im rv"><img src="work/unit_3d.webp" alt="Z축 그리퍼 유닛 3D 모델" loading="lazy"><div class="lb mono">UNIT · STEP</div></div>
-   <div class="rv">
-    
-    <h2>받자마자 쓸 수 있게</h2>
-    <p class="sub">원점·좌표계·부품 이름 규칙은 귀사 기준에 맞춥니다. 따로 정한 게 없으면 원점은 장비 왼쪽·앞·아래, 단위는 mm, 부품 이름은 규격까지 적습니다. 열었을 때 정리가 되어 있는 데이터를 드립니다.</p>
-   </div>
-  </div>
-  <div class="dlv" style="margin-top:56px">
-   <div class="dl rv"><div class="ext mono">.STEP</div><small>3D 모델 (AP214)</small></div>
-   <div class="dl rv"><div class="ext mono">.PNG</div><small>미리보기 이미지</small></div>
-   <div class="dl rv"><div class="ext mono">.PDF</div><small>검사표 (간섭·연결)</small></div>
-   <div class="dl rv"><div class="ext mono">.HTML</div><small>3D 뷰어 파일</small></div>
-   <div class="dl rv"><div class="ext mono">.PDF</div><small>확인 필요 목록</small></div>
-  </div>
-  <div class="zip rv"><div class="zh mono ko">NANACAD_납품.zip</div><div class="zr"><span class="mono">01_model/</span><b>품명_rev.step</b><span class="mono">02_preview/</span><b>정면·등각 미리보기 PNG</b><span class="mono">03_report/</span><b>검사표.pdf · 확인필요목록.pdf</b><span class="mono">04_viewer/</span><b>3D_viewer.html — 설치 없이 열림</b><span>요청 시</span><b>BOM.xlsx · STL</b></div><div class="zl"><a class="btn g sm" href="work/nanacad_sample_QA.pdf" target="_blank" rel="noopener">검사표 · 확인 필요 목록 견본 PDF</a><a class="btn g sm" href="work/nanacad_sample_machine.step" download>장비 STEP 견본</a></div></div>
- </div>
-</section>
-
-<section id="proc">
- <div class="wrap">
-  <div class="head rv"><h2 class="xl">도면을 보내 주시면<br>이렇게 진행합니다</h2><p class="sub">나머지는 제가 합니다. 진행 상황은 단계마다 알려 드립니다.</p></div>
-  <div class="steps">
-   <div class="stp rv"><div class="sn">01</div><h4>자료 보내기</h4><p>도면·스케치·사진과 용도, 납기</p></div>
-   <div class="stp rv"><div class="sn">02</div><h4>견적 확정</h4><p>당일 회신 (17시 이후 접수는 다음 영업일 오전 11시까지)</p></div>
-   <div class="stp rv"><div class="sn">03</div><h4>모델링</h4><p>도면 해석과 3D 작업</p></div>
-   <div class="stp rv"><div class="sn">04</div><h4>자동 검사</h4><p>간섭이 있으면 고치고, 압입처럼 일부러 겹친 곳은 목록에 적어 드립니다</p></div>
-   <div class="stp rv"><div class="sn">05</div><h4>납품·수정</h4><p>도면 기준 오류는 횟수 없이 수정, 사양 변경은 플랜별 횟수</p></div>
-  </div>
- </div>
-</section>
-
-<section id="me" class="me-scroll"><div class="me-sticky">
- <div class="wrap me">
-  <div class="me-stage">
-   <div class="me-media" id="meCard"><img class="me-po" src="me/poster.webp" alt="설계 엔지니어 김현우"><canvas id="photo3d"></canvas><video id="mev" muted playsinline loop autoplay preload="none" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video><div class="sweep"></div><div class="lb mono">ENGINEER · NANACAD</div></div>
-  </div>
-  <div class="me-txt rv">
-   
-   <h2>도면은<br>제가 직접 봅니다.</h2>
-   <div class="me-name"><b>김현우</b><span>NANACAD 설계 엔지니어</span></div>
-   <div class="tools mono ko"><span>STEP(AP214/AP242)으로 납품 · CATIA · SolidWorks · Inventor · NX · Creo · Fusion 360에서 열립니다</span></div>
-   <p class="sub">보내주신 도면은 해석부터 모델링, 검사, 납품까지 제가 처음부터 끝까지 맡습니다. 확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 목록으로 표시해 드립니다.</p>
-   <ul class="ck">
-    <li><b>한 사람이 끝까지</b> — 중간에 담당자가 바뀌지 않습니다</li>
-    <li><b>확인 필요 목록</b> — 추정한 부분은 납품 때 목록으로 따로 드립니다</li>
-    <li><b>도면 비밀 유지</b> — 받은 자료는 의뢰하신 작업에만 씁니다</li>
-   </ul>
-   <svg class="sign" viewBox="0 0 260 90" aria-label="김현우 서명"><text x="6" y="64">김현우</text></svg>
-  </div>
+ <div class="rows">
+  <div class="row"><span class="n">01</span><h3>2D 도면 → 3D 변환</h3><p>도면 치수 그대로 3D 솔리드로 옮깁니다. 정면·평면·측면을 교차 확인해 빠진 형상까지 찾아냅니다.</p><span class="io">DWG · PDF → STEP</span></div>
+  <div class="row"><span class="n">02</span><h3>설비·장비 어셈블리</h3><p>프레임, 가이드, 실린더, 센서까지 조립 단위로 모델링하고 부품 구조를 정리합니다.</p><span class="io">어셈블리 · BOM</span></div>
+  <div class="row"><span class="n">03</span><h3>구매품 CAD 반영</h3><p>THK·SMC·MISUMI 등 구매품을 형번으로 확인해 제조사 CAD로 넣고 장착 위치와 간섭까지 맞춥니다.</p><span class="io">형번 → 제조사 CAD</span></div>
+  <div class="row"><span class="n">04</span><h3>3D → 가공용 부품도</h3><p>가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다.</p><span class="io">STEP → DWG · PDF</span></div>
+  <div class="row"><span class="n">05</span><h3>역설계 · 부품 모델링</h3><p>스케치, 사진, 실측 치수만 있어도 지그·브래킷·하우징을 만듭니다. 추정한 치수는 따로 표시합니다.</p><span class="io">스케치 · 실측 → STEP</span></div>
+  <div class="row"><span class="n">06</span><h3>렌더 · 영상 · 프레임 · 출원 도면</h3><p>3D에서 이어서 제품 이미지, 분해 영상, 프로파일 프레임 도면, 출원용 6면도까지 만듭니다.</p><span class="io">PNG · MP4 · PDF</span></div>
  </div>
 </div></section>
 
-<section id="price" class="grid-bg">
- <div class="wrap">
-  <div class="head rv" style="text-align:center"><h2>2027년 1월까지 오픈가로 받습니다</h2><p class="sub" style="margin:0 auto">정확한 금액과 일정은 자료를 보고 당일 회신합니다 (17시 이후 접수는 다음 영업일 오전 11시까지). 견적은 무료입니다.</p></div>
-  <div class="free rv" id="free"><div><h3>첫 부품 1개, 무료로 3D 변환해 드립니다</h3><p>맡기기 전에 결과물부터 확인하세요. 단품 유료 작업과 같은 STEP · 미리보기 · 확인 필요 목록을 드립니다.</p><dl class="tb mono"><dt>대상</dt><dd>회사당 1회, 첫 거래</dd><dt>범위</dt><dd>단품 1개 · 외형 300mm 이내 · 치수가 다 있는 도면 1~2장</dd><dt>제외</dt><dd>어셈블리 · 구매품 반영 · BOM · 대체 검토 · 판금 전개 · 주물 · 2D 도면</dd><dt>소유</dt><dd>결과물은 의뢰처 소유, 포트폴리오 미사용</dd></dl></div><div class="fr-r"><div class="slot mono ko">무료 샘플은 매월 <b>5건</b>까지</div><a href="#contact" class="btn" data-type="무료 샘플">무료 샘플 신청하기 →</a></div></div>
-  <div class="pick rv"><span>어떤 플랜인지 모르겠다면</span><b>부품 1개</b> → 단품 · <b>조립된 모듈</b> → 유닛 · <b>장비 한 대</b> → 설비 &nbsp;·&nbsp; 그래도 헷갈리면 도면만 보내 주세요. 맞는 플랜을 골라 견적 드립니다.</div>
-  <div class="launch rv mono ko"><b>OPEN PRICE</b><span>오픈가 · 2027년 1월 31일까지 · 선착순 20건 (먼저 끝나는 쪽)</span><span>포트폴리오 공개에 동의하시면 적용 · 공개는 업종·부품 종류 수준이고, 형상 이미지는 확인받은 뒤에만 씁니다 · 비공개는 정상가</span></div>
-  <div class="price">
-   <div class="pc rv"><img class="pimg" src="work/tray_3d.webp" alt="단품 예시" loading="lazy"><div class="when">부품 <b>1개</b>만 필요할 때</div><h3>단품 부품</h3><p class="ex">예) 브래킷, 지그 블록, 커버, 트레이처럼 한 덩어리로 가공하는 부품</p><div class="amt" data-price="part">4만원~<small> 오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">각형 가공품 1개 · 도면 2장 기준<br>형상 난이도와 자료 형태에 따라 가산</div><ul><li>2D 도면 → 3D STEP</li><li>미리보기 이미지</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 1회 무료</li></ul><a href="#contact" class="btn g" data-type="단품 부품">견적 받기</a></div>
-   <div class="pc hot rv"><img class="pimg" src="work/unit_3d.webp" alt="유닛 예시" loading="lazy"><div class="when">부품 <b>여러 개가 조립된 모듈</b>일 때</div><h3>유닛 어셈블리</h3><p class="ex">예) 그리퍼 유닛, 실린더 모듈, 컨베이어 스토퍼처럼 기능 하나를 하는 묶음</p><div class="amt" data-price="unit">19만원~<small> 오픈가</small><i class="np">2027년 2월부터 35만원~</i></div><div class="ds">가공품 10개 · 구매품 5종 기준<br>가공품 1개 추가마다 정상가 3만원 (오픈가는 같은 비율로 낮아집니다)</div><ul><li>어셈블리 3D STEP</li><li>구매품 5종까지 제조사 CAD 반영</li><li>정적 간섭 검사 + 검사표 PDF</li><li>3D 뷰어 파일 (HTML)</li><li>도면 기준 오류 수정 무제한</li><li>사양 변경 2회 무료</li></ul><a href="#contact" class="btn" data-type="유닛 어셈블리">견적 받기</a></div>
-   <div class="pc rv"><img class="pimg" src="work/machine_3d.webp" alt="설비 예시" loading="lazy"><div class="when"><b>장비 한 대를 통째로</b> 그릴 때</div><h3>설비 전체</h3><p class="ex">예) 픽앤플레이스 장비, 검사기, 지그 테이블처럼 프레임부터 구동부까지 전부</p><div class="amt" data-price="line">90만원~<small> 오픈가</small><i class="np">2027년 2월부터 150만원~</i></div><div class="ds">부품 50개 기준 · 서브어셈블리 구조 정리<br>10개 추가마다 정상가 20만원 (오픈가는 같은 비율로 낮아집니다) · 일정은 견적 때 확정</div><ul><li>장비 전체 어셈블리</li><li>부품 구조 정리 · 구매품 제조사 CAD 반영</li><li>전체 자동 검사</li><li>가공용 부품도 품번당 +1만원~</li><li>일정 맞춤 진행</li></ul><a href="#contact" class="btn g" data-type="설비 전체">견적 받기</a></div>
+<!-- 3. SAMPLES -->
+<section id="sample"><div class="wrap">
+ <div class="sh"><b>02</b>SAMPLE</div>
+ <h2>받기 전에,<br>결과물부터 확인하세요.</h2>
+ <p class="sub">NANACAD가 직접 만든 샘플 프로젝트입니다. 고객 도면은 비밀 유지를 위해 공개하지 않습니다.</p>
+ <div class="smp">
+  <div class="sl" id="sl">
+   <button class="on" data-k="tray"><b>부품 트레이</b><small>단품 · 260×140×20 mm</small></button>
+   <button data-k="unit"><b>진공 그리퍼 유닛</b><small>유닛 · 부품 14종</small></button>
+   <button data-k="machine"><b>갠트리 장비</b><small>설비 · 부품 66종</small></button>
+   <div class="dl" id="sdl"></div>
   </div>
-  <p class="note">오픈가 기간이 끝나면 아래 작은 글씨의 가격이 적용됩니다 · 긴급(+30%): 단품 당일 · 유닛 24시간, 하루 1건 · 단품은 12시 전 접수와 자료 완비, 유닛은 가공품 10개 이하일 때만 · 부가세 포함 여부는 견적서에 함께 적어 드립니다 · 정확한 금액은 자료와 형번 확인 후 당일 회신합니다 · 건축 설계는 하지 않습니다</p>
-  <div class="cmpw rv"><table class="cmp">
-   <thead><tr><th></th><th>단품 부품</th><th>유닛 어셈블리</th><th>설비 전체</th></tr></thead>
+  <div class="sv">
+   <div class="vt" id="vt"><button class="on" data-v="dwg">도면</button><button data-v="3d">3D</button><button data-v="qa">검사 결과</button></div>
+   <div class="pane" id="pane">
+    <img class="on" data-v="dwg" alt="샘플 도면">
+    <img data-v="3d" alt="샘플 3D 모델" loading="lazy">
+    <div class="qa" data-v="qa"><p>부품 수<b id="qn">1종</b></p><p>정적 간섭<b class="ok">0건 ✓</b></p><p>단위 · 원점<b>mm · 왼쪽 앞 아래</b></p><p>납품 형식<b>STEP</b></p></div>
+   </div>
+  </div>
+ </div>
+ <p class="cap">STEP 파일을 받아 쓰시는 CAD에서 열어 보시거나, <a class="tl" href="studio/">3D 작업실</a>에서 설치 없이 바로 돌려 보실 수 있습니다.</p>
+</div></section>
+
+<!-- 4. DELIVERY -->
+<section id="why"><div class="wrap">
+ <div class="sh"><b>03</b>DELIVERY</div>
+ <h2>열면 바로 쓰는<br>납품 폴더.</h2>
+ <div class="dv">
+  <div class="tree" aria-label="납품 폴더 구성"><b>NANACAD_납품.zip</b><br>
+   ├─ 01_model/ <em>품명_rev.step</em><br>
+   ├─ 02_preview/ <em>정면 · 등각 PNG</em><br>
+   ├─ 03_report/ <em>검사표.pdf · 확인필요목록.pdf</em><br>
+   └─ 04_viewer/ <em>3D_viewer.html</em><br>
+   <em>요청 시 BOM.xlsx · STL</em></div>
+  <ul class="chk">
+   <li><b>정적 간섭 검사</b><span>모든 부품 쌍의 겹침 부피를 계산합니다.</span></li>
+   <li><b>조립 연결성 검사</b><span>어디에도 체결되지 않고 떠 있는 부품을 찾아냅니다.</span></li>
+   <li><b>확인 필요 목록</b><span>도면에 없어 추정한 치수는 목록으로 따로 드립니다.</span></li>
+   <li><b>귀사 기준 적용</b><span>원점, 좌표계, 부품 이름 규칙, 표제란 양식을 맞춥니다.</span></li>
+  </ul>
+ </div>
+ <p class="cap"><a class="tl" href="work/nanacad_sample_QA.pdf">검사표 · 확인 필요 목록 견본 PDF</a></p>
+</div></section>
+
+<!-- 5. PROCESS -->
+<section id="proc"><div class="wrap">
+ <div class="sh"><b>04</b>PROCESS</div>
+ <h2>보내 주시면,<br>나머지는 제가 합니다.</h2>
+ <div class="ruler" aria-label="납기 (영업일)">
+  <div class="ax"></div>
+  <span class="d" style="left:0;transform:none">D0</span><span class="d" style="left:10%">D+1</span><span class="d" style="left:30%">D+3</span><span class="d" style="left:50%">D+5</span><span class="d" style="left:70%">D+7</span><span class="d" style="left:100%;transform:translateX(-100%)">D+10 영업일</span>
+  <div class="mk first" style="left:0;transform:none;text-align:left"><b>견적 회신</b><small>접수 당일</small></div>
+  <div class="mk" style="left:10%"><b>단품</b><small>다음 영업일</small></div>
+  <div class="mk" style="left:30%"><b>유닛</b><small>3영업일</small></div>
+  <div class="mk bar" style="left:70%;right:0;transform:none;text-align:center"><b>설비 전체</b><small>7~10영업일부터</small></div>
+ </div>
+ <div class="steps">
+  <div class="st"><span class="n">01</span><h3>자료 보내기</h3><p>도면·스케치·사진과 용도, 희망 납기를 알려 주세요.</p></div>
+  <div class="st"><span class="n">02</span><h3>견적 확정</h3><p>당일 회신합니다. 17시 이후 접수는 다음 영업일 오전 11시까지.</p></div>
+  <div class="st"><span class="n">03</span><h3>모델링</h3><p>확인할 치수는 착수 후 2시간 안에 한 번에 모아 여쭙니다.</p></div>
+  <div class="st"><span class="n">04</span><h3>검사</h3><p>간섭과 연결을 검사하고, 일부러 겹친 곳은 목록에 적습니다.</p></div>
+  <div class="st"><span class="n">05</span><h3>납품 · 수정</h3><p>도면과 다르게 만든 부분은 횟수 제한 없이 고칩니다.</p></div>
+ </div>
+ <p class="cap">제 사정으로 약속일을 넘기면 하루당 10%, 최대 30%까지 작업비를 깎아 드립니다.</p>
+</div></section>
+
+<!-- 6. PRICE -->
+<section id="price"><div class="wrap">
+ <div class="sh"><b>05</b>PRICE</div>
+ <h2>건별로 맡기거나,<br>월 단위로 계약하세요.</h2>
+ <div class="seg" role="tablist"><button class="on" data-t="once" role="tab">건별 의뢰</button><button data-t="month" role="tab">월 계약</button></div>
+
+ <div id="t-once">
+  <table class="pt">
+   <thead><tr><th></th>
+    <th><h3>단품 부품</h3><span>브래킷, 지그 블록, 커버처럼 한 덩어리 부품</span></th>
+    <th><h3>유닛 어셈블리</h3><span>그리퍼, 실린더 모듈처럼 기능 하나를 하는 묶음</span></th>
+    <th><h3>설비 전체</h3><span>프레임부터 구동부까지 장비 한 대</span></th></tr></thead>
    <tbody>
-    <tr><td>오픈가</td><td><b>4만원~</b></td><td><b>19만원~</b></td><td><b>90만원~</b></td></tr>
-    <tr><td>2027년 2월부터</td><td>8만원~</td><td>35만원~</td><td>150만원~</td></tr>
-    <tr><td>납기 (영업일)</td><td><b>1일</b></td><td><b>3일</b> · 가공품 10개를 넘으면 10개 단위로 +1일</td><td>7~10일부터 · 견적 때 확정</td></tr>
-    <tr><td>도면 기준 오류 수정</td><td>무제한</td><td>무제한</td><td>무제한</td></tr>
-    <tr><td>사양 변경 무료</td><td>1회</td><td>2회</td><td>협의</td></tr>
-    <tr><td>STEP · 미리보기 PNG</td><td>●</td><td>●</td><td>●</td></tr>
-    <tr><td>확인 필요 목록</td><td>●</td><td>●</td><td>●</td></tr>
-    <tr><td>정적 간섭 검사표 PDF</td><td>—</td><td>●</td><td>●</td></tr>
-    <tr><td>3D 뷰어 파일 (HTML)</td><td>—</td><td>●</td><td>●</td></tr>
-    <tr><td>BOM (부품표)</td><td>—</td><td>요청 시</td><td>요청 시</td></tr>
-    <tr><td>납기 지연 시</td><td colspan="3">하루당 10% 할인, 최대 30% (제 사정으로 늦어진 경우만 · 치수·형번 확인 답변을 기다린 기간과 사양 변경은 제외)</td></tr>
-    <tr><td>긴급 (+30%, 하루 1건)</td><td>당일 납품</td><td>24시간</td><td>—</td></tr>
-   </tbody></table></div>
+    <tr><th>가격 (VAT 별도)</th><td><span class="pr">4<small>만원~</small></span><span class="np">정가 8만원~</span></td><td><span class="pr">19<small>만원~</small></span><span class="np">정가 35만원~</span></td><td><span class="pr">90<small>만원~</small></span><span class="np">정가 150만원~</span></td></tr>
+    <tr><th>기준</th><td>가공품 1개 · 도면 2장</td><td>가공품 10개 · 구매품 5종</td><td>부품 50개</td></tr>
+    <tr><th>납기</th><td>다음 영업일</td><td>3영업일</td><td>7~10영업일부터</td></tr>
+    <tr><th>사양 변경 무료</th><td>1회</td><td>2회</td><td>협의</td></tr>
+    <tr><th>납품물</th><td>STEP · 미리보기 · 확인 필요 목록</td><td>+ 간섭 검사표 · 3D 뷰어</td><td>+ 부품 구조 정리 · 전체 검사</td></tr>
+   </tbody>
+  </table>
+  <div class="mob-plans">
+   <div class="mp"><h3>단품 부품</h3><div class="pr">4<small>만원~</small></div><div class="np">정가 8만원~ · VAT 별도</div><dl><div><dt>기준</dt><dd>가공품 1개 · 도면 2장</dd></div><div><dt>납기</dt><dd>다음 영업일</dd></div><div><dt>사양 변경 무료</dt><dd>1회</dd></div></dl></div>
+   <div class="mp"><h3>유닛 어셈블리</h3><div class="pr">19<small>만원~</small></div><div class="np">정가 35만원~ · VAT 별도</div><dl><div><dt>기준</dt><dd>가공품 10개 · 구매품 5종</dd></div><div><dt>납기</dt><dd>3영업일</dd></div><div><dt>사양 변경 무료</dt><dd>2회</dd></div></dl></div>
+   <div class="mp"><h3>설비 전체</h3><div class="pr">90<small>만원~</small></div><div class="np">정가 150만원~ · VAT 별도</div><dl><div><dt>기준</dt><dd>부품 50개</dd></div><div><dt>납기</dt><dd>7~10영업일부터</dd></div><div><dt>사양 변경 무료</dt><dd>협의</dd></div></dl></div>
+  </div>
+  <ul class="pnote">
+   <li>큰 글씨는 오픈가입니다. 포트폴리오 공개에 동의하신 의뢰에 2027년 1월 31일까지 적용하고, 비공개 의뢰는 정가로 받습니다.</li>
+   <li>정확한 금액과 납기는 자료를 보고 당일 회신합니다. 견적은 무료입니다.</li>
+   <li>긴급(+30%): 단품 당일, 유닛 24시간. 하루 1건만 받습니다.</li>
+  </ul>
 
-  <div class="addon" id="parts">
-   <div class="head rv"><h2>구매품이 들어가는 일도 맡기세요</h2><p class="sub" style="margin:0 auto">모델링에 구매품 정리까지 묶어서 해 드립니다. 부품 구매와 발주는 고객님 계정에서 직접 하시고, 저는 설계 데이터만 만듭니다.</p></div>
-   <div class="price">
-    <div class="pc rv"><div class="when">형번은 정했는데 <b>3D에 박스로만</b> 들어가 있을 때</div><h3>구매품 CAD 반영 + 발주용 BOM</h3><p class="who">LM 가이드, 실린더, 센서, 풀리 같은 구매품을 제조사에서 공개한 CAD로 바꿔 실제 장착 위치에 조립합니다. 구매품과 가공품을 나눈 BOM 엑셀을 같이 드립니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">형번 10종까지 · 1종 추가마다 5천원 · 1~2영업일<br>유닛·설비 작업에는 구매품 CAD 반영이 들어 있고, 발주용 BOM 엑셀만 +3만원~ / +10만원~</div><ul><li>제조사 CAD 조립 · 볼트 체결면 확인</li><li>간섭 검사</li><li>BOM 엑셀 (메이커 · 형번 · 수량)</li><li>SMC · CKD · Festo 공압 부품 포함</li></ul><a href="#contact" class="btn g" data-type="구매품 CAD·BOM">견적 받기</a></div>
-    <div class="pc hot rv"><div class="when"><b>2D 도면만</b> 있어서 meviy를 못 쓰고 계실 때</div><h3>meviy 견적용 3D 변환</h3><p class="who">미스미 meviy는 3D를 올리면 대부분의 가공품 견적과 납기가 바로 나오는 서비스입니다. 2D 도면을 meviy가 읽기 좋은 STEP으로 만들어 드립니다.</p><div class="amt">4만원~<small>오픈가</small><i class="np">2027년 2월부터 8만원~</i></div><div class="ds">판금 · 절삭 플레이트 · 선반 가공품 1개 · 1영업일<br>판금 전개 확인 +1~2만원 · 같은 장비 5개 이상 묶음가</div><ul><li>탭 · 관통홀 구분 모델링</li><li>재질 · 표면처리 · 공차 입력 메모</li><li>견적과 주문은 고객님 계정에서 직접</li></ul><a href="#contact" class="btn" data-type="meviy용 3D 변환">견적 받기</a></div>
-    <div class="pc rv"><div class="when">쓰던 부품이 <b>단종됐거나 납기가 너무 길</b> 때</div><h3>단종품 대체 + 브래킷 수정</h3><p class="who">기존 형번을 기준으로 대체 후보 2~3개를 스트로크, 취부 피치, 포트 위치로 비교해 드립니다. 고르신 부품에 맞춰 브래킷과 어댑터 플레이트를 새로 모델링합니다.</p><div class="amt">9만원~<small>오픈가</small><i class="np">2027년 2월부터 18만원~</i></div><div class="ds">대체 1건 + 브래킷 1~2개 · 2~3영업일<br>유닛 단위 교체는 유닛 어셈블리 가격으로</div><ul><li>대체 후보 비교표 (검토안)</li><li>선택하신 부품 CAD 반영</li><li>어댑터 · 브래킷 3D STEP</li><li>간섭 검사</li></ul><a href="#contact" class="btn g" data-type="단종품 대체">견적 받기</a></div>
-   </div>
-   <div class="rule rv"><b>미리 알려 드립니다.</b> 부품 구매나 발주 대행은 하지 않습니다. 형번은 고객님이 정하신 것 또는 제가 드린 검토안 중 고객님이 확정하신 것으로 진행하며, 최종 사양과 적합성 판단은 고객님 몫입니다. 제조사 CAD는 각 제조사 이용 조건이 허용하는 범위에서 납품 어셈블리 안에서만 쓰고, 따로 배포하지 않습니다. 원하시면 고객님 계정으로 받은 원본 CAD를 주셔도 됩니다.</div>
+  <div class="free">
+   <div><h3>첫 부품 1개는 무료로 3D 변환해 드립니다.</h3><p>회사당 1회 · 외형 300mm 이내 단품 · 치수가 다 있는 도면 1~2장 · 결과물은 의뢰처 소유</p></div>
+   <a class="btn ac" href="#contact" data-type="첫 부품 무료">무료로 맡겨 보기</a>
   </div>
 
-  <div class="addon" id="dwg">
-   <div class="head rv"><h2>3D는 있는데 가공업체에 넘길 도면이 없을 때</h2><p class="sub" style="margin:0 auto">받은 STEP으로 가공업체가 바로 견적 내고 깎을 수 있는 2D 부품도를 그립니다. 품번 1개, A3 1장 기준입니다.</p></div>
-   <div class="price">
-    <div class="pc rv"><div class="when">각형·구멍 위주의 <b>단순한 부품</b></div><h3>부품도 · 단순</h3><p class="who">플레이트, 블록, 스페이서처럼 외형과 구멍 위치가 주된 부품입니다.</p><div class="amt">2만원<small>오픈가</small><i class="np">2027년 2월부터 4만원</i></div><div class="ds">품번 1개 · A3 1장<br>1~5품번 1~2영업일 · 10품번 3영업일</div><ul><li>3면도 · 가공 치수</li><li>탭 · 관통홀 표기</li><li>일반공차 (KS B ISO 2768-m 등)</li><li>재질 · 표면처리 · 열처리 기입</li></ul><a href="#contact" class="btn g" data-type="가공용 부품도">견적 받기</a></div>
-    <div class="pc hot rv"><div class="when">포켓·단차가 있어 <b>단면이 필요한</b> 부품</div><h3>부품도 · 보통</h3><p class="who">포켓, 카운터보어, 단차가 있어 단면도 1~2개로 보여 줘야 하는 부품입니다.</p><div class="amt">3만원<small>오픈가</small><i class="np">2027년 2월부터 6만원</i></div><div class="ds">품번 1개 · A3 1장 · 단면 1~2개<br>3D를 같이 맡기시면 품번당 1만원~</div><ul><li>보조 · 단면도 포함</li><li>검토용 PDF 먼저 확인</li><li>확정 후 DWG · DXF 납품</li><li>고객 표제란 양식 적용</li></ul><a href="#contact" class="btn" data-type="가공용 부품도">견적 받기</a></div>
-    <div class="pc rv"><div class="when">시트 2장 이상, <b>홀 패턴이 많은</b> 부품</div><h3>부품도 · 복잡</h3><p class="who">하우징, 베이스 플레이트처럼 면이 많고 구멍 패턴이 많은 부품입니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">시트 2장 이상 · 견적 때 확정<br>같은 장비 10품번 이상은 묶음가 · 10품번마다 +1영업일</div><ul><li>상세도 · 단면도 여러 개</li><li>기능 치수 · 기준면 확인</li><li>검토용 PDF → DWG · DXF</li><li>설계 오류 의심 부분 표시</li></ul><a href="#contact" class="btn g" data-type="가공용 부품도">견적 받기</a></div>
-   </div>
-   <div class="rule rv"><b>미리 알려 드립니다.</b> 도면은 받은 3D 형상 그대로 그립니다. 설계 오류로 보이는 부분은 표시해서 알려 드리지만 임의로 고치지 않으며, 최종 사양과 공차 판단은 고객님 몫입니다. 끼워맞춤 공차, 기하공차(GD&amp;T), 용접도, 조립도·BOM, 판금 전개도는 별도 협의입니다. 3D는 STEP · IGES · Parasolid로 보내 주시고, 재질 · 표면처리 · 수량을 같이 알려 주세요.</div>
-  </div>
-
-  <div class="addon" id="extra">
-   <div class="head rv"><h2>3D가 있으면 이런 것도 만들어 드립니다</h2><p class="sub" style="margin:0 auto">제가 만든 3D나 고객님이 가진 STEP을 그대로 써서, 프레임 도면 · 영업용 영상 · 제품 이미지 · 출원용 도면까지 이어서 맡기실 수 있습니다.</p></div>
-   <div class="price p2">
-    <div class="pc rv"><div class="when">설비 프레임을 <b>알루미늄 프로파일</b>로 짤 때</div><h3>프로파일 프레임 도면 + 절단 리스트</h3><p class="who">프로파일 프레임을 3D로 조립하고, 가공처에 바로 넘길 절단 · 탭 리스트와 체결 부품 BOM을 엑셀로 정리합니다.</p><div class="amt">12만원~<small>오픈가</small><i class="np">2027년 2월부터 20만원~</i></div><div class="ds">부재 30개 이하 프레임 1식 · 3영업일<br>부재 10개 추가마다 정상가 5만원</div><ul><li>프레임 3D STEP · 조립도 PDF</li><li>절단 길이 · 탭 위치 리스트 (엑셀)</li><li>브래킷 · 볼트 · 너트 BOM</li><li>강도 · 처짐 검토는 포함하지 않습니다</li></ul><a href="#contact" class="btn g" data-type="프로파일 프레임">견적 받기</a></div>
-    <div class="pc hot rv"><div class="when">전시회나 영업 자료에 <b>내부 구조를 보여 주고</b> 싶을 때</div><h3>3D 분해 · 작동 영상</h3><p class="who">고객님 STEP으로 부품이 분해되고 다시 조립되는 장면, 실린더와 축이 움직이는 장면을 영상으로 만듭니다.</p><div class="amt">15만원~<small>오픈가</small><i class="np">2027년 2월부터 30만원~</i></div><div class="ds">30초 · 1080p 1편 · 5영업일<br>콘티 확인 후 제작 · 길이 추가 견적</div><ul><li>콘티 (장면 구성) 먼저 확인</li><li>분해 · 조립 · 작동 애니메이션</li><li>MP4 납품 · 수정 2회</li><li>자막 · 배경음은 협의</li></ul><a href="#contact" class="btn " data-type="분해·작동 영상">견적 받기</a></div>
-    <div class="pc rv"><div class="when">샘플 없이 <b>제품 이미지</b>가 먼저 필요할 때</div><h3>제품 렌더링</h3><p class="who">3D 데이터로 실사에 가까운 제품 이미지를 만듭니다. 카탈로그, 제안서, 상세페이지에 쓰실 수 있습니다.</p><div class="amt">5만원~<small>오픈가</small><i class="np">2027년 2월부터 10만원~</i></div><div class="ds">3컷 · 흰 배경 · 4K · 2영업일<br>1컷 추가 1.5만원 · 배경 합성은 협의</div><ul><li>재질 · 색상 지정 반영</li><li>각도 3컷</li><li>PNG 고해상도 납품</li><li>수정 2회</li></ul><a href="#contact" class="btn g" data-type="제품 렌더링">견적 받기</a></div>
-    <div class="pc rv"><div class="when">특허 · 디자인 출원에 <b>도면이 필요할</b> 때</div><h3>출원용 도면 (6면도 + 사시도)</h3><p class="who">3D에서 정면 · 배면 · 좌우 · 평면 · 저면도와 사시도를 흑백 선도로 뽑아 드립니다.</p><div class="amt">7만원~<small>오픈가</small><i class="np">2027년 2월부터 12만원~</i></div><div class="ds">3D 1건 기준 · 3영업일<br>3D가 없으면 모델링 비용 별도</div><ul><li>6면도 + 사시도</li><li>흑백 선도 PNG · PDF</li><li>출원 서식 크기 맞춤</li><li>출원서 · 청구항 작성은 하지 않습니다</li></ul><a href="#contact" class="btn g" data-type="출원용 도면">견적 받기</a></div>
-   </div>
-   <div class="rule rv"><b>미리 알려 드립니다.</b> 프레임은 고객님이 정한 사양대로 그리며 강도 계산은 하지 않습니다. 출원 여부와 권리 범위 판단은 변리사 몫이고, 저는 도면 작성까지만 합니다. 3D 프린팅용 STL은 모든 작업에 +1만원으로 함께 드립니다.</div>
-   <div class="xs rv">
-    <figure class="xv"><video id="xvid" muted loop playsinline preload="none" poster="mech/explode_poster.webp" aria-label="갠트리 장비 분해·조립 영상 샘플"></video><figcaption>분해 · 조립 영상 샘플 (14초)</figcaption></figure>
-    <figure><img src="work/render_unit1.webp" alt="흡착 그리퍼 유닛 제품 렌더링 1" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 1</figcaption></figure>
-    <figure><img src="work/render_unit2.webp" alt="흡착 그리퍼 유닛 제품 렌더링 2" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 2</figcaption></figure>
-    <figure><img src="work/render_machine.webp" alt="갠트리 장비 제품 렌더링" loading="lazy" width="720" height="540"><figcaption>제품 렌더링 샘플 3</figcaption></figure>
-    <p class="xsn">위 샘플은 이 사이트의 갠트리 장비 3D 모델로 만든 예시입니다. 실제 의뢰는 고객님 3D로 같은 방식으로 작업합니다.</p>
-   </div>
-  </div>
-
-  <div class="calc2 rv" id="est">
-   <div class="ce-l">
-    
-    <h3>대략 얼마인지 먼저 계산해 보세요</h3>
-    <div class="seg" id="eP"><button type="button" data-p="part" class="on">단품 부품</button><button type="button" data-p="unit">유닛 어셈블리</button><button type="button" data-p="line">설비 전체</button></div>
-    <div class="eg" data-for="part"><label>도면 장수 <b id="eSv">2</b>장<input type="range" id="eS" min="1" max="8" value="2"></label>
-     <label>형상 난이도<select id="eD"><option value="0">단순 (각형·구멍 위주)</option><option value="3">보통 (곡면·포켓 여러 개)</option><option value="10">복잡 (자유곡면·다수 홀 패턴)</option></select></label><label class="ckd"><input type="checkbox" id="eDw"> 가공용 부품도도 같이 (+1만원~)</label></div>
-    <div class="eg" data-for="unit" hidden><label>가공품 수 <b id="eMv">10</b>개<input type="range" id="eM" min="2" max="40" value="10"></label>
-     <label>구매품 종류 <b id="eBv">5</b>종<input type="range" id="eB" min="0" max="20" value="5"></label></div>
-    <div class="eg" data-for="line" hidden><label>전체 부품 수 <b id="eNv">50</b>종<input type="range" id="eN" min="20" max="300" step="10" value="50"></label></div>
-    <label>자료 형태<select id="eSrc"><option value="1">치수가 다 있는 도면</option><option value="1.3">스케치·사진·실측 (+30%)</option></select></label>
-    <div class="ck2"><label><input type="checkbox" id="eU"> 긴급: 단품 당일 · 유닛 24시간 (+30%)</label><label><input type="checkbox" id="eO" checked> 포트폴리오 공개 동의 (오픈가 적용)</label></div>
-   </div>
-   <div class="ce-r">
-    <small class="mono ko">예상 견적 (VAT 별도)</small>
-    <div class="big" id="eOut">4 ~ 5만원</div>
-    <div class="sm" id="eNote">정상가 기준 8 ~ 10만원 · 1영업일</div>
-    <button type="button" class="btn" id="eGo" style="width:100%;justify-content:center;margin-top:18px">이 조건으로 견적 요청 →</button>
-    <p class="fine">계산 결과는 참고용입니다. 도면과 구매품 형번을 확인한 뒤 확정 금액과 납기를 당일 회신합니다.</p>
-    <div class="exs"><b class="mono ko">계산 예시</b><span>브래킷 1개 · 도면 2장 · 단순 → 오픈가 약 4~5만원</span><span>그리퍼 유닛 · 가공품 8개 + 구매품 4종 → 약 19~24만원</span><span>픽앤플레이스 장비 · 부품 70종 → 약 114~143만원</span></div>
-   </div>
+  <div class="et">
+   <h3>3D가 있으면 이어서 맡기실 수 있는 일</h3>
+   <table class="ot">
+    <thead><tr><th>항목</th><th style="padding-left:24px">오픈가~</th><th>기준</th></tr></thead>
+    <tbody>
+     <tr><td>가공용 부품도 · 단순 / 보통 / 복잡</td><td>2 / 3 / 5만원</td><td>품번 1개 · A3 1장 · 3D를 같이 맡기면 품번당 1만원~</td></tr>
+     <tr><td>구매품 CAD 반영 + 발주용 BOM</td><td>5만원</td><td>형번 10종 · 1~2영업일</td></tr>
+     <tr><td>meviy 견적용 3D 변환</td><td>4만원</td><td>가공품 1개 · 1영업일</td></tr>
+     <tr><td>단종품 대체 + 브래킷 수정</td><td>9만원</td><td>대체 1건 + 브래킷 1~2개 · 2~3영업일</td></tr>
+     <tr><td>프로파일 프레임 도면 + 절단 리스트</td><td>12만원</td><td>부재 30개 이하 · 3영업일</td></tr>
+     <tr><td>3D 분해 · 작동 영상</td><td>15만원</td><td>30초 1080p · 5영업일</td></tr>
+     <tr><td>제품 렌더링</td><td>5만원</td><td>3컷 · 흰 배경 4K · 2영업일</td></tr>
+     <tr><td>출원용 도면 (6면도 + 사시도)</td><td>7만원</td><td>3D 1건 · 3영업일</td></tr>
+     <tr><td>3D 프린팅용 STL</td><td>+1만원</td><td>모든 작업에 추가 가능</td></tr>
+    </tbody>
+   </table>
+   <p class="pnote">정가는 오픈가의 약 2배입니다. 강도 계산, 기하공차, 용접도, 부품 구매 대행은 하지 않습니다.</p>
   </div>
  </div>
-</section>
 
-<section id="mech">
- <div class="wrap mech">
-  <div class="mv rv">
-   <video id="gearv" muted playsinline loop preload="none" poster="mech/poster.webp"></video>
-   <div class="mtag mono ko">SECTION A–A · 실시간 기어비 그대로 회전</div>
-   <div class="mleg mono ko"><span><i style="background:#9e4d12"></i>단면 (고정부)</span><span><i style="background:#c9ced6"></i>태양·유성기어</span><span><i style="background:#1d5aa0"></i>캐리어 (출력)</span></div>
+ <div id="t-month" hidden>
+  <p class="pilot"><b>PILOT</b>월 계약은 지금 파일럿 고객을 받고 있습니다. 첫 달은 1개월만 계약하고, 끝난 뒤 계속할지 정하시면 됩니다.</p>
+  <table class="pt">
+   <thead><tr><th></th>
+    <th><h3>베이직</h3><span>부품·도면이 매달 조금씩 나오는 팀</span></th>
+    <th class="rec"><em>추천</em><h3>스탠다드</h3><span>유닛 단위 작업이 꾸준한 설계팀</span></th>
+    <th><h3>팀</h3><span>설비 한 대 규모를 나눠 맡기는 경우</span></th></tr></thead>
+   <tbody>
+    <tr><th>월 요금 (VAT 별도)</th><td><span class="pr">49<small>만원</small></span></td><td class="rec"><span class="pr">99<small>만원</small></span></td><td><span class="pr">190<small>만원</small></span><span class="np">상담 후 계약</span></td></tr>
+    <tr><th>월 크레딧</th><td>80</td><td class="rec">180</td><td>360</td></tr>
+    <tr><th>예를 들면</th><td>단품 5개 + 부품도 5장 + 렌더 1건</td><td class="rec">유닛 3건 + 단품 9개</td><td>설비 1식 + 부품도 일부</td></tr>
+    <tr><th>동시 진행</th><td>1건</td><td class="rec">2건</td><td>3건</td></tr>
+    <tr><th>긴급 처리</th><td>월 1회</td><td class="rec">월 2회</td><td>월 4회</td></tr>
+    <tr><th>영상 · 설비</th><td class="dim">—</td><td class="rec">영상 가능</td><td>둘 다 가능</td></tr>
+    <tr><th>초과 사용</th><td>크레딧당 6,700원</td><td class="rec">크레딧당 6,050원</td><td>크레딧당 5,800원</td></tr>
+   </tbody>
+  </table>
+  <div class="mob-plans">
+   <div class="mp rec"><em>추천</em><h3>스탠다드</h3><div class="pr">99<small>만원 / 월</small></div><div class="np">VAT 별도 · 유닛 단위 작업이 꾸준한 설계팀</div><dl><div><dt>월 크레딧</dt><dd>180</dd></div><div><dt>예를 들면</dt><dd>유닛 3건 + 단품 9개</dd></div><div><dt>동시 진행</dt><dd>2건</dd></div><div><dt>긴급 처리</dt><dd>월 2회</dd></div><div><dt>초과 사용</dt><dd>크레딧당 6,050원</dd></div></dl></div>
+   <div class="mp"><h3>베이직</h3><div class="pr">49<small>만원 / 월</small></div><div class="np">VAT 별도 · 부품·도면이 매달 조금씩 나오는 팀</div><dl><div><dt>월 크레딧</dt><dd>80</dd></div><div><dt>예를 들면</dt><dd>단품 5개 + 부품도 5장 + 렌더 1건</dd></div><div><dt>동시 진행</dt><dd>1건</dd></div><div><dt>긴급 처리</dt><dd>월 1회</dd></div><div><dt>초과 사용</dt><dd>크레딧당 6,700원</dd></div></dl></div>
+   <div class="mp"><h3>팀</h3><div class="pr">190<small>만원 / 월</small></div><div class="np">VAT 별도 · 상담 후 계약</div><dl><div><dt>월 크레딧</dt><dd>360</dd></div><div><dt>동시 진행</dt><dd>3건</dd></div><div><dt>영상 · 설비</dt><dd>둘 다 가능</dd></div><div><dt>초과 사용</dt><dd>크레딧당 5,800원</dd></div></dl></div>
   </div>
-  <div class="mt rv">
-   
-   <h2>치형까지<br>계산해서 그립니다.</h2>
-   <p class="sub">인벌류트 치형을 직접 계산해 모델링한 1단 유성기어 감속기입니다. 링기어는 하우징에 고정, 태양기어로 입력, 캐리어로 출력합니다. 영상 속 기어도 실제 기어비대로 돌아갑니다.</p>
-   <dl class="spec mono ko">
-    <dt>모듈 · 압력각</dt><dd>m 1.5 · α 20°</dd>
-    <dt>잇수</dt><dd>Zs 12 · Zp 18 ×3 · Zr 48 <small>(태양기어 12잇수는 표준 치형이면 언더컷이 생기는 잇수라, 제작 시 +0.3 전위를 줍니다)</small></dd>
-    <dt>감속비</dt><dd>i = 1 + Zr/Zs = <b>5.0</b></dd>
-    <dt>중심거리</dt><dd>a = m(Zs+Zp)/2 = 22.5 mm</dd>
-    <dt>동축 조건</dt><dd>Zr = Zs + 2Zp → 48 = 12 + 36 <em>OK</em></dd>
-    <dt>조립 조건</dt><dd>(Zs+Zr)/N = 60/3 = 20 <em>정수 OK</em></dd>
-    <dt>베어링</dt><dd>입력 6001 · 출력 6003 · 유성 니들 HK1012</dd>
-   </dl>
-   <div class="calc">
-    <div class="ch mono ko">200W 서보에 물리면? <small>(앞 장비의 X축 모터 기준)</small></div>
-    <label class="mono ko">입력 회전수 <b id="cN">3000</b> rpm<input type="range" id="cIn" min="300" max="3000" step="100" value="3000"></label>
-    <div class="cg">
-     <div><small>출력 회전수</small><b id="oN">600</b><u>rpm</u></div>
-     <div><small>출력 토크 (η 0.97)</small><b id="oT">3.10</b><u>N·m</u></div>
-     <div><small>유성기어 자전 (캐리어 기준)</small><b id="oP">1600</b><u>rpm</u></div>
-     <div><small>태양기어 피치원 속도</small><b id="oV">2.83</b><u>m/s</u></div>
-    </div>
-    <p class="fine">입력 토크는 200W급 서보 정격 0.64 N·m 기준이고, 모터 축은 커플링으로 φ12 입력축에 잇는다고 봤습니다. 계산식은 그대로 공개하고, 실제 설계에서는 치면 강도·수명 검토를 따로 합니다.</p>
+  <div class="cr" aria-label="크레딧 환산">
+   <div>단품 모델링<b>8~18</b></div><div>유닛 어셈블리<b>35~</b></div><div>가공용 부품도<b>4~10</b></div><div>3D와 같이 맡긴 부품도<b>2</b></div>
+   <div>제품 렌더링<b>10</b></div><div>출원용 도면<b>12</b></div><div>프로파일 프레임<b>20</b></div><div>분해 · 작동 영상<b>30</b></div>
+  </div>
+  <ul class="pnote">
+   <li>1크레딧은 정가 1만원어치 작업입니다. 견적 없이 바로 착수하고, 쓴 크레딧은 매달 내역으로 정리해 드립니다.</li>
+   <li>남은 크레딧은 월 크레딧의 50%까지 다음 달로 한 번 넘겨 쓰실 수 있습니다.</li>
+   <li>정식 계약은 최소 3개월, 이후 한 달 단위로 연장합니다. 해지는 30일 전에 알려 주시면 됩니다.</li>
+   <li>매달 초 선불입니다. 계약서·견적서·NDA는 상담 때 함께 보내 드립니다.</li>
+  </ul>
+  <div class="cta"><a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">월 계약 상담하기</a><a class="btn" href="#contact" data-type="월 계약 상담">문의 남기기</a></div>
+ </div>
+</div></section>
+
+<!-- 7. SECURITY + ENGINEER -->
+<section id="secure"><div class="wrap">
+ <div class="sh"><b>06</b>SECURITY</div>
+ <h2>도면은<br>맡기신 일에만 씁니다.</h2>
+ <div class="sec">
+  <div><small>NDA</small><h3>비밀유지계약 먼저</h3><p>요청하시면 작업 전에 NDA를 맺습니다. 귀사 양식도 됩니다.</p></div>
+  <div><small>DELETE</small><h3>납품 후 자료 삭제</h3><p>납품 확정 후 30일 보관한 뒤 삭제합니다. 요청하시면 바로 지웁니다.</p></div>
+  <div><small>OWNER</small><h3>결과물은 의뢰처 소유</h3><p>납품한 모델과 도면의 권리는 의뢰하신 곳에 있습니다.</p></div>
+  <div><small>PUBLIC</small><h3>공개는 동의한 건만</h3><p>동의하신 건도 업종·부품 종류 정도만 밝히고, 원본은 공개하지 않습니다.</p></div>
+ </div>
+ <div class="eng">
+  <div class="id">ENGINEER<b>김현우</b>NANACAD 대표</div>
+  <p>접수부터 검수, 납품까지 <b>한 사람이 끝까지 책임집니다.</b> 중간에 담당자가 바뀌지 않고, 확인이 필요한 치수는 먼저 여쭙습니다. 납품은 STEP(AP214·AP242)으로 드리며 CATIA, SolidWorks, Inventor, NX, Creo, Fusion 360에서 열립니다.</p>
+ </div>
+ <p class="cap">받지 않는 작업: 금형 설계 · 구조해석(FEA) · PCB 설계 · 건축·토목 설계</p>
+</div></section>
+
+<!-- 8. FAQ -->
+<section id="faq"><div class="wrap fq">
+ <div><div class="sh"><b>07</b>FAQ</div><h2>자주 묻는<br>질문</h2></div>
+ <div>
+  <details><summary>어떤 자료를 보내면 되나요?</summary><p>DWG, DXF, PDF 도면이 가장 좋습니다. 도면이 없으면 손 스케치, 사진, 실측 치수로도 작업할 수 있습니다. 구매품 형번을 알고 계시면 같이 알려 주세요.</p></details>
+  <details><summary>납품 파일은 어떤 CAD에서 열리나요?</summary><p>기본은 STEP(AP214)입니다. CATIA, SolidWorks, Inventor, Siemens NX, Creo, Fusion 360 등 대부분의 CAD에서 바로 열립니다. 출력용 STL도 함께 드릴 수 있습니다.</p></details>
+  <details><summary>약속한 날보다 늦어지면요?</summary><p>늦어질 것 같으면 약속일 하루 전까지 이유와 새 일정을 먼저 알려 드립니다. 제 사정으로 약속일을 넘기면 하루당 10%씩, 최대 30%까지 작업비를 깎아 드립니다. 치수 확인 답변을 기다린 기간과 사양 변경은 빠집니다.</p></details>
+  <details><summary>수정은 어디까지 무료인가요?</summary><p>도면과 다르게 만든 부분은 횟수 제한 없이 고쳐 드립니다. 치수나 구성이 바뀌는 사양 변경은 단품 1회, 유닛 2회까지 무료입니다.</p></details>
+  <details><summary>도면에 없는 부분은 어떻게 하나요?</summary><p>확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 "확인 필요 목록"에 따로 표시해 납품합니다.</p></details>
+  <details><summary>월 계약은 건별과 무엇이 다른가요?</summary><p>매번 견적과 결재를 거치지 않고 바로 착수합니다. 정가보다 40% 이상 낮은 단가로 매달 정해진 크레딧만큼 맡기실 수 있고, 남은 크레딧은 절반까지 다음 달로 넘어갑니다.</p></details>
+  <details><summary>결제와 증빙은 어떻게 하나요?</summary><p>결제는 계좌이체입니다. 증빙 방식과 부가세, 선금·잔금 비율은 견적서에 함께 적어 드립니다. 거래처 등록에 필요한 서류도 요청하시면 보내 드립니다.</p></details>
+ </div>
+</div></section>
+
+<!-- 9. CONTACT -->
+<section id="contact"><div class="wrap">
+ <div class="sh"><b>08</b>CONTACT</div>
+ <h2>도면 보내고<br><span class="ac">무료 견적</span> 받기.</h2>
+ <div class="ct">
+  <div>
+   <p class="sub" style="margin:0 0 28px">카카오톡으로 도면 사진이나 파일을 바로 보내 주시는 게 가장 빠릅니다. 당일 금액과 납기를 회신드립니다.</p>
+   <div class="big">
+    <a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡으로 도면 보내기</a>
+    <a class="btn" href="tel:01047976699">전화 010-4797-6699</a>
    </div>
-   <a class="btn g sm" href="mech/nanacad_planetary_i5.zip" download style="margin-top:18px">감속기 STEP 받기 · ZIP 2.9MB</a>
-  </div>
- </div>
-</section>
-
-<section id="view3d">
- <div class="wrap">
-  <div class="vhead rv"><div><h2>이미지 말고,<br>직접 돌려 보세요.</h2></div>
-   <p class="sub">위에서 받은 STEP 샘플과 같은 모델입니다. 드래그해서 돌리고, 분해하고, 부품을 눌러 이름을 확인해 보세요. 가지고 계신 STEP·STL 파일도 여기서 바로 열어 볼 수 있습니다. 치수 측정 · 단면 · 부품 목록이 필요하면 <a href="studio/">3D 작업실(STEP 파일 열기)</a>을 써 보세요.</p></div>
-  <div class="v3 rv" id="v3d">
-   <div class="vtabs mono ko" id="vTabs"><button data-k="planetary" class="on">유성기어 감속기</button><button data-k="gantry">갠트리 장비</button><button data-k="file">내 파일 열기 ↑</button></div>
-   <canvas id="v3dc"></canvas>
-   <button class="vgate" id="vGate" type="button">눌러서 3D 조작하기</button>
-   <div class="vdrop mono ko" id="vDrop">여기에 놓으면 이 브라우저 안에서만 열립니다</div>
-   <div class="vinfo" id="vInfo">부품을 누르면 이름이 보입니다</div>
-   <div class="vbar">
-    <label class="mono ko">분해<input type="range" id="vExp" min="0" max="100" value="0"></label>
-    <label class="mono ko vchk"><input type="checkbox" id="vSec" checked>단면 보기</label>
-    <button type="button" class="mono ko" id="vReset">처음 위치</button>
-   </div>
-   <div class="vstat mono ko" id="vStat">3D 뷰어 준비 중…</div>
-   <input type="file" id="vFile" accept=".step,.stp,.iges,.igs,.stl,.glb" hidden>
-  </div>
-  <p class="fine" id="vMsg">내 파일 열기: STEP·STP·IGES·STL·GLB를 지원합니다. 파일은 서버로 올라가지 않고 이 기기의 브라우저 안에서만 처리됩니다.</p>
- </div>
-</section>
-
-<section id="secure">
- <div class="wrap">
-  <div class="head rv"><h2>도면은 맡기신 일에만 씁니다</h2></div>
-  <div class="secg">
-   <div class="sc rv"><b class="mono">NDA</b><h4>비밀유지계약 먼저</h4><p>요청하시면 작업 전에 NDA를 맺습니다. 귀사 양식으로도 가능합니다.</p></div>
-   <div class="sc rv"><b class="mono">DELETE</b><h4>납품 후 자료 삭제</h4><p>받은 도면과 작업 파일은 납품 확정 후 30일 보관한 뒤 삭제합니다. 요청하시면 바로 지웁니다.</p></div>
-   <div class="sc rv"><b class="mono">OWNER</b><h4>결과물은 의뢰처 소유</h4><p>납품한 모델과 도면의 권리는 의뢰하신 곳에 있습니다. 제3자에게 공유하거나 판매하지 않습니다.</p></div>
-   <div class="sc rv"><b class="mono">PUBLIC</b><h4>공개는 동의한 건만</h4><p>포트폴리오 공개에 동의하신 건도 업종·부품 종류 정도만 밝히고, 원본 도면은 공개하지 않습니다.</p></div>
-  </div>
-  <p class="fine rv" style="margin-top:18px">받지 않는 작업: 금형 설계 · 구조해석(FEA) · PCB 설계 · 건축·토목 설계</p>
- </div>
-</section>
-
-<section id="faq">
- <div class="wrap">
-  <div class="faqg"><div class="head rv" style="text-align:center"><h2>자주 묻는<br>질문</h2></div>
-  <div class="faq rv">
-   <details><summary>어떤 자료를 보내면 되나요?</summary><p>DWG, DXF, PDF 도면이 가장 좋습니다. 도면이 없으면 손 스케치, 사진, 실측 치수로도 작업할 수 있습니다. 구매품 형번을 알고 계시면 같이 알려 주세요.</p></details>
-   <details><summary>납품 파일 형식은 무엇인가요?</summary><p>기본은 STEP(AP214)입니다. CATIA, SolidWorks, Inventor, Siemens NX, Creo, Fusion 360 등 대부분의 CAD에서 바로 열립니다. 출력용 STL이 필요하시면 함께 드립니다.</p></details>
-   <details><summary>보통 얼마나 걸리나요?</summary><p>단품 부품은 1영업일, 유닛 어셈블리는 3영업일(가공품 10개 기준, 10개 늘 때마다 +1일), 설비 전체는 7~10영업일부터이며 견적 때 날짜를 확정합니다. 납기는 자료와 구매품 형번이 확정되고 발주를 확인한 때부터 셉니다. 치수 확인 질문에 답을 기다리는 동안은 납기에서 빠지므로, 확인할 점은 착수 후 2시간 안에 한 번에 모아 여쭙니다. 확인이 필요 없는 부분부터 먼저 보내 드릴 수도 있습니다.</p></details>
-   <details><summary>약속한 날보다 늦어지면요?</summary><p>늦어질 것 같으면 약속일 하루 전까지 이유와 새 일정을 먼저 알려 드립니다. 제 사정으로 약속일을 넘기면 하루당 10%씩, 최대 30%까지 작업비를 깎아 드립니다. 치수 확인이나 형번 확정 답변을 기다리는 기간, 사양이 바뀐 경우, 제조사가 CAD를 제공하지 않거나 제조사 사이트가 멈춘 경우는 빠집니다. 일이 일찍 끝나면 약속일을 기다리지 않고 바로 보내 드립니다.</p></details>
-   <details><summary>부품 구매도 대신 해 주나요?</summary><p>아니요. 저는 모델링과 BOM 같은 설계 데이터만 만듭니다. 미스미, meviy, 훼스토 같은 곳의 견적·발주·결제는 고객님 계정에서 직접 하셔야 합니다. 고객님 도면을 제 계정으로 meviy에 올리는 일도 하지 않습니다.</p></details>
-   <details><summary>대체 부품은 누가 정하나요?</summary><p>제가 후보를 두세 가지 비교해서 검토안으로 드리고, 최종 선택은 고객님께서 하십니다. 부하나 사용 조건이 특수하면 제조사 기술 상담도 함께 받아 보시길 권합니다.</p></details>
-   <details><summary>도면이 외부로 나가지 않나요?</summary><p>받은 도면과 작업물은 의뢰하신 작업에만 씁니다. 허락 없이 포트폴리오나 다른 곳에 쓰지 않고, 필요하면 비밀유지계약(NDA)도 맺습니다.</p></details>
-   <details><summary>수정은 어디까지 무료인가요?</summary><p>제가 도면과 다르게 만든 부분은 횟수 제한 없이 고쳐 드립니다. 치수나 구성이 바뀌는 사양 변경은 단품 1회, 유닛 2회까지 무료이고, 그 이상은 범위를 보고 따로 말씀드립니다.</p></details>
-   <details><summary>도면에 없는 부분은 어떻게 하나요?</summary><p>확인이 필요한 치수는 먼저 여쭙고, 부득이 추정한 부분은 "확인 필요 목록"에 따로 표시해 납품합니다. 위 견본 PDF 2쪽이 그 예시입니다.</p></details>
-   <details><summary>세금계산서와 결제는 어떻게 하나요?</summary><p>결제는 계좌이체입니다. 증빙 방식과 부가세 포함 여부, 선금·잔금 비율은 견적서에 함께 적어 드립니다.</p></details>
-  </div>
- </div></div>
-</section>
-
-<section id="contact" class="grid-bg">
- <div class="wrap ct">
-  <div class="rv">
-   
-   <h2>도면 보내고<br>무료 견적 받기</h2>
-   <p class="sub">아래 내용을 남겨 주시면 자료를 보고 당일 금액과 납기를 회신드립니다. 17시 이후 접수는 다음 영업일 오전 11시까지 회신합니다.</p>
-   <div class="cinfo" style="margin-top:30px">
-    <div><small>전화 · 문자</small><a class="tel" href="tel:01047976699"><b>010-4797-6699</b></a><small style="display:block;margin-top:4px">평일 9~18시 · 통화가 어려우면 문자로 남겨 주세요</small></div>
-    <div><small>카카오톡</small><button type="button" id="kkBtn" class="btn kakao sm" style="margin-top:8px">카카오톡으로 상담하기</button></div>
-    <div><small>소개서</small><a href="work/nanacad_intro.pdf" target="_blank" rel="noopener"><b>서비스 소개서 1장 (PDF) ↓</b></a></div>
-    <div><small>응답 시간</small><b>당일 회신 (17시 이후 접수는 다음 영업일 오전 11시까지)</b></div>
-    <div><small>운영</small><b>NANACAD · 설계 엔지니어 김현우</b></div>
+   <div class="ci">
+    <div><span>응답</span><b>당일 회신 · 17시 이후는 다음 날 11시까지</b></div>
+    <div><span>운영 시간</span><b>평일 9~18시</b></div>
+    <div><span>소개서</span><a class="tl" href="work/nanacad_intro.pdf">서비스 소개서 PDF</a></div>
    </div>
   </div>
-  <form id="qf" class="rv">
-   <div class="fr"><div class="f"><label for="f-name">성함 *</label><input id="f-name" name="name" autocomplete="name" required></div><div class="f"><label for="f-co">회사명</label><input id="f-co" name="company" autocomplete="organization"></div></div>
-   <div class="fr"><div class="f"><label for="f-tel">연락처 *</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" required></div><div class="f"><label for="f-em">이메일</label><input id="f-em" name="email" type="email" autocomplete="email"></div></div>
-   <div class="f"><label>작업 종류</label><div class="pill" id="types">
-    <label><input type="checkbox" value="무료 샘플"><span>첫 부품 무료 샘플</span></label>
-    <label><input type="checkbox" value="2D→3D 변환"><span>2D→3D 변환</span></label>
-    <label><input type="checkbox" value="단품 부품"><span>단품 부품</span></label>
-    <label><input type="checkbox" value="유닛 어셈블리"><span>유닛 어셈블리</span></label>
-    <label><input type="checkbox" value="설비 전체"><span>설비 전체</span></label>
-    <label><input type="checkbox" value="구매품 CAD·BOM"><span>구매품 CAD·BOM</span></label>
-    <label><input type="checkbox" value="meviy용 3D 변환"><span>meviy용 3D 변환</span></label>
-    <label><input type="checkbox" value="단종품 대체"><span>단종품 대체</span></label>
-    <label><input type="checkbox" value="가공용 부품도"><span>가공용 부품도</span></label>
-    <label><input type="checkbox" value="프로파일 프레임"><span>프로파일 프레임</span></label>
-    <label><input type="checkbox" value="분해·작동 영상"><span>분해·작동 영상</span></label>
-    <label><input type="checkbox" value="제품 렌더링"><span>제품 렌더링</span></label>
-    <label><input type="checkbox" value="출원용 도면"><span>출원용 도면</span></label>
-    <label><input type="checkbox" value="STL 변환"><span>STL 변환</span></label>
-   </div></div>
-   <details class="more" id="more"><summary>상세 조건 (선택)</summary>
-   <div class="fr"><div class="f"><label for="f-due">희망 납기</label><select id="f-due" name="due"><option>협의 가능</option><option>긴급 (단품 당일 · 유닛 24시간)</option><option>1주 이내</option><option>2주 이내</option><option>한 달 이내</option></select></div><div class="f"><label for="f-src">자료 형태</label><select id="f-src" name="src"><option>DWG / DXF</option><option>PDF 도면</option><option>스케치·사진</option><option>실물 (실측 필요)</option><option>기타</option></select></div></div>
-   <div class="fr"><div class="f"><label for="f-use">용도</label><select id="f-use" name="use"><option>제작</option><option>설비 배치·검토</option><option>제안·발표</option><option>기타</option></select></div><div class="f"><label for="f-lvl">세부 수준</label><select id="f-lvl" name="lvl"><option>주요 부품까지</option><option>외형만</option><option>볼트까지</option></select></div></div>
-   <div class="fr"><div class="f"><label for="f-dim">치수 기준</label><select id="f-dim" name="dim"><option>도면 치수</option><option>실측값</option><option>사진 비율 추정</option></select></div><div class="f"><label for="f-pf">포트폴리오 사용</label><select id="f-pf" name="pf"><option>공개 안 함 (정상가)</option><option>공개 허용 (오픈가 적용)</option></select></div></div>
-   <div class="f"><label for="f-pn">구매품 형번</label><input id="f-pn" name="pn" placeholder="예) SMC MGPM20-50, THK HSR15 (모르면 비워 두셔도 됩니다)"></div>
-   </details>
-   <div class="f"><label for="f-msg">작업 내용</label><textarea id="f-msg" name="msg" placeholder="예) 공압 픽앤플레이스 유닛 도면 3장, 구매품 Festo 실린더 포함. STEP으로 받고 싶습니다."></textarea></div>
-   <label class="agree"><input type="checkbox" id="qfAgree" required><span>개인정보 수집·이용에 동의합니다 (필수)<small>수집 항목: 성함·연락처(필수), 회사명·이메일(선택) · 목적: 견적 회신과 작업 진행 · 보관: 거래가 없으면 6개월 안에 삭제합니다. 동의하지 않으셔도 되지만, 그 경우 견적 회신을 드릴 수 없습니다.</small></span></label>
-   <button class="btn" id="qfBtn" style="width:100%;justify-content:center;padding:16px">견적 요청 보내기 →</button>
-   <p class="fine pcguide">PC에서는 요청 내용이 복사됩니다. 복사한 내용을 <b>010-4797-6699</b> 문자나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널 상담</a>에 붙여 넣어 보내 주세요.</p>
-   <p class="fine" id="qfMsg">휴대폰에서는 문자 앱이 열리고 내용이 자동으로 채워집니다. 도면 사진은 문자나 카카오톡 채널(NANACAD)로 함께 보내 주세요.</p>
+  <form id="qf">
+   <label>성함 *<input name="name" required autocomplete="name"></label>
+   <label>연락처 *<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+   <label>회사명<input name="company" autocomplete="organization"></label>
+   <label>작업 종류<select name="type" id="qtype">
+    <option>첫 부품 무료</option><option>2D→3D 변환</option><option>단품 부품</option><option>유닛 어셈블리</option><option>설비 전체</option><option>가공용 부품도</option><option>구매품 CAD·BOM</option><option>렌더·영상·프레임·출원 도면</option><option>월 계약 상담</option><option>기타</option></select></label>
+   <label class="full">작업 내용 · 희망 납기<textarea name="msg" placeholder="예) 브래킷 2개, 도면 PDF 있음, 다음 주 수요일까지"></textarea></label>
+   <label class="agree full"><input type="checkbox" required>개인정보 수집·이용에 동의합니다 (필수). 성함·연락처는 견적 회신에만 쓰고, 거래가 없으면 6개월 안에 삭제합니다.</label>
+   <button class="btn ac full" id="qfBtn">견적 요청 보내기 →</button>
+   <p id="qfMsg" class="full">도면 파일은 카카오톡이나 문자로 함께 보내 주세요.</p>
   </form>
  </div>
-</section>
+</div></section>
 
+<footer><div class="wrap">
+ <span>NANACAD · 대표 김현우 · 010-4797-6699</span>
+ <span>MISUMI, meviy, SMC, THK, OMRON 등은 각 회사의 상표이며 NANACAD와 제휴 관계가 없습니다.</span>
+ <span>© 2026 NANACAD · 나나토피아</span>
+</div></footer>
 
-<footer><div class="wrap"><div>© 2026 NANACAD · 나나토피아 (NANATOPIA)</div><div>도면 한 장이면, 3D가 됩니다.</div></div><div class="wrap tm">MISUMI, meviy, Festo, SMC, THK, OMRON 등은 각 회사의 상표입니다. NANACAD는 해당 회사와 제휴 관계가 없습니다.</div></footer>
-<div class="mbar" role="navigation" aria-label="빠른 연락"><a href="tel:01047976699" class="m1"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>전화</a><a href="https://pf.kakao.com/_QaaeX/chat" class="m2" target="_blank" rel="noopener">카톡 상담</a><a href="#contact" class="m3" data-type="무료 샘플">첫 부품 무료</a></div>
-<a href="https://pf.kakao.com/_QaaeX/chat" class="kfab" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span>카톡 상담</span></a>
+<div class="mbar"><a class="btn" href="tel:01047976699">전화</a><a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카톡으로 도면 보내기</a></div>
 
 <script>
-const nav=document.getElementById('nav');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
-function qMode(){const free=document.querySelector('#types input[value="무료 샘플"]').checked;if(free)document.getElementById('more').open=false;const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);document.getElementById('qfBtn').textContent=(free?'무료 샘플 신청':'견적 요청')+(mob?' 문자로 보내기 →':' 내용 복사하기 →')}
-document.querySelectorAll('#types input').forEach(c=>c.addEventListener('change',qMode));qMode();
-document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{
- document.querySelectorAll('#types input').forEach(c=>c.checked=c.value===a.dataset.type);qMode();
-}));
+const KAKAO_URL='https://pf.kakao.com/_QaaeX/chat',PHONE='01047976699';
+// price tabs
+const tabs=document.querySelectorAll('.seg button');
+function showT(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.getElementById('t-once').hidden=t!=='once';document.getElementById('t-month').hidden=t!=='month'}
+tabs.forEach(b=>b.onclick=()=>{showT(b.dataset.t);history.replaceState(null,'',b.dataset.t==='month'?'#price-monthly':'#price')});
+if(location.hash==='#price-monthly'){showT('month');setTimeout(()=>document.getElementById('price').scrollIntoView(),50)}
+// samples
+const S={tray:{n:'1종',step:'nanacad_sample_tray.step',mb:'0.5',t:'부품 트레이'},unit:{n:'14종',step:'nanacad_sample_unit.step',mb:'1.0',t:'진공 그리퍼 유닛'},machine:{n:'66종',step:'nanacad_sample_machine.step',mb:'8.5',t:'갠트리 장비'}};
+const pane=document.getElementById('pane');
+function sample(k){const s=S[k];pane.querySelector('[data-v=dwg]').src='work/'+k+'_dwg.webp';pane.querySelector('[data-v="3d"]').src='work/'+k+'_3d.webp';
+ document.getElementById('qn').textContent=s.n;document.getElementById('sdl').innerHTML=`${s.t} 파일<a class="tl" href="work/${s.step}" download>STEP 받기 · ${s.mb}MB</a>`;
+ document.querySelectorAll('#sl button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+document.querySelectorAll('#sl button').forEach(b=>b.onclick=()=>sample(b.dataset.k));sample('tray');
+document.querySelectorAll('#vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#vt button').forEach(x=>x.classList.toggle('on',x===b));pane.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===b.dataset.v))});
+// form
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('qtype');[...s.options].forEach(o=>{if(o.text===a.dataset.type)s.value=o.text})}));
+const isMob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+document.getElementById('qfBtn').textContent=isMob?'문자로 견적 요청 보내기 →':'요청 내용 복사하기 →';
 document.getElementById('qf').addEventListener('submit',async e=>{
- e.preventDefault();const f=e.target,d=new FormData(f);
- const t=[...document.querySelectorAll('#types input:checked')].map(c=>c.value).join(', ')||'-';
- const body=`[NANACAD 견적 요청]\n성함: ${d.get('name')}\n회사: ${d.get('company')||'-'}\n연락처: ${d.get('phone')}\n이메일: ${d.get('email')||'-'}\n작업: ${t}\n납기: ${d.get('due')}\n자료: ${d.get('src')}\n용도: ${d.get('use')}\n세부 수준: ${d.get('lvl')}\n치수 기준: ${d.get('dim')}\n구매품 형번: ${d.get('pn')||'-'}\n포트폴리오 사용: ${d.get('pf')}\n내용: ${d.get('msg')||'-'}`;
- if(/Android|iPhone|iPad/i.test(navigator.userAgent)){location.href=`sms:${PHONE}${/iPhone|iPad/i.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;return}
- let ok=true;try{await navigator.clipboard.writeText(body)}catch(x){ok=false}
- const qm=document.getElementById('qfMsg');
- if(ok)qm.innerHTML='요청 내용이 복사됐습니다. <b>010-4797-6699</b>로 문자를 보내시거나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널</a>에 붙여넣어 보내 주세요.';
- else{qm.innerHTML='자동 복사가 되지 않았습니다. 아래 내용을 복사해 <b>010-4797-6699</b> 문자나 <a href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 보내 주세요.';const ta=document.createElement('textarea');ta.value=body;ta.readOnly=true;ta.rows=8;ta.style.cssText='width:100%;margin-top:10px';qm.after(ta);ta.select()}
+ e.preventDefault();const d=new FormData(e.target);
+ const body=`[NANACAD 견적 요청]\n성함: ${d.get('name')}\n회사: ${d.get('company')||'-'}\n연락처: ${d.get('phone')}\n작업: ${d.get('type')}\n내용: ${d.get('msg')||'-'}`;
+ if(isMob){location.href=`sms:${PHONE}${/iPhone|iPad/i.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;return}
+ const m=document.getElementById('qfMsg');
+ try{await navigator.clipboard.writeText(body);m.innerHTML=`요청 내용이 복사됐습니다. <a class="tl" href="${KAKAO_URL}" target="_blank" rel="noopener">카카오톡 채널</a>에 붙여 넣거나 010-4797-6699로 문자를 보내 주세요.`}
+ catch(x){m.textContent='자동 복사가 되지 않았습니다. 아래 내용을 복사해 카카오톡이나 문자로 보내 주세요.';const t=document.createElement('textarea');t.value=body;t.rows=6;m.after(t);t.select()}
 });
-
-const KAKAO_URL='https://pf.kakao.com/_QaaeX/chat';
-const PHONE='01047976699';
-document.getElementById('kkBtn').onclick=()=>open(KAKAO_URL,'_blank');
-// ===== planetary calculator + lazy video =====
-(function(){const Zs=12,Zp=18,Zr=48,i=1+Zr/Zs,T=0.64,eta=0.97,ds=1.5*Zs;
- const $=id=>document.getElementById(id),inp=$('cIn');if(!inp)return;
- const f=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
- function up(){const n=+inp.value,nc=n/i;$('cN').textContent=f(n,0);$('oN').textContent=f(nc,0);$('oT').textContent=f(T*i*eta,2);
-  $('oP').textContent=f(Math.abs((n-nc)*Zs/Zp),0);$('oV').textContent=f(Math.PI*ds*n/60000,2)}
- inp.addEventListener('input',up);up();
- const v=$('gearv');new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/gear.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v);
-})();
-(function(){const v=document.getElementById('xvid');if(!v)return;new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src){v.src='mech/explode_sample.mp4'}v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px'}).observe(v)})();
-// ===== lazy 3D viewer =====
-(function(){const s=document.getElementById('view3d');if(!s)return;let go=false;
- const load=()=>{if(go)return;go=true;import('./viewer/app.js').catch(()=>{const b=document.getElementById('v3d');b.querySelectorAll('canvas,.vgate,.vbar,.vtabs,.vinfo,.vdrop').forEach(e=>e.style.display='none');const im=new Image();im.src='work/machine_3d.webp';im.alt='갠트리 장비 렌더 이미지';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';b.prepend(im);document.getElementById('vStat').textContent='이 PC에서는 3D 뷰어를 열 수 없어 렌더 이미지로 대신 보여 드립니다. 위 샘플의 STEP 파일을 받아 쓰시는 CAD에서 열어 보실 수 있습니다.'})};
- if(matchMedia('(max-width:900px)').matches){const g=document.getElementById('vGate');g.textContent='눌러서 3D 불러오기 (약 1.6MB)';document.getElementById('vStat').textContent='데이터를 아끼려고 누르실 때 불러옵니다.';g.addEventListener('click',()=>{window.__v3dTap=true;g.textContent='불러오는 중…';load()},{once:true});return}
- new IntersectionObserver(es=>{if(es[0].isIntersecting)load()},{rootMargin:'400px'}).observe(s);})();
-// ===== quick estimate =====
-(function(){const $=id=>document.getElementById(id);if(!$('est'))return;let P='part';
- const R={part:.5,unit:19/35,line:.6},W={part:'납기 1영업일',unit:'납기 3영업일',line:'납기 7~10영업일부터 · 견적 때 확정'};
- const r5=v=>v<20?Math.round(v*2)/2:Math.round(v);
- function calc(){let n;
-  if(P==='part')n=8+Math.max(0,$('eS').value-2)*2+ +$('eD').value+($('eDw').checked?2:0);
-  else if(P==='unit')n=35+Math.max(0,$('eM').value-10)*3+Math.max(0,$('eB').value-5)*1;
-  else n=150+Math.ceil(Math.max(0,$('eN').value-50)/10)*20;
-  n*=+$('eSrc').value; const UOK=P==='part'||(P==='unit'&&$('eM').value<=10); if($('eU').checked&&UOK)n*=1.3;
-  const o=$('eO').checked,v=o?n*R[P]:n,lo=r5(v),hi=r5(v*1.25);
-  $('eOut').textContent=`${lo} ~ ${hi}만원`;const U=$('eU').checked;let w=W[P];if(P==='unit'){const x=Math.ceil(Math.max(0,$('eM').value-10)/10);w=`납기 ${3+x}영업일`}if(U&&P==='part')w='당일 납품 (12시 전 접수·자료 완비)';if(U&&P==='unit')w=$('eM').value>10?'긴급은 가공품 10개 이하만 가능':'24시간 납품 (형번·제조사 CAD 확정)';$('eNote').textContent=(o?`정상가 기준 ${r5(n)} ~ ${r5(n*1.25)}만원 · `:'정상가 · ')+w+(P==='line'&&U?' · 설비는 긴급 없음':'')+(P==='part'&&$('eDw').checked?' · 부품도 포함 (검토용 PDF 확인 후 확정)':'');
-  ['eS','eM','eB','eN'].forEach(k=>$(k+'v').textContent=$(k).value);return{lo,hi,o}}
- document.querySelectorAll('#eP button').forEach(b=>b.onclick=()=>{P=b.dataset.p;document.querySelectorAll('#eP button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.eg').forEach(g=>g.hidden=g.dataset.for!==P);calc()});
- document.querySelectorAll('#est input,#est select').forEach(e=>e.addEventListener('input',calc));calc();
- $('eGo').onclick=()=>{const c=calc(),name={part:'단품 부품',unit:'유닛 어셈블리',line:'설비 전체'}[P];
-  document.querySelectorAll('#types input').forEach(x=>x.checked=x.value===name||(P==='part'&&$('eDw').checked&&x.value==='가공용 부품도'));if(typeof qMode==='function')qMode();
-  const pf=document.querySelector('select[name=pf]');if(pf)pf.selectedIndex=c.o?1:0;
-  if($('eU').checked&&(P==='part'||(P==='unit'&&$('eM').value<=10))){const d=document.querySelector('select[name=due]');if(d)d.selectedIndex=1}
-  if($('eSrc').value!=='1'){const s=document.querySelector('select[name=src]');if(s)s.selectedIndex=2}
-  const m=document.querySelector('textarea[name=msg]');const det=P==='part'?`도면 ${$('eS').value}장, 난이도 ${$('eD').selectedOptions[0].text.split(' ')[0]}${$('eDw').checked?', 가공용 부품도 포함':''}`:P==='unit'?`가공품 ${$('eM').value}개, 구매품 ${$('eB').value}종`:`부품 약 ${$('eN').value}종`;
-  m.value=`[사이트 계산기] ${name} · ${det} · 예상 ${c.lo}~${c.hi}만원${c.o?' (오픈가)':''}\n`+m.value.replace(/^\[사이트 계산기\].*\n/,'');
-  document.getElementById('contact').scrollIntoView({behavior:'smooth'})};
-})();
-// ===== samples =====
-const WORKS=[
- {k:'tray',t:'POM 6구 부품 트레이',s:'단품 가공품 · 260×140×20 mm · 치수·공차 포함 도면',n:1,step:'nanacad_sample_tray.step',mb:'0.5',tab:'도면'},
- {k:'unit',t:'Z축 진공 그리퍼 유닛',s:'유닛 어셈블리 · 부품 14종',n:14,step:'nanacad_sample_unit.step',mb:'1.0',tab:'외형도'},
- {k:'machine',t:'갠트리 픽앤플레이스 장비',s:'설비 전체 · 부품 66종 · 서브어셈블리 5개',n:66,step:'nanacad_sample_machine.step',mb:'8.5',tab:'외형도'}];
-document.getElementById('works').innerHTML=WORKS.map(w=>`<div class="wk rv"><div class="tabs"><button class="on" data-v="dwg">${w.tab}</button><button data-v="3d">3D</button><button data-v="qa">검사</button></div>
-<div class="pane"><img class="on" data-v="dwg" src="work/${w.k}_dwg.webp" alt="${w.t} 도면" loading="lazy"><img data-v="3d" src="work/${w.k}_3d.webp" alt="${w.t} 3D" loading="lazy">
-<div class="qa2" data-v="qa"><p>부품 수<b>${w.n}종</b></p><p>정적 간섭<b>0건 ✓</b></p><p>단위 · 원점<b>mm · 왼쪽 앞 아래</b></p><p>납품 형식<b>STEP</b></p></div></div>
-<div class="meta"><h3>${w.t}</h3><small>${w.s}</small><br><a class="dl2" href="work/${w.step}" download>STEP 받기 · ${w.mb}MB</a></div></div>`).join('');
-document.querySelectorAll('.wk').forEach(c=>c.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
- c.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- c.querySelectorAll('.pane [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===b.dataset.v));}));
-document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
-
-// ===== X-ray hero =====
+// hero x-ray
 (function(){
  const cv=document.getElementById('xr'),cx=cv.getContext('2d'),mob=matchMedia('(max-width:900px)').matches,sfx=mob?'_m':'';
  const A=new Image(),B=new Image(),G=new Image();let oc=null,ok=0,W,H,dpr,scan=1.1,mx=-1,mAt=0,start=0,vis=true;
@@ -851,132 +614,33 @@ document.querySelectorAll('#works .rv').forEach(el=>io.observe(el));
  cv.parentElement.addEventListener('pointermove',e=>{mx=e.clientX/W;mAt=performance.now()},{passive:true});
  new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
  function geo(){const iw=A.naturalWidth,ih=A.naturalHeight;let s,ox,oy;
-  if(mob){s=Math.max(W/iw*1.55,(H*.6)/ih);ox=W/2-.64*iw*s;oy=Math.max(40,H*.05)}
-  else{s=Math.max(W/iw,H/ih)*1.08;ox=W-iw*s*.87;oy=(H-ih*s)/2+H*.02}
+  if(mob){s=Math.max(W/iw*1.55,(H*.42)/ih);ox=W/2-.64*iw*s;oy=60}
+  else{s=Math.max(W/iw,H/ih)*1.0;ox=W-iw*s*.9;oy=(H-ih*s)/2+H*.04}
   return{s,ox,oy,w:iw*s,h:ih*s}}
  function tick(t){requestAnimationFrame(tick);if(!vis)return;
   const g=geo(),k=Math.min(1,(t-start)/1600);
-  const idle=(mob?.55:.6)+(mob?.25:.2)*Math.sin((t-start)/1000*.75);
+  const idle=(mob?.55:.62)+(mob?.25:.18)*Math.sin((t-start)/1000*.75);
   let want=(t-mAt<2200&&mx>=0)?mx:(k<1?1.1-(1.1-idle)*(1-Math.pow(1-k,3)):idle);
   scan+=(want-scan)*(t-mAt<2200?.16:.06);
-  const xm=scan*W, sl=mob?.32:.38, xt=xm+sl*H/2, xb=xm-sl*H/2;
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#040a16';cx.fillRect(0,0,W,H);
+  const xm=scan*W,sl=mob?.32:.38,xt=xm+sl*H/2,xb=xm-sl*H/2;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#000817';cx.fillRect(0,0,W,H);
   cx.drawImage(B,g.ox,g.oy,g.w,g.h);
   cx.save();cx.beginPath();cx.moveTo(xb,H);cx.lineTo(xt,0);cx.lineTo(W+10,0);cx.lineTo(W+10,H);cx.closePath();cx.clip();cx.drawImage(A,g.ox,g.oy,g.w,g.h);cx.restore();
   if(G.complete&&G.naturalWidth){
-   if(!oc){oc=document.createElement('canvas')} if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height}
+   if(!oc)oc=document.createElement('canvas');if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height}
    const o=oc.getContext('2d');o.setTransform(dpr,0,0,dpr,0,0);o.globalCompositeOperation='source-over';o.clearRect(0,0,W,H);o.drawImage(G,g.ox,g.oy,g.w,g.h);
-   const L=Math.hypot(1,sl),nx=1/L,ny=sl/L,cxm=xm,cym=H/2,bw=mob?70:120;
-   const gr=o.createLinearGradient(cxm-nx*bw,cym-ny*bw,cxm+nx*bw,cym+ny*bw);
-   gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.42,'rgba(0,0,0,.55)');gr.addColorStop(.5,'rgba(0,0,0,1)');gr.addColorStop(.62,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');
+   const L=Math.hypot(1,sl),nx=1/L,ny=sl/L,bw=mob?70:120;
+   const gr=o.createLinearGradient(xm-nx*bw,H/2-ny*bw,xm+nx*bw,H/2+ny*bw);
+   gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(0,0,0,.8)');gr.addColorStop(1,'rgba(0,0,0,0)');
    o.globalCompositeOperation='destination-in';o.fillStyle=gr;o.fillRect(0,0,W,H);
    cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='lighter';cx.drawImage(oc,0,0);cx.globalCompositeOperation='source-over';cx.setTransform(dpr,0,0,dpr,0,0);
   }
-  // edge fades
-  const C='4,10,22';const y2=g.oy+g.h;
+  const C='0,8,23',y2=g.oy+g.h;
   let gr=cx.createLinearGradient(0,y2-160,0,y2);gr.addColorStop(0,`rgba(${C},0)`);gr.addColorStop(1,`rgba(${C},1)`);cx.fillStyle=gr;cx.fillRect(0,y2-160,W,161);cx.fillStyle=`rgb(${C})`;cx.fillRect(0,y2,W,H);
   if(g.oy>0){gr=cx.createLinearGradient(0,g.oy,0,g.oy+80);gr.addColorStop(0,`rgba(${C},1)`);gr.addColorStop(1,`rgba(${C},0)`);cx.fillStyle=gr;cx.fillRect(0,g.oy-1,W,81);cx.fillStyle=`rgb(${C})`;cx.fillRect(0,0,W,g.oy)}
+  if(!mob){gr=cx.createLinearGradient(0,0,W*.55,0);gr.addColorStop(0,`rgba(${C},.85)`);gr.addColorStop(1,`rgba(${C},0)`);cx.fillStyle=gr;cx.fillRect(0,0,W*.55,H)}
  }
-})();
-
-// ===== engineer: depth-3D photo + live monitor video, driven by scroll =====
-(function(){
- const sec=document.getElementById('me'),cv=document.getElementById('photo3d'),v=document.getElementById('mev');
- const gl=cv&&cv.getContext('webgl');if(!gl)return;
- const vs='attribute vec2 p;varying vec2 q;void main(){q=p*.5+.5;q.y=1.-q.y;gl_Position=vec4(p,0,1);}';
- const fs='precision mediump float;varying vec2 q;uniform sampler2D I,D;uniform vec2 M,S;uniform float Z;void main(){vec2 uv=((q-.5)*S)/Z+.5;float d=texture2D(D,uv).r;vec2 u=uv;for(int i=0;i<4;i++){d=texture2D(D,u).r;u=uv-M*(d-.45)*.018;}gl_FragColor=vec4(texture2D(I,clamp(u,.001,.999)).rgb,1);}';
- const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
- const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
- const U=n=>gl.getUniformLocation(pr,n);
- const mk=unit=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t};
- const tI=mk(0),tD=mk(1);let iw=3,ih=4,ready=0,haveVid=false;
- const po=new Image();po.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,po);iw=po.naturalWidth;ih=po.naturalHeight;ready|=1};po.src='me/poster.webp';
- const di=new Image();di.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tD);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,di);ready|=2};di.src='me/depth.jpg';
- gl.uniform1i(U('I'),0);gl.uniform1i(U('D'),1);
- v.addEventListener('playing',()=>haveVid=true);
- let vis=false,x=0,y=0,tx=0,ty=0,last=0;
- new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!v.src){v.src='me/me.mp4';v.load()}v.play().catch(()=>{})}else v.pause()},{rootMargin:'300px'}).observe(cv);
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=-1;cv.style.display='none'});
- let vf=true;if(v.requestVideoFrameCallback){const cb=()=>{vf=true;v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}let lt=-1;
- cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;last=performance.now()});
- function tick(t){requestAnimationFrame(tick);if(!vis||ready!==3)return;
-  const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)}
-  const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
-  if(t-last>1200){tx=(p*2-1)*.9+Math.sin(t/2400)*.15;ty=Math.sin(t/3100)*.25-(p-.5)*.3}
-  x+=(tx-x)*.08;y+=(ty-y)*.08;
-  if(haveVid&&v.readyState>=2&&(v.requestVideoFrameCallback?vf:v.currentTime!==lt)){vf=false;lt=v.currentTime;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);}
-  const ca=W/H,ia=iw/ih;gl.uniform2f(U('S'),ca>ia?1:ca/ia,ca>ia?ia/ca:1);gl.uniform2f(U('M'),x,y);gl.uniform1f(U('Z'),1.03+p*.03);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
- requestAnimationFrame(tick);
-})();
-// ===== scrolly CAD hero =====
-(function(){
- const N=100, mob=matchMedia('(max-width:900px)').matches, dir=mob?'seq/m/':'seq/d/';
- const cv=document.getElementById('cv'), cx=cv.getContext('2d'), sec=document.getElementById('real');
- const htxt=document.getElementById('ph1'), ph2=document.getElementById('ph2'), cue=document.getElementById('cue'), labs=document.getElementById('labels');
- const imgs=new Array(N); let line=null, LAB=null;
- const LDEF=[['rail','LM 가이드','THK HSR15R · 제조사 CAD','r'],['cyl','가이드 실린더','SMC MGPM20-50Z · 제조사 CAD','r'],['cup','진공 패드','SMC ZP32UN · 제조사 CAD','r'],['beam','알루미늄 프로파일','40×80 · 구조 프레임','r'],['tray','POM 트레이','가공품 · 6구 포켓','r'],['valve','솔레노이드 밸브','SMC SY3120 ×3 · 제조사 CAD','r'],['chain','케이블 체인','배선·배관 가이드','r']];
- const MOBL=['rail','cyl','tray','valve'];const DESK=['rail','cyl','tray','valve','chain'];
- labs.innerHTML=LDEF.filter(d=>(mob?MOBL:DESK).includes(d[0])).map(d=>`<div class="lab ${d[3]}" data-k="${d[0]}"><i></i><u></u><div>${d[1]}<small>${d[2]}</small></div></div>`).join('');
- fetch(dir.replace(/[dm]\/$/,'')+'labels.json').then(r=>r.json()).then(j=>LAB=j).catch(()=>{});
- function load(i){return new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{imgs[i]=im;res()};im.onerror=res;im.src=dir+'f'+String(i).padStart(3,'0')+'.webp'})}
- let W=0,H=0,dpr; function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&Math.abs(h-H)<130&&W)return;dpr=Math.min(devicePixelRatio||1,2);W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;draw(true)}
- function geo(im){const iw=im.naturalWidth,ih=im.naturalHeight;let s,ox,oy;
-  if(mob){s=W/iw*2.1;ox=W/2-.56*iw*s;oy=Math.max(64,H*.1)}
-  else{s=H/ih*.94;ox=W-iw*s*.97;oy=(H-ih*s)/2+H*.03}
-  return{s,ox,oy,iw,ih}}
- let cur=0,target=0,intro=0,introStart=0,last=-1,scan=1.05,scanT=.55,mouseX=-1,mouseAt=0,t0=0;const SC=0.0001;
- addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){mouseX=e.clientX/W;mouseAt=performance.now()}},{passive:true});
- function prog(){const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
- function nearest(i){for(let d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null}
- function draw(force){
-  const p=cur, fi=Math.round(Math.min(1,Math.max(0,(p-SC)/.7))*(N-1)), im=nearest(fi);
-  if(!im)return;
-  const g=geo(im);
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#040a16';cx.fillRect(0,0,W,H);
-  if(p<SC&&line){
-   cx.drawImage(line,g.ox,g.oy,g.iw*g.s,g.ih*g.s);
-   const x=scan*W;
-   cx.save();cx.beginPath();cx.rect(x,0,W-x,H);cx.clip();cx.drawImage(imgs[0]||im,g.ox,g.oy,g.iw*g.s,g.ih*g.s);cx.restore();
-   // x-ray band
-   let gr=cx.createLinearGradient(x-90,0,x+90,0);
-   gr.addColorStop(0,'rgba(63,224,255,0)');gr.addColorStop(.42,'rgba(63,224,255,.10)');gr.addColorStop(.5,'rgba(63,224,255,.28)');gr.addColorStop(.58,'rgba(63,224,255,.10)');gr.addColorStop(1,'rgba(63,224,255,0)');
-   cx.fillStyle=gr;cx.fillRect(x-90,0,180,H);
-   cx.fillStyle='rgba(190,250,255,.95)';cx.fillRect(x-1,0,2,H);
-   cx.fillStyle='rgba(63,224,255,.5)';for(let y=(t0/18)%6;y<H;y+=6)cx.fillRect(x-24,y,48,1);
-  } else cx.drawImage(im,g.ox,g.oy,g.iw*g.s,g.ih*g.s);
-  {const B='4,10,22',fw=g.iw*g.s,fh=g.ih*g.s,y2=g.oy+fh;let gr=cx.createLinearGradient(0,y2-140,0,y2);gr.addColorStop(0,`rgba(${B},0)`);gr.addColorStop(1,`rgba(${B},1)`);cx.fillStyle=gr;cx.fillRect(0,y2-140,W,141);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,y2,W,H);
-   gr=cx.createLinearGradient(0,g.oy,0,g.oy+90);gr.addColorStop(0,`rgba(${B},1)`);gr.addColorStop(1,`rgba(${B},0)`);cx.fillStyle=gr;cx.fillRect(0,g.oy-1,W,91);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,0,W,g.oy);
-   if(g.ox>0){gr=cx.createLinearGradient(g.ox,0,g.ox+120,0);gr.addColorStop(0,`rgba(${B},1)`);gr.addColorStop(1,`rgba(${B},0)`);cx.fillStyle=gr;cx.fillRect(g.ox-1,0,121,H);cx.fillStyle=`rgb(${B})`;cx.fillRect(0,0,g.ox,H)}}
-  // overlays
-  const a1=Math.max(0,1-Math.max(0,p-.04)/.12), a2=Math.min(1,Math.max(0,(p-.55)/.12));
-  htxt.style.opacity=a1;htxt.style.transform=`translateY(${-p*120}px)`;
-  ph2.style.opacity=a2;ph2.style.transform=`translateY(${(1-a2)*30}px)`;
-  if(LAB){const L=LAB[fi];labs.querySelectorAll('.lab').forEach((el,k)=>{const q=L&&L[el.dataset.k];if(!q)return;
-   const o=Math.min(1,Math.max(0,(p-.5-k*.025)/.08))*(p>.98?1:1);
-   el.style.opacity=o;el.style.transform=`translate(${g.ox+q[0]*g.iw*g.s}px,${g.oy+q[1]*g.ih*g.s}px)`})}
- }
- function tick(t){
-  const rr=sec.getBoundingClientRect(); if(rr.bottom<-40||rr.top>innerHeight+40){requestAnimationFrame(tick);return}
-  target=prog(); cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0004)cur=target;
-  t0=t;
-  const idle=.56+.2*Math.sin((t-(introStart||t))/1000*.7);
-  let want=(introStart&&t>introStart)?((t-mouseAt<2500&&mouseX>=0)?Math.min(.97,Math.max(.03,mouseX)):idle):1.05;
-  const k=Math.min(1,Math.max(0,cur/SC)); want=want*(1-k)+(-0.08)*k;
-  scan+=(want-scan)*(t-mouseAt<2500?.14:.05);
-  draw();requestAnimationFrame(tick)}
- addEventListener('resize',size);
- Promise.all([load(0)]).then(()=>{size();introStart=performance.now()+400;requestAnimationFrame(tick);
-  const step=(navigator.connection&&navigator.connection.saveData)?4:1;
-  let go=false;const start=()=>{if(go)return;go=true;removeEventListener('scroll',start);
-   const order=[];for(let k=4;k<N;k+=4)order.push(k);for(let k=1;k<N;k++)if(k%4)order.push(k);
-   let j=0;const nx=()=>{if(j>=order.length)return;const k=order[j++];if(step>1&&k%step)return nx();load(k).then(nx)};for(let c=0;c<4;c++)nx()};
-  addEventListener('scroll',start,{passive:true});if(scrollY>10)start()});
 })();
 </script>
-
-
 </body>
 </html>
