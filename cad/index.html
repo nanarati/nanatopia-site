@@ -195,6 +195,43 @@ table{width:100%;border-collapse:collapse}
 .cr div{padding:16px 16px 16px 0;border-bottom:1px solid var(--ln);font-size:15px;color:var(--tx2)}
 .cr div b{color:var(--tx);font:600 15px var(--mono);margin-left:6px}
 
+
+/* monthly plans (card style) */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{border:1px solid var(--ln);border-radius:16px;background:rgba(16,28,61,.45);overflow:hidden}
+.ph{margin:6px;padding:26px 24px 24px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);position:relative}
+.ph h3{font-size:24px}
+.ph>p{font-size:14px;color:var(--tx2);margin-top:6px}
+.pp{display:flex;align-items:flex-end;gap:10px;margin:26px 0 22px}
+.pp b{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:.9}
+.pp span{font-size:13px;color:var(--tx2);line-height:1.35}
+.ph .btn{width:100%;justify-content:center;height:50px;font-size:16px}
+.ph .pn{display:block;text-align:center;font-size:13px;color:var(--tx3);margin-top:10px}
+.ph em{position:absolute;right:18px;top:20px;font:600 12px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#04121c;background:var(--ac);padding:6px 9px;border-radius:20px}
+.plan.rec{border-color:rgba(56,214,245,.45);box-shadow:0 0 0 1px rgba(56,214,245,.15),0 20px 60px -20px rgba(56,214,245,.35)}
+.plan.rec .ph{background:linear-gradient(160deg,rgba(56,214,245,.22),rgba(16,28,61,.9) 55%);border-color:rgba(56,214,245,.5)}
+.pb{padding:20px 24px 26px}
+.crd{font-size:17px;display:flex;align-items:center;gap:10px}
+.crd i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.plan.rec .crd i{background:var(--ac)}
+.ex{font-size:14px;color:var(--tx2);margin:6px 0 0 32px}
+.pb ul{list-style:none;margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
+.pb li{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0}
+.pb li svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--ac);stroke-width:2}
+.pb li.off{color:var(--tx3)}.pb li.off svg{stroke:var(--tx3);opacity:.5}
+.crw{margin-top:24px;border:1px solid var(--ln);border-radius:16px;padding:24px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.crw h3{font-size:18px}.crw p{font-size:14px;color:var(--tx2);margin-top:6px}
+.crw .cr{margin:0;border:0}
+.pgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.pgrid li{font-size:14px;color:var(--tx2);border-top:1px solid var(--ln2);padding-top:14px}
+.pgrid b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}
+@media (max-width:900px){
+ .plans{grid-template-columns:1fr}
+ .plan.rec{order:-1}
+ .crw{grid-template-columns:1fr;gap:8px}
+ .pgrid{grid-template-columns:1fr 1fr}
+}
+
 /* security + engineer */
 .sec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ln2)}
 .sec div{padding:28px 24px 28px 0;border-right:1px solid var(--ln);margin-right:24px}
@@ -473,38 +510,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  </div>
 
  <div id="t-month" hidden>
-  <p class="pilot"><b>PILOT</b>월 계약은 지금 파일럿 고객을 받고 있습니다. 첫 달은 1개월만 계약하고, 끝난 뒤 계속할지 정하시면 됩니다.</p>
-  <table class="pt">
-   <thead><tr><th></th>
-    <th><h3>베이직</h3><span>부품·도면이 매달 조금씩 나오는 팀</span></th>
-    <th class="rec"><em>추천</em><h3>스탠다드</h3><span>유닛 단위 작업이 꾸준한 설계팀</span></th>
-    <th><h3>팀</h3><span>설비 한 대 규모를 나눠 맡기는 경우</span></th></tr></thead>
-   <tbody>
-    <tr><th>월 요금 (VAT 별도)</th><td><span class="pr">49<small>만원</small></span></td><td class="rec"><span class="pr">99<small>만원</small></span></td><td><span class="pr">190<small>만원</small></span><span class="np">상담 후 계약</span></td></tr>
-    <tr><th>월 크레딧</th><td>80</td><td class="rec">180</td><td>360</td></tr>
-    <tr><th>예를 들면</th><td>단품 5개 + 부품도 5장 + 렌더 1건</td><td class="rec">유닛 3건 + 단품 9개</td><td>설비 1식 + 부품도 일부</td></tr>
-    <tr><th>동시 진행</th><td>1건</td><td class="rec">2건</td><td>3건</td></tr>
-    <tr><th>긴급 처리</th><td>월 1회</td><td class="rec">월 2회</td><td>월 4회</td></tr>
-    <tr><th>영상 · 설비</th><td class="dim">—</td><td class="rec">영상 가능</td><td>둘 다 가능</td></tr>
-    <tr><th>초과 사용</th><td>크레딧당 6,700원</td><td class="rec">크레딧당 6,050원</td><td>크레딧당 5,800원</td></tr>
-   </tbody>
-  </table>
-  <div class="mob-plans">
-   <div class="mp rec"><em>추천</em><h3>스탠다드</h3><div class="pr">99<small>만원 / 월</small></div><div class="np">VAT 별도 · 유닛 단위 작업이 꾸준한 설계팀</div><dl><div><dt>월 크레딧</dt><dd>180</dd></div><div><dt>예를 들면</dt><dd>유닛 3건 + 단품 9개</dd></div><div><dt>동시 진행</dt><dd>2건</dd></div><div><dt>긴급 처리</dt><dd>월 2회</dd></div><div><dt>초과 사용</dt><dd>크레딧당 6,050원</dd></div></dl></div>
-   <div class="mp"><h3>베이직</h3><div class="pr">49<small>만원 / 월</small></div><div class="np">VAT 별도 · 부품·도면이 매달 조금씩 나오는 팀</div><dl><div><dt>월 크레딧</dt><dd>80</dd></div><div><dt>예를 들면</dt><dd>단품 5개 + 부품도 5장 + 렌더 1건</dd></div><div><dt>동시 진행</dt><dd>1건</dd></div><div><dt>긴급 처리</dt><dd>월 1회</dd></div><div><dt>초과 사용</dt><dd>크레딧당 6,700원</dd></div></dl></div>
-   <div class="mp"><h3>팀</h3><div class="pr">190<small>만원 / 월</small></div><div class="np">VAT 별도 · 상담 후 계약</div><dl><div><dt>월 크레딧</dt><dd>360</dd></div><div><dt>동시 진행</dt><dd>3건</dd></div><div><dt>영상 · 설비</dt><dd>둘 다 가능</dd></div><div><dt>초과 사용</dt><dd>크레딧당 5,800원</dd></div></dl></div>
+  <div class="plans">
+   <div class="plan">
+    <div class="ph"><h3>베이직</h3><p>부품·도면이 매달 조금씩 나오는 팀</p>
+     <div class="pp"><b>49</b><span>만원 / 월<br>VAT 별도</span></div>
+     <a class="btn " href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">베이직 상담하기</a></div>
+    <div class="pb"><p class="crd"><i>+</i><b>80 크레딧</b> / 월</p><p class="ex">예: 단품 5개 + 부품도 5장 + 렌더 1건</p>
+     <ul><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>동시 진행 1건</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>긴급 처리 월 1회</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>견적 없이 바로 착수</li><li class=off><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>영상 · 설비 작업 제외</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>초과 시 크레딧당 6,700원</li></ul></div>
+   </div>
+   <div class="plan rec">
+    <div class="ph"><em>추천</em><h3>스탠다드</h3><p>유닛 단위 작업이 꾸준한 설계팀</p>
+     <div class="pp"><b>99</b><span>만원 / 월<br>VAT 별도</span></div>
+     <a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">스탠다드 상담하기</a></div>
+    <div class="pb"><p class="crd"><i>+</i><b>180 크레딧</b> / 월</p><p class="ex">예: 유닛 3건 + 단품 9개</p>
+     <ul><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>동시 진행 2건</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>긴급 처리 월 2회</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>견적 없이 바로 착수</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>분해 · 작동 영상 가능</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>초과 시 크레딧당 6,050원</li></ul></div>
+   </div>
+   <div class="plan">
+    <div class="ph"><h3>팀</h3><p>설비 한 대 규모 · 상담 후 계약</p>
+     <div class="pp"><b>190</b><span>만원 / 월<br>VAT 별도</span></div>
+     <a class="btn " href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">팀 플랜 상담하기</a></div>
+    <div class="pb"><p class="crd"><i>+</i><b>360 크레딧</b> / 월</p><p class="ex">예: 설비 1식 + 부품도 일부</p>
+     <ul><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>동시 진행 3건</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>긴급 처리 월 4회</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>견적 없이 바로 착수</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>영상 · 설비 작업 모두 가능</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>초과 시 크레딧당 5,800원</li></ul></div>
+   </div>
   </div>
-  <div class="cr" aria-label="크레딧 환산">
-   <div>단품 모델링<b>8~18</b></div><div>유닛 어셈블리<b>35~</b></div><div>가공용 부품도<b>4~10</b></div><div>3D와 같이 맡긴 부품도<b>2</b></div>
-   <div>제품 렌더링<b>10</b></div><div>출원용 도면<b>12</b></div><div>프로파일 프레임<b>20</b></div><div>분해 · 작동 영상<b>30</b></div>
+  <div class="crw"><div><h3>크레딧 환산</h3><p>1크레딧 = 정가 1만원어치 작업</p></div>
+   <div class="cr">
+    <div>단품 모델링<b>8~18</b></div><div>유닛 어셈블리<b>35~</b></div><div>가공용 부품도<b>4~10</b></div><div>3D와 같이 맡긴 부품도<b>2</b></div>
+    <div>제품 렌더링<b>10</b></div><div>출원용 도면<b>12</b></div><div>프로파일 프레임<b>20</b></div><div>분해 · 작동 영상<b>30</b></div>
+   </div>
   </div>
-  <ul class="pnote">
-   <li>1크레딧은 정가 1만원어치 작업입니다. 견적 없이 바로 착수하고, 쓴 크레딧은 매달 내역으로 정리해 드립니다.</li>
-   <li>남은 크레딧은 월 크레딧의 50%까지 다음 달로 한 번 넘겨 쓰실 수 있습니다.</li>
-   <li>정식 계약은 최소 3개월, 이후 한 달 단위로 연장합니다. 해지는 30일 전에 알려 주시면 됩니다.</li>
-   <li>매달 초 선불입니다. 계약서·견적서·NDA는 상담 때 함께 보내 드립니다.</li>
+  <ul class="pgrid">
+   <li><b>바로 착수</b>매번 견적·결재 없이 맡기시면 바로 시작하고, 쓴 크레딧은 매달 내역으로 정리해 드립니다.</li>
+   <li><b>이월</b>남은 크레딧은 월 크레딧의 50%까지 다음 달로 한 번 넘겨 쓰실 수 있습니다.</li>
+   <li><b>계약 기간</b>최소 3개월, 이후 한 달 단위로 연장합니다. 해지는 30일 전에 알려 주시면 됩니다.</li>
+   <li><b>결제 · 서류</b>매달 초 선불입니다. 계약서·견적서·NDA는 상담 때 함께 보내 드립니다.</li>
   </ul>
-  <div class="cta"><a class="btn kk" href="https://pf.kakao.com/_QaaeX/chat" target="_blank" rel="noopener">월 계약 상담하기</a><a class="btn" href="#contact" data-type="월 계약 상담">문의 남기기</a></div>
  </div>
 </div></section>
 
